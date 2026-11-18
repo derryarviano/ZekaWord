@@ -3,3 +3,9 @@
 .syl-parts.count-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.syl-parts.count-3 button{min-width:0;padding:22px 4px 10px;min-height:118px}.syl-parts.count-3 .syl-chunk{font-size:32px}.syl-parts.count-3 .syl-chunk.is-long{font-size:26px}@media(max-width:350px){.syl-parts.count-3{gap:8px}.syl-parts.count-3 .syl-chunk{font-size:28px}.syl-parts.count-3 .syl-chunk.is-long{font-size:22px}}
 
 .syl-secondary{min-height:72px;border:2px solid #d8c4f0;border-radius:24px;background:#eee5fb;color:#50327e;font:600 18px var(--font-ui);display:flex;gap:12px;align-items:center;justify-content:center;padding:14px}
+
+.syl-shell:not(.is-summary) { height: 100dvh; min-height: 0; }
+.syl-shell:not(.is-summary) > main { min-height: 0; flex: 1 1 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 16px; }
+.syl-shell > .syl-header, .syl-shell > .syl-progress, .syl-shell > footer { flex-shrink: 0; }
+.syl-shell > main :focus-visible { scroll-margin-block: 16px; }
+.syllable-player button:focus-visible { outline: 3px solid #5639a2; outline-offset: 3px; }

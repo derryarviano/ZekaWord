@@ -74,6 +74,18 @@ function continueFromFamilyOffer(){
  enterChildHome();
 }
 
+function showFamilyPlans(){
+ return parentGate(()=>{
+  setScreen('parents');
+  const plans=document.querySelector('#family-plans');
+  if(plans){
+   plans.open=true;
+   plans.scrollIntoView({block:'start'});
+   plans.querySelector('summary').focus({preventScroll:true});
+  }
+ });
+}
+
 function familyOffer(){
  if(billingSupported())return `<section class="family-entry-offer" aria-labelledby="family-entry-title"><header class="family-entry-header"><img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48"><span>${ui('Untuk orang tua','For parents')}</span></header><h1 id="family-entry-title" tabindex="-1">${ui('Jelajahi WOPH Family','Explore WOPH Family')}</h1><p>${ui('Lihat paket keluarga, harga lokal dan penawaran trial yang tersedia melalui Google Play di area orang tua.','Review family plans, local prices and eligible Google Play trial offers in the parent area.')}</p>${button('family-offer-plans',ui('Lihat paket keluarga','View family plans'))}${button('family-offer-continue',ui('Lanjut dengan Gratis','Continue with Free'),'secondary')}</section>`;
  const [monthly,...otherPlans]=window.WophPremiumAccess.plans;
@@ -174,7 +186,7 @@ function nextMission(){const candidates=state.content.missions.filter(m=>m.langu
 
 function home(){
 
- window.WophPremiumAccess?.configure({premium:state.me.premium,expires:state.me.premiumUntil||0,onParent:()=>parentGate()});window.WophPremiumAccess?.install(WophDiscovery);
+ window.WophPremiumAccess?.configure({premium:state.me.premium,expires:state.me.premiumUntil||0,onParent:()=>showFamilyPlans()});window.WophPremiumAccess?.install(WophDiscovery);
 
   const missions=state.content.missions.filter(m=>m.language===language());const next=nextMission();let body='';
 
@@ -265,7 +277,72 @@ root.addEventListener('change',event=>{
  if(event.target.name==='billing-offer')billingState().selectedToken=event.target.value;
 });
 
-function parents(){const p=state.profile;const runs=state.progress?.runs||[];const completedRuns=runs.filter(r=>r.status==='completed');return `<section class="parent-shell"><div class="section-heading"><h1>${ui('Untuk orang tua','For Parents')}</h1>${button('home',ui('Kembali','Back'),'secondary','arrow-left')}</div><p>${esc(state.me.email)}</p>${testerAccessPanel()}<div class="panel"><h2>${ui('Profil keluarga','Family Profiles')}</h2><div class="profiles">${state.me.profiles.map(x=>`<button class="profile-chip" data-parent-profile="${x.id}" aria-pressed="${p?.id===x.id}">${esc(x.nickname)}</button>`).join('')}</div>${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'secondary'):`<p>${ui('Maksimal 3 profil anak per akun.','Up to 3 child profiles per account.')}</p>`}</div>${p?`${button('review-child-setup',ui('Tinjau persiapan anak','Review child setup'),'secondary')}<div class="parent-child-heading"><small>${ui('CATATAN UNTUK','NOTEBOOK FOR')}</small><h2>${esc(p.nickname)}</h2></div>`:''}${p?WophDiscovery.reportMarkup({profileId:'profile:'+p.id,language:p.settings.language}):''}<details class="panel parent-details"><summary>${ui('Backup & pindah perangkat','Backup & change devices')}</summary><div id="account-backup-panel"></div></details>${window.WophAudio?.piperMarkup((p?.settings.uiLanguage||'en')==='en')||''}${p?`<div class="parent-grid"><details class="panel parent-details"><summary>${ui('Pengaturan anak','Child settings')}</summary><h2>${esc(p.nickname)}</h2><form id="settings-form"><label>${ui('Nama panggilan anak','Child nickname')}<input name="nickname" value="${esc(p.nickname)}" maxlength="30" required autocomplete="off"></label><label>${ui('Bahasa sesi bermain','Session language')}<select name="language"><option value="id" ${p.settings.language==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.language==='en'?'selected':''}>English</option></select></label><label>${ui('Bahasa antarmuka','Interface language')}<select name="uiLanguage"><option value="id" ${p.settings.uiLanguage==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.uiLanguage==='en'?'selected':''}>English</option></select></label><label>${ui('Pengingat istirahat (menit)','Break reminder (minutes)')}<input type="number" name="minutes" min="5" max="60" value="${p.settings.minutes}"></label><label><span>${ui('Aktivitas mikrofon','Microphone activities')}</span><select name="microphone"><option value="false" ${!p.settings.microphone?'selected':''}>${ui('Nonaktif — gunakan gambar','Off — use pictures')}</option><option value="true" ${p.settings.microphone?'selected':''}>${ui('Izinkan pengenalan di perangkat','Allow on-device recognition')}</option></select></label><button class="primary" type="submit">${ui('Simpan','Save')}</button></form><p class="dev-note">${ui('Izin Android diminta saat mikrofon pertama dipakai. Suara anak tidak dikirim ke backend.','Android permission is requested when the microphone is first used. Child audio is not sent to the backend.')}</p></details><details class="panel parent-details"><summary>${ui('Riwayat misi lama','Earlier mission history')}</summary><div class="stats"><div class="stat"><strong>${completedRuns.length}</strong>${ui('misi selesai','missions completed')}</div><div class="stat"><strong>${new Set(completedRuns.map(r=>r.mission_id)).size}</strong>${ui('misi berbeda dicoba','different missions tried')}</div></div><p>${ui('Penyelesaian aktivitas bukan bukti penguasaan kemampuan atau ketepatan pelafalan.','Completing activities is not proof of skill mastery or accurate pronunciation.')}</p><ul class="report-list">${runs.slice(0,15).map(r=>`<li>${esc(r.mission_id)} · ${r.status==='completed'?ui('selesai','completed'):ui('dilanjutkan nanti','in progress')} · ${r.step} ${ui('aktivitas','activities')}</li>`).join('')}</ul></details></div>`:''}${billingSupported()?'<section class="panel" id="google-billing-panel"></section>':window.WophPremiumAccess?.markup({premium:state.me.premium,expires:state.me.premiumUntil||0,language:state.profile?.settings.uiLanguage||'en'})||''}<section class="panel"><h2>${ui('Privasi & akun','Privacy & Account')}</h2>${button('parent-privacy',ui('Persetujuan & data anak','Child-data consent'),'secondary')}<p>${ui('Dikembangkan dan data dikelola oleh Zeka Edu Studio. Diterbitkan oleh Don Yaku Studio.','Developed and data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p><a href="mailto:admin@zeka.co.id">admin@zeka.co.id</a><br><a href="/privacy.html">${ui('Kebijakan privasi','Privacy policy')}</a><div class="game-actions">${p?button('delete-profile',ui('Hapus profil ini','Delete this profile'),'quiet'):''}${button('delete-account',ui('Hapus akun keluarga','Delete family account'),'quiet')}${button('logout',ui('Keluar akun','Sign out'),'secondary')}</div></section></section>`}
+function parents(){
+ const profile=state.profile;
+ const runs=state.progress?.runs||[];
+ const completed=runs.filter(run=>run.status==='completed');
+ const settings=profile?.settings;
+ return `<section class="parent-shell parent-dashboard">
+  <header class="parent-dashboard-header">
+   <div><h1>${ui('Area orang tua','For Parents')}</h1><p class="parent-account-email">${esc(state.me.email)}</p></div>
+   ${button('home',ui('Kembali bermain','Back to play'),'secondary','arrow-left')}
+  </header>
+  <section class="panel parent-family" aria-labelledby="family-profiles-title">
+   <h2 id="family-profiles-title">${ui('Profil anak','Child profiles')}</h2>
+   <div class="parent-family-profiles">${state.me.profiles.map(child=>`<button class="profile-chip" data-parent-profile="${child.id}" aria-pressed="${profile?.id===child.id}">${esc(child.nickname)}</button>`).join('')}</div>
+   ${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'quiet'):`<p class="parent-help">${ui('Maksimal 3 profil per akun.','Up to 3 profiles per account.')}</p>`}
+  </section>
+  ${profile?`<section class="parent-report" aria-label="${ui('Laporan belajar','Learning report')} ${esc(profile.nickname)}">
+   <h2 class="parent-report-child">${esc(profile.nickname)}</h2>
+   ${WophDiscovery.reportMarkup({profileId:'profile:'+profile.id,language:settings.language})}
+  </section>`:''}
+  <div class="parent-sections-grid">
+   ${profile?`<details class="panel parent-details parent-section" id="child-settings">
+    <summary>${ui('Pengaturan anak','Child settings')}</summary>
+    <form id="settings-form" class="parent-form-grid">
+     <label class="parent-form-wide">${ui('Nama panggilan','Nickname')}<input name="nickname" value="${esc(profile.nickname)}" maxlength="30" required autocomplete="off"></label>
+     <label>${ui('Bahasa belajar','Learning language')}<select name="language"><option value="id" ${settings.language==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${settings.language==='en'?'selected':''}>English</option></select></label>
+     <label>${ui('Bahasa antarmuka','Interface language')}<select name="uiLanguage"><option value="id" ${settings.uiLanguage==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${settings.uiLanguage==='en'?'selected':''}>English</option></select></label>
+     <label>${ui('Pengingat istirahat, menit','Break reminder, minutes')}<input type="number" name="minutes" min="5" max="60" value="${settings.minutes}"></label>
+     <label>${ui('Aktivitas mikrofon','Microphone activities')}<select name="microphone"><option value="false" ${!settings.microphone?'selected':''}>${ui('Nonaktif, gunakan gambar','Off, use pictures')}</option><option value="true" ${settings.microphone?'selected':''}>${ui('Pengenalan di perangkat','On-device recognition')}</option></select></label>
+     <p class="parent-help parent-form-wide">${ui('Izin Android diminta saat mikrofon pertama dipakai. Suara anak tidak dikirim ke backend.','Android permission is requested when the microphone is first used. Child audio is not sent to the backend.')}</p>
+     <p class="error parent-form-wide parent-settings-error" role="alert"></p>
+     <button class="primary parent-form-wide" type="submit">${ui('Simpan pengaturan','Save settings')}</button>
+     <p class="parent-form-wide parent-settings-status" role="status"></p>
+    </form>
+    ${button('review-child-setup',ui('Tinjau persiapan belajar','Review learning setup'),'secondary')}
+    <details class="parent-details parent-voice-settings"><summary>${ui('Contoh suara','Voice samples')}</summary>${window.WophAudio?.piperMarkup((settings.uiLanguage||'en')==='en')||''}</details>
+   </details>`:''}
+   <details class="panel parent-details parent-section">
+    <summary>${ui('Backup dan pindah perangkat','Backup & change devices')}</summary>
+    <div id="account-backup-panel"></div>
+   </details>
+   <details class="panel parent-details parent-section" id="family-plans">
+    <summary>${state.me.premium?ui('Premium keluarga aktif','Family Premium is active'):ui('Paket keluarga','Family plans')}</summary>
+    ${billingSupported()?'<div id="google-billing-panel"></div>':window.WophPremiumAccess?.markup({premium:state.me.premium,expires:state.me.premiumUntil||0,language:settings?.uiLanguage||'en'})||''}
+    ${testerAccessPanel()}
+   </details>
+   <details class="panel parent-details parent-section">
+    <summary>${ui('Privasi, akun dan bantuan','Privacy, account & help')}</summary>
+    ${button('parent-privacy',ui('Persetujuan dan data anak','Child-data consent'),'secondary')}
+    <p>${ui('Data dikelola Zeka Edu Studio. Diterbitkan Don Yaku Studio.','Data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p>
+    <p><a href="mailto:admin@zeka.co.id">admin@zeka.co.id</a></p>
+    <p><a href="/privacy.html">${ui('Kebijakan privasi','Privacy policy')}</a></p>
+    <div class="parent-account-actions">
+     ${button('logout',ui('Keluar akun','Sign out'),'secondary')}
+     ${profile?button('delete-profile',ui('Hapus profil ini','Delete this profile'),'quiet'):''}
+     ${button('delete-account',ui('Hapus akun keluarga','Delete family account'),'quiet')}
+    </div>
+   </details>
+   ${profile?`<details class="panel parent-details parent-section">
+    <summary>${ui('Riwayat misi terdahulu','Earlier mission history')}</summary>
+    <p>${completed.length} ${ui('misi selesai','missions completed')} · ${new Set(completed.map(run=>run.mission_id)).size} ${ui('misi berbeda','different missions')}</p>
+    <p class="parent-help">${ui('Catatan ini menunjukkan latihan, bukan penilaian penguasaan atau pelafalan.','These records describe practice, not mastery or pronunciation scores.')}</p>
+    <ul class="report-list">${runs.slice(0,15).map(run=>`<li>${esc(run.mission_id)} · ${run.status==='completed'?ui('selesai','completed'):ui('dilanjutkan nanti','in progress')} · ${run.step} ${ui('aktivitas','activities')}</li>`).join('')}</ul>
+   </details>`:''}
+  </div>
+ </section>`;
+}
 
 function breakScreen(){return `<section class="break-screen"><div>${char('lumi')}<h1>${t('Saatnya istirahat kecil','Time for a little break')}</h1><p>${t('Berdiri, regangkan badan, dan sapa orang di dekatmu. Progresmu tersimpan.','Stand up, stretch, and say hello to someone nearby. Your progress is saved.')}</p>${button('parents',t('Untuk orang tua','For parents'),'primary','lock-key')}</div></section>`}
 
@@ -558,7 +635,7 @@ document.addEventListener('submit',async e=>{
  }
 
 
- if(!['auth-form','settings-form','welcome-profile-form','parent-consent-form','revoke-consent-form'].includes(e.target.id))return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const submit=e.target.querySelector('[type="submit"]');if(submit.disabled)return;submit.disabled=true;
+ if(!['auth-form','settings-form','welcome-profile-form','parent-consent-form','revoke-consent-form'].includes(e.target.id))return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const settingsError=e.target.querySelector('.parent-settings-error');if(settingsError)settingsError.textContent='';const submit=e.target.querySelector('[type="submit"]');if(submit.disabled)return;submit.disabled=true;
 
  try{if(['parent-consent-form','revoke-consent-form'].includes(e.target.id)){if(e.target.id==='parent-consent-form')await api('parent/consent',{noticeVersion:state.consentInfo.noticeVersion,accepted:d.guardian==='on'});else{await api('parent/unlock',{password:d.password});await api('parent/consent/revoke',{password:d.password,confirmDelete:d.confirmDelete==='on'})}const url=new URL(location.href);url.searchParams.delete('parent-privacy');history.replaceState(null,'',url.pathname+url.search);await load();return}if(e.target.id==='welcome-profile-form'){const result=await api('profiles',{...state.onboard,nickname:d.nickname});sessionStorage.removeItem('woph-pending-welcome');state.pendingWelcome=false;state.me=await api('me');await chooseProfile(result.id);return}if(e.target.id==='auth-form'){if(state.authMode==='forgot'){await api('password/forgot',d);document.querySelector('#auth-message').textContent='Jika email tersebut terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.';return}
 
@@ -568,7 +645,15 @@ document.addEventListener('submit',async e=>{
 
  if(state.authMode==='reset'){d.token=new URLSearchParams(location.search).get('reset');await api('password/reset',d);history.replaceState(null,'','/');state.authMode='login';render();document.querySelector('#auth-message').textContent='Kata sandi diperbarui. Silakan masuk kembali.';return}
 
- await api(state.authMode==='register'?'register':'login',d);await load();}else{await api('settings',{profileId:state.profile.id,...d,minutes:Number(d.minutes),microphone:d.microphone==='true'});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.profile.id);await refreshProgress();state.sessionStarted=Date.now();render();toast(ui('Pengaturan tersimpan.','Settings saved.'));scheduleBreak()}}catch(err){
+ await api(state.authMode==='register'?'register':'login',d);await load();}else{await api('settings',{profileId:state.profile.id,...d,minutes:Number(d.minutes),microphone:d.microphone==='true'});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.profile.id);await refreshProgress();state.sessionStarted=Date.now();render();
+ const settingsPanel=document.querySelector('#child-settings');
+ if(settingsPanel){
+  settingsPanel.open=true;
+  settingsPanel.querySelector('.parent-settings-status').textContent=ui('Pengaturan tersimpan.','Settings saved.');
+  settingsPanel.querySelector('button[type="submit"]').focus({preventScroll:true});
+  settingsPanel.querySelector('.parent-settings-status').scrollIntoView({block:'nearest'});
+ }
+ scheduleBreak()}}catch(err){
  if(err.status===403&&err.message==='Parent gate required'&&['welcome-profile-form','settings-form'].includes(e.target.id)){
   state.me.parentUnlocked=false;
   const reason=ui('Sesi orang tua perlu dikonfirmasi kembali. Isianmu tetap tersimpan di layar. Masukkan kata sandi untuk melanjutkan penyimpanan.','Please confirm your parent session again. Your entries are still here. Enter your password to continue saving.');
@@ -579,7 +664,7 @@ document.addEventListener('submit',async e=>{
   await parentGate(()=>{if(form.isConnected)form.requestSubmit()},reason);
   return;
  }
- if(e.target.id==='auth-form')document.querySelector('#form-error').textContent=err.message;else if(e.target.id==='welcome-profile-form')document.querySelector('#profile-error').textContent=err.message;else if(['parent-consent-form','revoke-consent-form'].includes(e.target.id))document.querySelector('#consent-error').textContent=err.message;else toast(err.message)}finally{submit.disabled=false}
+ if(e.target.id==='settings-form')document.querySelector('.parent-settings-error').textContent=err.message;else if(e.target.id==='auth-form')document.querySelector('#form-error').textContent=err.message;else if(e.target.id==='welcome-profile-form')document.querySelector('#profile-error').textContent=err.message;else if(['parent-consent-form','revoke-consent-form'].includes(e.target.id))document.querySelector('#consent-error').textContent=err.message;else toast(err.message)}finally{submit.disabled=false}
 
 });
 
@@ -666,7 +751,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
  case'decorate':await refreshProgress();setScreen('decorate');break;
 
- case'family-offer-plans':await parentGate();break;
+ case'family-offer-plans':await showFamilyPlans();break;
 
  case'family-offer-continue':continueFromFamilyOffer();break;
 

@@ -230,3 +230,25 @@ Pemindaian kandidat sumber tidak menemukan pola private key atau token penyedia 
 Bukti lokal berada pada billing-workflow.json, billing-a11y.json dan billing-plans.png dalam artifacts/audit-20261118.
 
 Estimasi penilaian setelah perubahan lokal adalah 6,5/10 untuk pengelolaan versi/rilis dan 6,5/10 untuk implementasi alur pembayaran. Syarat menuju 8/10 tetap memerlukan backup remote yang diperiksa, uji ketiga paket Google Play dengan akun penguji berlisensi, serta uji pemulihan pada APK.
+
+
+## Penyempurnaan teknis dan layout rilis
+
+Area orang tua ditata ulang dengan font isi Andika, heading Fredoka, profil aktif dan ringkasan belajar di bagian atas. Pengaturan anak, backup, paket keluarga, privasi serta riwayat lama dikelompokkan dalam bagian lipat. Formulir memakai satu kolom di ponsel dan dua kolom bila ruang cukup. Profil bernama panjang dan label tombol tetap dapat membungkus.
+
+Pengaturan yang berhasil disimpan tetap terbuka dan menampilkan konfirmasi di dekat formulir. Kegagalan simpan ditampilkan secara inline dan isian dipertahankan. Pengubahan data anak dan penghapusan tetap memakai pemeriksaan server yang sudah ada.
+
+Tombol penawaran keluarga membuka bagian paket secara langsung sesudah konfirmasi orang tua. Alur pembayaran simulasi serta pemeriksaan aksesibilitas panel pembayaran tetap lulus setelah perubahan layout.
+
+Di engine, area soal pada latihan ejaan, literasi dan suku kata dapat digulir pada layar pendek, sementara aksi bawah tetap terjangkau. Header dengan tombol laporan disesuaikan agar nama permainan tidak terpecah secara tidak wajar pada layar sempit.
+
+Verifikasi akhir
+- 169 tes unit engine, materi, reward, penyimpanan dan kebijakan akses lulus.
+- 132 tampilan sampel diperiksa, yaitu 22 engine × 2 bahasa × 3 ukuran layar. Ukuran yang dipakai 320×640, 390×844 dan 1024×768. Tidak ditemukan error JavaScript, overflow horizontal, tombol terlihat yang lebih kecil dari ambang uji 44 CSS px, atau footer keluar viewport pada sampel akhir.
+- Ke-66 tampilan sampel Inggris tidak menghasilkan kegagalan HTTP aset yang dipantau.
+- Pemeriksaan Parents Area dengan axe tidak menemukan violation pada aturan yang dijalankan. Pemeriksaan manual TalkBack tetap belum dilakukan.
+- Parents Area tidak overflow horizontal saat ukuran teks root diperbesar menjadi 200%.
+- Simulasi penyimpanan sukses dan kegagalan jaringan membuktikan konfirmasi terlihat serta input tidak hilang.
+- Pemilihan paket, pending, batal dan restore diuji ulang menggunakan bridge lokal sintetis. Ini bukan transaksi Google Play sandbox.
+
+Bukti berada di artifacts/release-ux-20261118, termasuk after.json, after-id.json, parents-verification.json dan tangkapan layar parents-after.png. Sampel merupakan tampilan awal dari setiap engine, bukan seluruh soal dalam bank atau seluruh interaksi sampai selesai. Perubahan sesi ini belum menjadi APK/AAB baru atau deployment produksi.

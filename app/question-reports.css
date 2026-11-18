@@ -59,3 +59,20 @@ header > button.question-report-button svg { width: 22px; height: 22px; }
 .question-report-dialog .question-report-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .question-report-dialog button[type="submit"] { background: #563886; color: white; }
 .question-report-dialog button:disabled { opacity: .65; }
+
+@media (max-width: 359px) {
+ dialog header:has(> .question-report-button) > button:not(.question-report-button) {
+  flex: 0 0 64px;
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+ }
+ dialog header:has(> .question-report-button) > :is(strong, span) {
+  font-size: 17px;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  word-break: normal;
+ }
+}

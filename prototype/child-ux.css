@@ -270,3 +270,26 @@ body[data-ux-review] .discovery-heading p,body[data-ux-review] .world-eyebrow{di
   padding: 5px;
 }
 .count-scene.count-dense .count-digit { width: 34px; height: 42px; }
+
+/* Keep lesson actions reachable while the question can scroll on short screens. */
+.literacy-player .lit-shell:not(:has(.lit-summary-image)),
+.spell-player .spell-shell:not(.spell-summary) {
+ height: 100dvh;
+ min-height: 0;
+}
+.literacy-player .lit-shell:not(:has(.lit-summary-image)) > .lit-main,
+.spell-player .spell-shell:not(.spell-summary) > .spell-main {
+ flex: 1 1 0;
+ min-height: 0;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ scroll-padding-block: 16px;
+}
+.literacy-player .lit-footer,
+.spell-player .spell-shell > footer {
+ flex-shrink: 0;
+}
+.literacy-player .lit-main :focus-visible,
+.spell-player .spell-main :focus-visible {
+ scroll-margin-block: 16px;
+}
