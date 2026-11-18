@@ -1,0 +1,2 @@
+# Server-side encrypted account backups. Never bundled into Android.
+cryptography>=46.0.3,<47

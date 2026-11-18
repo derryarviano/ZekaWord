@@ -1,0 +1,4 @@
+ARG WOPH_BASE_IMAGE
+FROM ${WOPH_BASE_IMAGE}
+COPY backend /srv/woph/backend
+COPY app /srv/woph/app

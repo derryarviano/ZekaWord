@@ -1,0 +1,58 @@
+.word-board {
+  border: 0;
+  border-radius: 24px;
+  box-sizing: border-box;
+  width: min(100%, 960px);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto;
+  border-radius: 0;
+  padding: 0;
+  background: #fffaf1;
+  color: #322750;
+  overflow: auto;
+}
+.word-board::backdrop { background: #211b37a8; }
+.word-board-shell { display: grid; grid-template-rows: auto auto auto minmax(210px, 1fr) auto auto; gap: 14px; min-height: 100%; box-sizing: border-box; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.word-board-header { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.word-board-header h1 { font-size: clamp(19px, 5vw, 27px); text-align: center; margin: 0; }
+.word-board-header > span { font-size: 14px; font-weight: 700; }
+.word-board button { min-width: 48px; min-height: 64px; border: 0; border-radius: 15px; background: #eee4ff; color: #3e2c63; font: inherit; font-weight: 650; }
+.word-board button:disabled { opacity: .48; }
+.word-board button:focus-visible { outline: 3px solid #513889; outline-offset: 2px; }
+.word-board .world-icon { display: inline-flex; width: 24px; height: 24px; vertical-align: middle; }
+.word-board .world-icon svg { width: 100%; height: 100%; }
+.word-board-prompt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 6px 10px; background: #fff1c8; border-radius: 16px; }
+.word-board-prompt img { width: 56px; height: 56px; object-fit: contain; }
+.word-board-prompt div { min-width: 0; text-align: center; }
+.word-board-prompt div > span { display: block; font-size: 13px; }
+.word-board-example { display: inline-flex; font-size: clamp(29px, 8vw, 44px); line-height: 1.05; }
+.word-board-example span:nth-child(2) { color: #116659; }
+.word-board-example .is-speaking { background: #ffda64; border-radius: 5px; }
+.word-board-instruction, .word-board-status { margin: 0; text-align: center; font-size: 16px; }
+.word-board-status:empty { display: none; }
+.word-board-caption { font-size: 14px; }
+.word-board-paper { display: block; width: 100%; height: 100%; min-height: 210px; border: 2px solid #c9b5e9; border-radius: 16px; background: #fff; box-sizing: border-box; touch-action: none; cursor: crosshair; user-select: none; }
+.is-comparison .word-board-paper { touch-action: pan-y; cursor: default; }
+.word-board-topline { stroke: #ddd2e9; stroke-width: 1.5; stroke-dasharray: 4 7; }
+.word-board-baseline { stroke: #bcadd1; stroke-width: 2; stroke-dasharray: 5 6; }
+.word-board-ink path { stroke: #513895; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.word-board-actions { display: flex; gap: 8px; }
+.word-board-actions button { flex: 1; padding-inline: 8px; }
+.word-board-actions .primary { background: #5639a2; color: #fff; }
+
+.word-board-shell.is-comparison { grid-template-rows: auto auto auto auto minmax(210px, 1fr) auto auto; }
+.word-board-example { font-family: var(--letters, Andika, sans-serif); }
+@media (min-width: 700px) and (orientation: landscape) {
+ .word-board-shell { grid-template-columns: minmax(220px, .8fr) minmax(0, 1.4fr); grid-template-rows: auto auto 1fr auto; gap: 18px; }
+ .word-board-header { grid-column: 1 / -1; }
+ .word-board-prompt, .word-board-instruction { grid-column: 1; }
+ .word-board-paper, .word-board-shell.is-comparison .word-board-paper { grid-column: 2; grid-row: 2 / 4; }
+ .word-board-actions { grid-column: 1 / -1; }
+ .word-board-shell.is-comparison { grid-template-rows: auto auto auto 1fr auto; }
+ .word-board-shell.is-comparison .word-board-paper { grid-row: 2 / 5; }
+}
+
+.word-board-shell { height: 100%; min-height: 0; }
+.word-board-paper { contain: size; min-width: 0; }

@@ -1,0 +1,32 @@
+[
+  {
+    "foreground": "color-ink",
+    "background": "color-bg",
+    "ratio": 12.57
+  },
+  {
+    "foreground": "color-muted",
+    "background": "color-bg",
+    "ratio": 5.07
+  },
+  {
+    "foreground": "color-white",
+    "background": "color-primary",
+    "ratio": 5.48
+  },
+  {
+    "foreground": "color-ink",
+    "background": "color-primary-soft",
+    "ratio": 10.86
+  },
+  {
+    "foreground": "color-ink",
+    "background": "color-sky",
+    "ratio": 11.05
+  },
+  {
+    "foreground": "color-ink",
+    "background": "color-peach",
+    "ratio": 10.74
+  }
+]

@@ -1,0 +1,8615 @@
+[
+  {
+    "language": "en",
+    "text": "hello",
+    "key": "hello"
+  },
+  {
+    "language": "en",
+    "text": "he",
+    "key": "@hello:0",
+    "phonemes": "hə"
+  },
+  {
+    "language": "en",
+    "text": "llo",
+    "key": "@hello:1",
+    "phonemes": "ləʊ"
+  },
+  {
+    "language": "en",
+    "text": "morning",
+    "key": "morning"
+  },
+  {
+    "language": "en",
+    "text": "mor",
+    "key": "@morning:0",
+    "phonemes": "mɔːɹ"
+  },
+  {
+    "language": "en",
+    "text": "ning",
+    "key": "@morning:1",
+    "phonemes": "nɪŋ"
+  },
+  {
+    "language": "en",
+    "text": "apple",
+    "key": "apple"
+  },
+  {
+    "language": "en",
+    "text": "ap",
+    "key": "@apple:0",
+    "phonemes": "æp"
+  },
+  {
+    "language": "en",
+    "text": "ple",
+    "key": "@apple:1",
+    "phonemes": "əl"
+  },
+  {
+    "language": "en",
+    "text": "apples",
+    "key": "apples"
+  },
+  {
+    "language": "en",
+    "text": "ap",
+    "key": "@apples:0",
+    "phonemes": "æp"
+  },
+  {
+    "language": "en",
+    "text": "ples",
+    "key": "@apples:1",
+    "phonemes": "əlz"
+  },
+  {
+    "language": "en",
+    "text": "rabbit",
+    "key": "rabbit"
+  },
+  {
+    "language": "en",
+    "text": "rab",
+    "key": "@rabbit:0",
+    "phonemes": "ɹæb"
+  },
+  {
+    "language": "en",
+    "text": "bit",
+    "key": "@rabbit:1",
+    "phonemes": "ɪt"
+  },
+  {
+    "language": "en",
+    "text": "rabbits",
+    "key": "rabbits"
+  },
+  {
+    "language": "en",
+    "text": "rab",
+    "key": "@rabbits:0",
+    "phonemes": "ɹæb"
+  },
+  {
+    "language": "en",
+    "text": "bits",
+    "key": "@rabbits:1",
+    "phonemes": "ɪts"
+  },
+  {
+    "language": "en",
+    "text": "kitten",
+    "key": "kitten"
+  },
+  {
+    "language": "en",
+    "text": "kit",
+    "key": "@kitten:0",
+    "phonemes": "kɪt"
+  },
+  {
+    "language": "en",
+    "text": "ten",
+    "key": "@kitten:1",
+    "phonemes": "ən"
+  },
+  {
+    "language": "en",
+    "text": "kittens",
+    "key": "kittens"
+  },
+  {
+    "language": "en",
+    "text": "kit",
+    "key": "@kittens:0",
+    "phonemes": "kɪt"
+  },
+  {
+    "language": "en",
+    "text": "tens",
+    "key": "@kittens:1",
+    "phonemes": "ənz"
+  },
+  {
+    "language": "en",
+    "text": "puppy",
+    "key": "puppy"
+  },
+  {
+    "language": "en",
+    "text": "pup",
+    "key": "@puppy:0",
+    "phonemes": "pʌp"
+  },
+  {
+    "language": "en",
+    "text": "py",
+    "key": "@puppy:1",
+    "phonemes": "i"
+  },
+  {
+    "language": "en",
+    "text": "puppies",
+    "key": "puppies"
+  },
+  {
+    "language": "en",
+    "text": "pup",
+    "key": "@puppies:0",
+    "phonemes": "pʌp"
+  },
+  {
+    "language": "en",
+    "text": "pies",
+    "key": "@puppies:1",
+    "phonemes": "iz"
+  },
+  {
+    "language": "en",
+    "text": "teddy",
+    "key": "teddy"
+  },
+  {
+    "language": "en",
+    "text": "ted",
+    "key": "@teddy:0",
+    "phonemes": "tɛd"
+  },
+  {
+    "language": "en",
+    "text": "dy",
+    "key": "@teddy:1",
+    "phonemes": "i"
+  },
+  {
+    "language": "en",
+    "text": "teddies",
+    "key": "teddies"
+  },
+  {
+    "language": "en",
+    "text": "ted",
+    "key": "@teddies:0",
+    "phonemes": "tɛd"
+  },
+  {
+    "language": "en",
+    "text": "dies",
+    "key": "@teddies:1",
+    "phonemes": "iz"
+  },
+  {
+    "language": "en",
+    "text": "zebra",
+    "key": "zebra"
+  },
+  {
+    "language": "en",
+    "text": "ze",
+    "key": "@zebra:0",
+    "phonemes": "ziː"
+  },
+  {
+    "language": "en",
+    "text": "bra",
+    "key": "@zebra:1",
+    "phonemes": "bɹə"
+  },
+  {
+    "language": "en",
+    "text": "zebras",
+    "key": "zebras"
+  },
+  {
+    "language": "en",
+    "text": "ze",
+    "key": "@zebras:0",
+    "phonemes": "ziː"
+  },
+  {
+    "language": "en",
+    "text": "bras",
+    "key": "@zebras:1",
+    "phonemes": "bɹəz"
+  },
+  {
+    "language": "en",
+    "text": "tiger",
+    "key": "tiger"
+  },
+  {
+    "language": "en",
+    "text": "ti",
+    "key": "@tiger:0",
+    "phonemes": "taɪ"
+  },
+  {
+    "language": "en",
+    "text": "ger",
+    "key": "@tiger:1",
+    "phonemes": "ɡɚ"
+  },
+  {
+    "language": "en",
+    "text": "tigers",
+    "key": "tigers"
+  },
+  {
+    "language": "en",
+    "text": "ti",
+    "key": "@tigers:0",
+    "phonemes": "taɪ"
+  },
+  {
+    "language": "en",
+    "text": "gers",
+    "key": "@tigers:1",
+    "phonemes": "ɡɚz"
+  },
+  {
+    "language": "en",
+    "text": "lemon",
+    "key": "lemon"
+  },
+  {
+    "language": "en",
+    "text": "lem",
+    "key": "@lemon:0",
+    "phonemes": "lɛm"
+  },
+  {
+    "language": "en",
+    "text": "on",
+    "key": "@lemon:1",
+    "phonemes": "ən"
+  },
+  {
+    "language": "en",
+    "text": "lemons",
+    "key": "lemons"
+  },
+  {
+    "language": "en",
+    "text": "lem",
+    "key": "@lemons:0",
+    "phonemes": "lɛm"
+  },
+  {
+    "language": "en",
+    "text": "ons",
+    "key": "@lemons:1",
+    "phonemes": "ənz"
+  },
+  {
+    "language": "en",
+    "text": "table",
+    "key": "table"
+  },
+  {
+    "language": "en",
+    "text": "ta",
+    "key": "@table:0",
+    "phonemes": "teɪ"
+  },
+  {
+    "language": "en",
+    "text": "ble",
+    "key": "@table:1",
+    "phonemes": "bəl"
+  },
+  {
+    "language": "en",
+    "text": "tables",
+    "key": "tables"
+  },
+  {
+    "language": "en",
+    "text": "ta",
+    "key": "@tables:0",
+    "phonemes": "teɪ"
+  },
+  {
+    "language": "en",
+    "text": "bles",
+    "key": "@tables:1",
+    "phonemes": "bəlz"
+  },
+  {
+    "language": "en",
+    "text": "helmet",
+    "key": "helmet"
+  },
+  {
+    "language": "en",
+    "text": "hel",
+    "key": "@helmet:0",
+    "phonemes": "hɛl"
+  },
+  {
+    "language": "en",
+    "text": "met",
+    "key": "@helmet:1",
+    "phonemes": "mɪt"
+  },
+  {
+    "language": "en",
+    "text": "helmets",
+    "key": "helmets"
+  },
+  {
+    "language": "en",
+    "text": "hel",
+    "key": "@helmets:0",
+    "phonemes": "hɛl"
+  },
+  {
+    "language": "en",
+    "text": "mets",
+    "key": "@helmets:1",
+    "phonemes": "mɪts"
+  },
+  {
+    "language": "en",
+    "text": "carrot",
+    "key": "carrot"
+  },
+  {
+    "language": "en",
+    "text": "car",
+    "key": "@carrot:0",
+    "phonemes": "kæɹ"
+  },
+  {
+    "language": "en",
+    "text": "rot",
+    "key": "@carrot:1",
+    "phonemes": "ət"
+  },
+  {
+    "language": "en",
+    "text": "carrots",
+    "key": "carrots"
+  },
+  {
+    "language": "en",
+    "text": "car",
+    "key": "@carrots:0",
+    "phonemes": "kæɹ"
+  },
+  {
+    "language": "en",
+    "text": "rots",
+    "key": "@carrots:1",
+    "phonemes": "əts"
+  },
+  {
+    "language": "en",
+    "text": "lettuce",
+    "key": "lettuce"
+  },
+  {
+    "language": "en",
+    "text": "let",
+    "key": "@lettuce:0",
+    "phonemes": "lɛt"
+  },
+  {
+    "language": "en",
+    "text": "tuce",
+    "key": "@lettuce:1",
+    "phonemes": "ɪs"
+  },
+  {
+    "language": "en",
+    "text": "reading",
+    "key": "reading"
+  },
+  {
+    "language": "en",
+    "text": "read",
+    "key": "@reading:0",
+    "phonemes": "ɹiː"
+  },
+  {
+    "language": "en",
+    "text": "ing",
+    "key": "@reading:1",
+    "phonemes": "dɪŋ"
+  },
+  {
+    "language": "en",
+    "text": "writing",
+    "key": "writing"
+  },
+  {
+    "language": "en",
+    "text": "writ",
+    "key": "@writing:0",
+    "phonemes": "ɹaɪ"
+  },
+  {
+    "language": "en",
+    "text": "ing",
+    "key": "@writing:1",
+    "phonemes": "tɪŋ"
+  },
+  {
+    "language": "en",
+    "text": "banana",
+    "key": "banana"
+  },
+  {
+    "language": "en",
+    "text": "ba",
+    "key": "@banana:0",
+    "phonemes": "bə"
+  },
+  {
+    "language": "en",
+    "text": "na",
+    "key": "@banana:1",
+    "phonemes": "næ"
+  },
+  {
+    "language": "en",
+    "text": "na",
+    "key": "@banana:2",
+    "phonemes": "nə"
+  },
+  {
+    "language": "en",
+    "text": "elephant",
+    "key": "elephant"
+  },
+  {
+    "language": "en",
+    "text": "el",
+    "key": "@elephant:0",
+    "phonemes": "ɛl"
+  },
+  {
+    "language": "en",
+    "text": "e",
+    "key": "@elephant:1",
+    "phonemes": "ə"
+  },
+  {
+    "language": "en",
+    "text": "phant",
+    "key": "@elephant:2",
+    "phonemes": "fənt"
+  },
+  {
+    "language": "en",
+    "text": "butterfly",
+    "key": "butterfly"
+  },
+  {
+    "language": "en",
+    "text": "but",
+    "key": "@butterfly:0",
+    "phonemes": "bʌ"
+  },
+  {
+    "language": "en",
+    "text": "ter",
+    "key": "@butterfly:1",
+    "phonemes": "tɚ"
+  },
+  {
+    "language": "en",
+    "text": "fly",
+    "key": "@butterfly:2",
+    "phonemes": "flaɪ"
+  },
+  {
+    "language": "en",
+    "text": "bananas",
+    "key": "bananas"
+  },
+  {
+    "language": "en",
+    "text": "ba",
+    "key": "@bananas:0",
+    "phonemes": "bə"
+  },
+  {
+    "language": "en",
+    "text": "na",
+    "key": "@bananas:1",
+    "phonemes": "næ"
+  },
+  {
+    "language": "en",
+    "text": "nas",
+    "key": "@bananas:2",
+    "phonemes": "nəz"
+  },
+  {
+    "language": "en",
+    "text": "elephants",
+    "key": "elephants"
+  },
+  {
+    "language": "en",
+    "text": "el",
+    "key": "@elephants:0",
+    "phonemes": "ɛl"
+  },
+  {
+    "language": "en",
+    "text": "e",
+    "key": "@elephants:1",
+    "phonemes": "ə"
+  },
+  {
+    "language": "en",
+    "text": "phants",
+    "key": "@elephants:2",
+    "phonemes": "fənts"
+  },
+  {
+    "language": "en",
+    "text": "Start at the yellow dot. Follow the arrows with your finger.",
+    "key": "Start at the yellow dot. Follow the arrows with your finger."
+  },
+  {
+    "language": "en",
+    "text": "Start at a big letter. Draw a path through the empty spaces to its little letter.",
+    "key": "Start at a big letter. Draw a path through the empty spaces to its little letter."
+  },
+  {
+    "language": "en",
+    "text": "Start with one. Tap the numbers in order.",
+    "key": "Start with one. Tap the numbers in order."
+  },
+  {
+    "language": "en",
+    "text": "Look at the example. Tap the same letter.",
+    "key": "Look at the example. Tap the same letter."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the word. Tap the letters to build it.",
+    "key": "Listen to the word. Tap the letters to build it."
+  },
+  {
+    "language": "en",
+    "text": "Look at the shape. Tap the shape that matches.",
+    "key": "Look at the shape. Tap the shape that matches."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the word. Have a go at saying it.",
+    "key": "Listen to the word. Have a go at saying it."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the sentence. Tap the words to put them in order.",
+    "key": "Listen to the sentence. Tap the words to put them in order."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the word. Tap once for each beat you hear.",
+    "key": "Listen to the word. Tap once for each beat you hear."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the new word. Change the marked letter.",
+    "key": "Listen to the new word. Change the marked letter."
+  },
+  {
+    "language": "en",
+    "text": "Drag a carrot to my mouth. Brush dusty spots gently. Tap the bed for a little rest.",
+    "key": "Drag a carrot to my mouth. Brush dusty spots gently. Tap the bed for a little rest."
+  },
+  {
+    "language": "en",
+    "text": "Drag the carrot to my mouth.",
+    "key": "Drag the carrot to my mouth."
+  },
+  {
+    "language": "en",
+    "text": "Gently brush each dusty spot back and forth a few times.",
+    "key": "Gently brush each dusty spot back and forth a few times."
+  },
+  {
+    "language": "en",
+    "text": "All clean! Thank you for brushing gently.",
+    "key": "All clean! Thank you for brushing gently."
+  },
+  {
+    "language": "en",
+    "text": "Hello, little friend!",
+    "key": "Hello, little friend!"
+  },
+  {
+    "language": "en",
+    "text": "Yum! Thank you for feeding me.",
+    "key": "Yum! Thank you for feeding me."
+  },
+  {
+    "language": "en",
+    "text": "My tummy is full. Let us play and learn!",
+    "key": "My tummy is full. Let us play and learn!"
+  },
+  {
+    "language": "en",
+    "text": "Time for a little rest. Good night!",
+    "key": "Time for a little rest. Good night!"
+  },
+  {
+    "language": "en",
+    "text": "Good morning! I am ready to play.",
+    "key": "Good morning! I am ready to play."
+  },
+  {
+    "language": "en",
+    "text": "Let us play a learning game to earn more coins.",
+    "key": "Let us play a learning game to earn more coins."
+  },
+  {
+    "language": "en",
+    "text": "cat",
+    "key": "cat"
+  },
+  {
+    "language": "en",
+    "text": "Slide, blend, discover",
+    "key": "Slide, blend, discover"
+  },
+  {
+    "language": "en",
+    "text": "sun",
+    "key": "sun"
+  },
+  {
+    "language": "en",
+    "text": "bus",
+    "key": "bus"
+  },
+  {
+    "language": "en",
+    "text": "yam",
+    "key": "yam"
+  },
+  {
+    "language": "en",
+    "text": "cup",
+    "key": "cup"
+  },
+  {
+    "language": "en",
+    "text": "hat",
+    "key": "hat"
+  },
+  {
+    "language": "en",
+    "text": "hen",
+    "key": "hen"
+  },
+  {
+    "language": "en",
+    "text": "map",
+    "key": "map"
+  },
+  {
+    "language": "en",
+    "text": "bag",
+    "key": "bag"
+  },
+  {
+    "language": "en",
+    "text": "ant",
+    "key": "ant"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound",
+    "key": "Find the same beginning sound"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound cup?",
+    "key": "Find the same beginning sound cup?"
+  },
+  {
+    "language": "en",
+    "text": "sock",
+    "key": "sock"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound sock?",
+    "key": "Find the same beginning sound sock?"
+  },
+  {
+    "language": "en",
+    "text": "book",
+    "key": "book"
+  },
+  {
+    "language": "en",
+    "text": "moon",
+    "key": "moon"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound book?",
+    "key": "Find the same beginning sound book?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound ant?",
+    "key": "Find the same beginning sound ant?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound map?",
+    "key": "Find the same beginning sound map?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound cat?",
+    "key": "Find the same beginning sound cat?"
+  },
+  {
+    "language": "en",
+    "text": "fish",
+    "key": "fish"
+  },
+  {
+    "language": "en",
+    "text": "foot",
+    "key": "foot"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound foot?",
+    "key": "Find the same beginning sound foot?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound hen?",
+    "key": "Find the same beginning sound hen?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound hat?",
+    "key": "Find the same beginning sound hat?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound bus?",
+    "key": "Find the same beginning sound bus?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound apple?",
+    "key": "Find the same beginning sound apple?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound moon?",
+    "key": "Find the same beginning sound moon?"
+  },
+  {
+    "language": "en",
+    "text": "leaf",
+    "key": "leaf"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound lemon?",
+    "key": "Find the same beginning sound lemon?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound sun?",
+    "key": "Find the same beginning sound sun?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound fish?",
+    "key": "Find the same beginning sound fish?"
+  },
+  {
+    "language": "en",
+    "text": "seed",
+    "key": "seed"
+  },
+  {
+    "language": "en",
+    "text": "cloud",
+    "key": "cloud"
+  },
+  {
+    "language": "en",
+    "text": "snake",
+    "key": "snake"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound teddy?",
+    "key": "Find the same beginning sound teddy?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound table?",
+    "key": "Find the same beginning sound table?"
+  },
+  {
+    "language": "en",
+    "text": "ball",
+    "key": "ball"
+  },
+  {
+    "language": "en",
+    "text": "car",
+    "key": "car"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound leaf?",
+    "key": "Find the same beginning sound leaf?"
+  },
+  {
+    "language": "en",
+    "text": "pen",
+    "key": "pen"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound pen?",
+    "key": "Find the same beginning sound pen?"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound puppy?",
+    "key": "Find the same beginning sound puppy?"
+  },
+  {
+    "language": "en",
+    "text": "lamp",
+    "key": "lamp"
+  },
+  {
+    "language": "en",
+    "text": "Find the same beginning sound tiger?",
+    "key": "Find the same beginning sound tiger?"
+  },
+  {
+    "language": "en",
+    "text": "Tap the word beats",
+    "key": "Tap the word beats"
+  },
+  {
+    "language": "en",
+    "text": "wheel",
+    "key": "wheel"
+  },
+  {
+    "language": "en",
+    "text": "Wopi",
+    "key": "Wopi"
+  },
+  {
+    "language": "en",
+    "text": "Bipi",
+    "key": "Bipi"
+  },
+  {
+    "language": "en",
+    "text": "Mimo",
+    "key": "Mimo"
+  },
+  {
+    "language": "en",
+    "text": "Lumi",
+    "key": "Lumi"
+  },
+  {
+    "language": "en",
+    "text": "letter",
+    "key": "letter"
+  },
+  {
+    "language": "en",
+    "text": "number",
+    "key": "number"
+  },
+  {
+    "language": "en",
+    "text": "Make a new word",
+    "key": "Make a new word"
+  },
+  {
+    "language": "en",
+    "text": "c",
+    "key": "c"
+  },
+  {
+    "language": "en",
+    "text": "m",
+    "key": "m"
+  },
+  {
+    "language": "en",
+    "text": "h",
+    "key": "h"
+  },
+  {
+    "language": "en",
+    "text": "Change cat to hat.",
+    "key": "Change cat to hat."
+  },
+  {
+    "language": "en",
+    "text": "fun",
+    "key": "fun"
+  },
+  {
+    "language": "en",
+    "text": "f",
+    "key": "f"
+  },
+  {
+    "language": "en",
+    "text": "s",
+    "key": "s"
+  },
+  {
+    "language": "en",
+    "text": "Change sun to fun.",
+    "key": "Change sun to fun."
+  },
+  {
+    "language": "en",
+    "text": "bun",
+    "key": "bun"
+  },
+  {
+    "language": "en",
+    "text": "n",
+    "key": "n"
+  },
+  {
+    "language": "en",
+    "text": "Change bus to bun.",
+    "key": "Change bus to bun."
+  },
+  {
+    "language": "en",
+    "text": "Change mat to cat.",
+    "key": "Change mat to cat."
+  },
+  {
+    "language": "en",
+    "text": "van",
+    "key": "van"
+  },
+  {
+    "language": "en",
+    "text": "v",
+    "key": "v"
+  },
+  {
+    "language": "en",
+    "text": "p",
+    "key": "p"
+  },
+  {
+    "language": "en",
+    "text": "Change pan to van.",
+    "key": "Change pan to van."
+  },
+  {
+    "language": "en",
+    "text": "hot",
+    "key": "hot"
+  },
+  {
+    "language": "en",
+    "text": "o",
+    "key": "o"
+  },
+  {
+    "language": "en",
+    "text": "a",
+    "key": "a"
+  },
+  {
+    "language": "en",
+    "text": "Change hat to hot.",
+    "key": "Change hat to hot."
+  },
+  {
+    "language": "en",
+    "text": "e",
+    "key": "e"
+  },
+  {
+    "language": "en",
+    "text": "Change pan to pen.",
+    "key": "Change pan to pen."
+  },
+  {
+    "language": "en",
+    "text": "cap",
+    "key": "cap"
+  },
+  {
+    "language": "en",
+    "text": "t",
+    "key": "t"
+  },
+  {
+    "language": "en",
+    "text": "Change cat to cap.",
+    "key": "Change cat to cap."
+  },
+  {
+    "language": "en",
+    "text": "sat",
+    "key": "sat"
+  },
+  {
+    "language": "en",
+    "text": "i",
+    "key": "i"
+  },
+  {
+    "language": "en",
+    "text": "Change sit to sat.",
+    "key": "Change sit to sat."
+  },
+  {
+    "language": "en",
+    "text": "pot",
+    "key": "pot"
+  },
+  {
+    "language": "en",
+    "text": "Change pet to pot.",
+    "key": "Change pet to pot."
+  },
+  {
+    "language": "en",
+    "text": "red",
+    "key": "red"
+  },
+  {
+    "language": "en",
+    "text": "r",
+    "key": "r"
+  },
+  {
+    "language": "en",
+    "text": "b",
+    "key": "b"
+  },
+  {
+    "language": "en",
+    "text": "Change bed to red.",
+    "key": "Change bed to red."
+  },
+  {
+    "language": "en",
+    "text": "pan",
+    "key": "pan"
+  },
+  {
+    "language": "en",
+    "text": "Change pin to pan.",
+    "key": "Change pin to pan."
+  },
+  {
+    "language": "en",
+    "text": "Change hat to cat.",
+    "key": "Change hat to cat."
+  },
+  {
+    "language": "en",
+    "text": "Change fun to sun.",
+    "key": "Change fun to sun."
+  },
+  {
+    "language": "en",
+    "text": "Change bun to bus.",
+    "key": "Change bun to bus."
+  },
+  {
+    "language": "en",
+    "text": "mat",
+    "key": "mat"
+  },
+  {
+    "language": "en",
+    "text": "Change cat to mat.",
+    "key": "Change cat to mat."
+  },
+  {
+    "language": "en",
+    "text": "Change van to pan.",
+    "key": "Change van to pan."
+  },
+  {
+    "language": "en",
+    "text": "Change hot to hat.",
+    "key": "Change hot to hat."
+  },
+  {
+    "language": "en",
+    "text": "Change pen to pan.",
+    "key": "Change pen to pan."
+  },
+  {
+    "language": "en",
+    "text": "Change cap to cat.",
+    "key": "Change cap to cat."
+  },
+  {
+    "language": "en",
+    "text": "sit",
+    "key": "sit"
+  },
+  {
+    "language": "en",
+    "text": "Change sat to sit.",
+    "key": "Change sat to sit."
+  },
+  {
+    "language": "en",
+    "text": "pet",
+    "key": "pet"
+  },
+  {
+    "language": "en",
+    "text": "Change pot to pet.",
+    "key": "Change pot to pet."
+  },
+  {
+    "language": "en",
+    "text": "bed",
+    "key": "bed"
+  },
+  {
+    "language": "en",
+    "text": "Change red to bed.",
+    "key": "Change red to bed."
+  },
+  {
+    "language": "en",
+    "text": "pin",
+    "key": "pin"
+  },
+  {
+    "language": "en",
+    "text": "Change pan to pin.",
+    "key": "Change pan to pin."
+  },
+  {
+    "language": "en",
+    "text": "bad",
+    "key": "bad"
+  },
+  {
+    "language": "en",
+    "text": "Change bed to bad.",
+    "key": "Change bed to bad."
+  },
+  {
+    "language": "en",
+    "text": "g",
+    "key": "g"
+  },
+  {
+    "language": "en",
+    "text": "d",
+    "key": "d"
+  },
+  {
+    "language": "en",
+    "text": "Change bad to bag.",
+    "key": "Change bad to bag."
+  },
+  {
+    "language": "en",
+    "text": "bug",
+    "key": "bug"
+  },
+  {
+    "language": "en",
+    "text": "u",
+    "key": "u"
+  },
+  {
+    "language": "en",
+    "text": "Change bag to bug.",
+    "key": "Change bag to bug."
+  },
+  {
+    "language": "en",
+    "text": "Change bug to bus.",
+    "key": "Change bug to bus."
+  },
+  {
+    "language": "en",
+    "text": "but",
+    "key": "but"
+  },
+  {
+    "language": "en",
+    "text": "Change bus to but.",
+    "key": "Change bus to but."
+  },
+  {
+    "language": "en",
+    "text": "bat",
+    "key": "bat"
+  },
+  {
+    "language": "en",
+    "text": "Change but to bat.",
+    "key": "Change but to bat."
+  },
+  {
+    "language": "en",
+    "text": "Change bat to hat.",
+    "key": "Change bat to hat."
+  },
+  {
+    "language": "en",
+    "text": "Change hat to mat.",
+    "key": "Change hat to mat."
+  },
+  {
+    "language": "en",
+    "text": "Change mat to map.",
+    "key": "Change mat to map."
+  },
+  {
+    "language": "en",
+    "text": "mop",
+    "key": "mop"
+  },
+  {
+    "language": "en",
+    "text": "Change map to mop.",
+    "key": "Change map to mop."
+  },
+  {
+    "language": "en",
+    "text": "top",
+    "key": "top"
+  },
+  {
+    "language": "en",
+    "text": "Change mop to top.",
+    "key": "Change mop to top."
+  },
+  {
+    "language": "en",
+    "text": "tip",
+    "key": "tip"
+  },
+  {
+    "language": "en",
+    "text": "Change top to tip.",
+    "key": "Change top to tip."
+  },
+  {
+    "language": "en",
+    "text": "Build the sentence",
+    "key": "Build the sentence"
+  },
+  {
+    "language": "en",
+    "text": "I buy apples.",
+    "key": "I buy apples."
+  },
+  {
+    "language": "en",
+    "text": "I",
+    "key": "I"
+  },
+  {
+    "language": "en",
+    "text": "buy",
+    "key": "buy"
+  },
+  {
+    "language": "en",
+    "text": "Wopi goes to the market.",
+    "key": "Wopi goes to the market."
+  },
+  {
+    "language": "en",
+    "text": "goes",
+    "key": "goes"
+  },
+  {
+    "language": "en",
+    "text": "to",
+    "key": "to"
+  },
+  {
+    "language": "en",
+    "text": "the",
+    "key": "the"
+  },
+  {
+    "language": "en",
+    "text": "market",
+    "key": "market"
+  },
+  {
+    "language": "en",
+    "text": "Wopi chooses apples.",
+    "key": "Wopi chooses apples."
+  },
+  {
+    "language": "en",
+    "text": "chooses",
+    "key": "chooses"
+  },
+  {
+    "language": "en",
+    "text": "I read a book.",
+    "key": "I read a book."
+  },
+  {
+    "language": "en",
+    "text": "read",
+    "key": "read"
+  },
+  {
+    "language": "en",
+    "text": "Bipi goes to school.",
+    "key": "Bipi goes to school."
+  },
+  {
+    "language": "en",
+    "text": "school",
+    "key": "school"
+  },
+  {
+    "language": "en",
+    "text": "The teacher shares a book.",
+    "key": "The teacher shares a book."
+  },
+  {
+    "language": "en",
+    "text": "The",
+    "key": "The"
+  },
+  {
+    "language": "en",
+    "text": "teacher",
+    "key": "teacher"
+  },
+  {
+    "language": "en",
+    "text": "shares",
+    "key": "shares"
+  },
+  {
+    "language": "en",
+    "text": "I see a zebra.",
+    "key": "I see a zebra."
+  },
+  {
+    "language": "en",
+    "text": "see",
+    "key": "see"
+  },
+  {
+    "language": "en",
+    "text": "Mimo visits the zoo.",
+    "key": "Mimo visits the zoo."
+  },
+  {
+    "language": "en",
+    "text": "visits",
+    "key": "visits"
+  },
+  {
+    "language": "en",
+    "text": "zoo",
+    "key": "zoo"
+  },
+  {
+    "language": "en",
+    "text": "Mimo sees a zebra.",
+    "key": "Mimo sees a zebra."
+  },
+  {
+    "language": "en",
+    "text": "sees",
+    "key": "sees"
+  },
+  {
+    "language": "en",
+    "text": "I see a cup.",
+    "key": "I see a cup."
+  },
+  {
+    "language": "en",
+    "text": "Wopi is at home.",
+    "key": "Wopi is at home."
+  },
+  {
+    "language": "en",
+    "text": "is",
+    "key": "is"
+  },
+  {
+    "language": "en",
+    "text": "at",
+    "key": "at"
+  },
+  {
+    "language": "en",
+    "text": "home",
+    "key": "home"
+  },
+  {
+    "language": "en",
+    "text": "Wopi finds a cup.",
+    "key": "Wopi finds a cup."
+  },
+  {
+    "language": "en",
+    "text": "finds",
+    "key": "finds"
+  },
+  {
+    "language": "en",
+    "text": "I water a seed.",
+    "key": "I water a seed."
+  },
+  {
+    "language": "en",
+    "text": "water",
+    "key": "water"
+  },
+  {
+    "language": "en",
+    "text": "Bipi visits the garden.",
+    "key": "Bipi visits the garden."
+  },
+  {
+    "language": "en",
+    "text": "garden",
+    "key": "garden"
+  },
+  {
+    "language": "en",
+    "text": "Bipi plants a seed.",
+    "key": "Bipi plants a seed."
+  },
+  {
+    "language": "en",
+    "text": "plants",
+    "key": "plants"
+  },
+  {
+    "language": "en",
+    "text": "I see a cow.",
+    "key": "I see a cow."
+  },
+  {
+    "language": "en",
+    "text": "cow",
+    "key": "cow"
+  },
+  {
+    "language": "en",
+    "text": "Mimo visits the farm.",
+    "key": "Mimo visits the farm."
+  },
+  {
+    "language": "en",
+    "text": "farm",
+    "key": "farm"
+  },
+  {
+    "language": "en",
+    "text": "Mimo sees a cow.",
+    "key": "Mimo sees a cow."
+  },
+  {
+    "language": "en",
+    "text": "I mix the food.",
+    "key": "I mix the food."
+  },
+  {
+    "language": "en",
+    "text": "mix",
+    "key": "mix"
+  },
+  {
+    "language": "en",
+    "text": "food",
+    "key": "food"
+  },
+  {
+    "language": "en",
+    "text": "Wopi visits the kitchen.",
+    "key": "Wopi visits the kitchen."
+  },
+  {
+    "language": "en",
+    "text": "kitchen",
+    "key": "kitchen"
+  },
+  {
+    "language": "en",
+    "text": "The cook puts food in a bowl.",
+    "key": "The cook puts food in a bowl."
+  },
+  {
+    "language": "en",
+    "text": "cook",
+    "key": "cook"
+  },
+  {
+    "language": "en",
+    "text": "puts",
+    "key": "puts"
+  },
+  {
+    "language": "en",
+    "text": "in",
+    "key": "in"
+  },
+  {
+    "language": "en",
+    "text": "bowl",
+    "key": "bowl"
+  },
+  {
+    "language": "en",
+    "text": "I can hop.",
+    "key": "I can hop."
+  },
+  {
+    "language": "en",
+    "text": "can",
+    "key": "can"
+  },
+  {
+    "language": "en",
+    "text": "hop",
+    "key": "hop"
+  },
+  {
+    "language": "en",
+    "text": "Bipi goes to the park.",
+    "key": "Bipi goes to the park."
+  },
+  {
+    "language": "en",
+    "text": "park",
+    "key": "park"
+  },
+  {
+    "language": "en",
+    "text": "Bipi sees a friend.",
+    "key": "Bipi sees a friend."
+  },
+  {
+    "language": "en",
+    "text": "friend",
+    "key": "friend"
+  },
+  {
+    "language": "en",
+    "text": "I can help.",
+    "key": "I can help."
+  },
+  {
+    "language": "en",
+    "text": "help",
+    "key": "help"
+  },
+  {
+    "language": "en",
+    "text": "Wopi brings a teddy to the clinic.",
+    "key": "Wopi brings a teddy to the clinic."
+  },
+  {
+    "language": "en",
+    "text": "brings",
+    "key": "brings"
+  },
+  {
+    "language": "en",
+    "text": "clinic",
+    "key": "clinic"
+  },
+  {
+    "language": "en",
+    "text": "The doctor checks the teddy.",
+    "key": "The doctor checks the teddy."
+  },
+  {
+    "language": "en",
+    "text": "doctor",
+    "key": "doctor"
+  },
+  {
+    "language": "en",
+    "text": "checks",
+    "key": "checks"
+  },
+  {
+    "language": "en",
+    "text": "We can help.",
+    "key": "We can help."
+  },
+  {
+    "language": "en",
+    "text": "We",
+    "key": "We"
+  },
+  {
+    "language": "en",
+    "text": "Bipi visits the fire station.",
+    "key": "Bipi visits the fire station."
+  },
+  {
+    "language": "en",
+    "text": "fire",
+    "key": "fire"
+  },
+  {
+    "language": "en",
+    "text": "station",
+    "key": "station"
+  },
+  {
+    "language": "en",
+    "text": "The firefighter checks the hose.",
+    "key": "The firefighter checks the hose."
+  },
+  {
+    "language": "en",
+    "text": "firefighter",
+    "key": "firefighter"
+  },
+  {
+    "language": "en",
+    "text": "hose",
+    "key": "hose"
+  },
+  {
+    "language": "en",
+    "text": "We fix a van.",
+    "key": "We fix a van."
+  },
+  {
+    "language": "en",
+    "text": "fix",
+    "key": "fix"
+  },
+  {
+    "language": "en",
+    "text": "Mimo visits the workshop.",
+    "key": "Mimo visits the workshop."
+  },
+  {
+    "language": "en",
+    "text": "workshop",
+    "key": "workshop"
+  },
+  {
+    "language": "en",
+    "text": "The mechanic checks a wheel.",
+    "key": "The mechanic checks a wheel."
+  },
+  {
+    "language": "en",
+    "text": "mechanic",
+    "key": "mechanic"
+  },
+  {
+    "language": "en",
+    "text": "I ride a bus.",
+    "key": "I ride a bus."
+  },
+  {
+    "language": "en",
+    "text": "ride",
+    "key": "ride"
+  },
+  {
+    "language": "en",
+    "text": "Wopi waits at the bus stop.",
+    "key": "Wopi waits at the bus stop."
+  },
+  {
+    "language": "en",
+    "text": "waits",
+    "key": "waits"
+  },
+  {
+    "language": "en",
+    "text": "stop",
+    "key": "stop"
+  },
+  {
+    "language": "en",
+    "text": "The driver stops the bus.",
+    "key": "The driver stops the bus."
+  },
+  {
+    "language": "en",
+    "text": "driver",
+    "key": "driver"
+  },
+  {
+    "language": "en",
+    "text": "stops",
+    "key": "stops"
+  },
+  {
+    "language": "en",
+    "text": "I carry a bag.",
+    "key": "I carry a bag."
+  },
+  {
+    "language": "en",
+    "text": "carry",
+    "key": "carry"
+  },
+  {
+    "language": "en",
+    "text": "We choose a lemon.",
+    "key": "We choose a lemon."
+  },
+  {
+    "language": "en",
+    "text": "choose",
+    "key": "choose"
+  },
+  {
+    "language": "en",
+    "text": "The apples are here.",
+    "key": "The apples are here."
+  },
+  {
+    "language": "en",
+    "text": "are",
+    "key": "are"
+  },
+  {
+    "language": "en",
+    "text": "here",
+    "key": "here"
+  },
+  {
+    "language": "en",
+    "text": "I want a banana.",
+    "key": "I want a banana."
+  },
+  {
+    "language": "en",
+    "text": "want",
+    "key": "want"
+  },
+  {
+    "language": "en",
+    "text": "Wopi holds the bag.",
+    "key": "Wopi holds the bag."
+  },
+  {
+    "language": "en",
+    "text": "holds",
+    "key": "holds"
+  },
+  {
+    "language": "en",
+    "text": "The shop is open.",
+    "key": "The shop is open."
+  },
+  {
+    "language": "en",
+    "text": "shop",
+    "key": "shop"
+  },
+  {
+    "language": "en",
+    "text": "open",
+    "key": "open"
+  },
+  {
+    "language": "en",
+    "text": "We buy some carrots.",
+    "key": "We buy some carrots."
+  },
+  {
+    "language": "en",
+    "text": "some",
+    "key": "some"
+  },
+  {
+    "language": "en",
+    "text": "The bag is full.",
+    "key": "The bag is full."
+  },
+  {
+    "language": "en",
+    "text": "full",
+    "key": "full"
+  },
+  {
+    "language": "en",
+    "text": "We say thank you.",
+    "key": "We say thank you."
+  },
+  {
+    "language": "en",
+    "text": "say",
+    "key": "say"
+  },
+  {
+    "language": "en",
+    "text": "thank",
+    "key": "thank"
+  },
+  {
+    "language": "en",
+    "text": "you",
+    "key": "you"
+  },
+  {
+    "language": "en",
+    "text": "I hold a pen.",
+    "key": "I hold a pen."
+  },
+  {
+    "language": "en",
+    "text": "hold",
+    "key": "hold"
+  },
+  {
+    "language": "en",
+    "text": "We open a book.",
+    "key": "We open a book."
+  },
+  {
+    "language": "en",
+    "text": "The teacher is here.",
+    "key": "The teacher is here."
+  },
+  {
+    "language": "en",
+    "text": "Bipi draws a ball.",
+    "key": "Bipi draws a ball."
+  },
+  {
+    "language": "en",
+    "text": "draws",
+    "key": "draws"
+  },
+  {
+    "language": "en",
+    "text": "We sit together.",
+    "key": "We sit together."
+  },
+  {
+    "language": "en",
+    "text": "together",
+    "key": "together"
+  },
+  {
+    "language": "en",
+    "text": "My book is open.",
+    "key": "My book is open."
+  },
+  {
+    "language": "en",
+    "text": "My",
+    "key": "My"
+  },
+  {
+    "language": "en",
+    "text": "I put the pen down.",
+    "key": "I put the pen down."
+  },
+  {
+    "language": "en",
+    "text": "put",
+    "key": "put"
+  },
+  {
+    "language": "en",
+    "text": "down",
+    "key": "down"
+  },
+  {
+    "language": "en",
+    "text": "We share the crayons.",
+    "key": "We share the crayons."
+  },
+  {
+    "language": "en",
+    "text": "share",
+    "key": "share"
+  },
+  {
+    "language": "en",
+    "text": "crayons",
+    "key": "crayons"
+  },
+  {
+    "language": "en",
+    "text": "I listen to the teacher.",
+    "key": "I listen to the teacher."
+  },
+  {
+    "language": "en",
+    "text": "listen",
+    "key": "listen"
+  },
+  {
+    "language": "en",
+    "text": "I see a tiger.",
+    "key": "I see a tiger."
+  },
+  {
+    "language": "en",
+    "text": "The elephant is big.",
+    "key": "The elephant is big."
+  },
+  {
+    "language": "en",
+    "text": "big",
+    "key": "big"
+  },
+  {
+    "language": "en",
+    "text": "The rabbit has ears.",
+    "key": "The rabbit has ears."
+  },
+  {
+    "language": "en",
+    "text": "has",
+    "key": "has"
+  },
+  {
+    "language": "en",
+    "text": "ears",
+    "key": "ears"
+  },
+  {
+    "language": "en",
+    "text": "We walk together.",
+    "key": "We walk together."
+  },
+  {
+    "language": "en",
+    "text": "walk",
+    "key": "walk"
+  },
+  {
+    "language": "en",
+    "text": "The tiger has stripes.",
+    "key": "The tiger has stripes."
+  },
+  {
+    "language": "en",
+    "text": "stripes",
+    "key": "stripes"
+  },
+  {
+    "language": "en",
+    "text": "I see an elephant.",
+    "key": "I see an elephant."
+  },
+  {
+    "language": "en",
+    "text": "an",
+    "key": "an"
+  },
+  {
+    "language": "en",
+    "text": "The zebra has stripes.",
+    "key": "The zebra has stripes."
+  },
+  {
+    "language": "en",
+    "text": "The keeper brings food.",
+    "key": "The keeper brings food."
+  },
+  {
+    "language": "en",
+    "text": "keeper",
+    "key": "keeper"
+  },
+  {
+    "language": "en",
+    "text": "We watch from here.",
+    "key": "We watch from here."
+  },
+  {
+    "language": "en",
+    "text": "watch",
+    "key": "watch"
+  },
+  {
+    "language": "en",
+    "text": "from",
+    "key": "from"
+  },
+  {
+    "language": "en",
+    "text": "I open my book.",
+    "key": "I open my book."
+  },
+  {
+    "language": "en",
+    "text": "my",
+    "key": "my"
+  },
+  {
+    "language": "en",
+    "text": "The cup is here.",
+    "key": "The cup is here."
+  },
+  {
+    "language": "en",
+    "text": "We tidy the toys.",
+    "key": "We tidy the toys."
+  },
+  {
+    "language": "en",
+    "text": "tidy",
+    "key": "tidy"
+  },
+  {
+    "language": "en",
+    "text": "toys",
+    "key": "toys"
+  },
+  {
+    "language": "en",
+    "text": "I see a lamp.",
+    "key": "I see a lamp."
+  },
+  {
+    "language": "en",
+    "text": "The teddy is soft.",
+    "key": "The teddy is soft."
+  },
+  {
+    "language": "en",
+    "text": "soft",
+    "key": "soft"
+  },
+  {
+    "language": "en",
+    "text": "We sit at home.",
+    "key": "We sit at home."
+  },
+  {
+    "language": "en",
+    "text": "I put on a shirt.",
+    "key": "I put on a shirt."
+  },
+  {
+    "language": "en",
+    "text": "on",
+    "key": "on"
+  },
+  {
+    "language": "en",
+    "text": "shirt",
+    "key": "shirt"
+  },
+  {
+    "language": "en",
+    "text": "My hat is here.",
+    "key": "My hat is here."
+  },
+  {
+    "language": "en",
+    "text": "We read together.",
+    "key": "We read together."
+  },
+  {
+    "language": "en",
+    "text": "I see a leaf.",
+    "key": "I see a leaf."
+  },
+  {
+    "language": "en",
+    "text": "The seed is small.",
+    "key": "The seed is small."
+  },
+  {
+    "language": "en",
+    "text": "small",
+    "key": "small"
+  },
+  {
+    "language": "en",
+    "text": "We water the plants.",
+    "key": "We water the plants."
+  },
+  {
+    "language": "en",
+    "text": "A butterfly flies past.",
+    "key": "A butterfly flies past."
+  },
+  {
+    "language": "en",
+    "text": "A",
+    "key": "A"
+  },
+  {
+    "language": "en",
+    "text": "flies",
+    "key": "flies"
+  },
+  {
+    "language": "en",
+    "text": "past",
+    "key": "past"
+  },
+  {
+    "language": "en",
+    "text": "I see some lettuce.",
+    "key": "I see some lettuce."
+  },
+  {
+    "language": "en",
+    "text": "We pick a carrot.",
+    "key": "We pick a carrot."
+  },
+  {
+    "language": "en",
+    "text": "pick",
+    "key": "pick"
+  },
+  {
+    "language": "en",
+    "text": "The leaf is green.",
+    "key": "The leaf is green."
+  },
+  {
+    "language": "en",
+    "text": "green",
+    "key": "green"
+  },
+  {
+    "language": "en",
+    "text": "A cloud is above us.",
+    "key": "A cloud is above us."
+  },
+  {
+    "language": "en",
+    "text": "above",
+    "key": "above"
+  },
+  {
+    "language": "en",
+    "text": "us",
+    "key": "us"
+  },
+  {
+    "language": "en",
+    "text": "We watch the seed grow.",
+    "key": "We watch the seed grow."
+  },
+  {
+    "language": "en",
+    "text": "grow",
+    "key": "grow"
+  },
+  {
+    "language": "en",
+    "text": "I see a hen.",
+    "key": "I see a hen."
+  },
+  {
+    "language": "en",
+    "text": "The rabbit is small.",
+    "key": "The rabbit is small."
+  },
+  {
+    "language": "en",
+    "text": "We visit the farmer.",
+    "key": "We visit the farmer."
+  },
+  {
+    "language": "en",
+    "text": "visit",
+    "key": "visit"
+  },
+  {
+    "language": "en",
+    "text": "farmer",
+    "key": "farmer"
+  },
+  {
+    "language": "en",
+    "text": "The hen walks here.",
+    "key": "The hen walks here."
+  },
+  {
+    "language": "en",
+    "text": "walks",
+    "key": "walks"
+  },
+  {
+    "language": "en",
+    "text": "The farmer brings water.",
+    "key": "The farmer brings water."
+  },
+  {
+    "language": "en",
+    "text": "I see a puppy.",
+    "key": "I see a puppy."
+  },
+  {
+    "language": "en",
+    "text": "We close the gate.",
+    "key": "We close the gate."
+  },
+  {
+    "language": "en",
+    "text": "close",
+    "key": "close"
+  },
+  {
+    "language": "en",
+    "text": "gate",
+    "key": "gate"
+  },
+  {
+    "language": "en",
+    "text": "The animals need water.",
+    "key": "The animals need water."
+  },
+  {
+    "language": "en",
+    "text": "animals",
+    "key": "animals"
+  },
+  {
+    "language": "en",
+    "text": "need",
+    "key": "need"
+  },
+  {
+    "language": "en",
+    "text": "We help the farmer.",
+    "key": "We help the farmer."
+  },
+  {
+    "language": "en",
+    "text": "I see a banana.",
+    "key": "I see a banana."
+  },
+  {
+    "language": "en",
+    "text": "We wash the apple.",
+    "key": "We wash the apple."
+  },
+  {
+    "language": "en",
+    "text": "wash",
+    "key": "wash"
+  },
+  {
+    "language": "en",
+    "text": "The lemon is yellow.",
+    "key": "The lemon is yellow."
+  },
+  {
+    "language": "en",
+    "text": "yellow",
+    "key": "yellow"
+  },
+  {
+    "language": "en",
+    "text": "We put food in a bowl.",
+    "key": "We put food in a bowl."
+  },
+  {
+    "language": "en",
+    "text": "I carry a cup.",
+    "key": "I carry a cup."
+  },
+  {
+    "language": "en",
+    "text": "We wash our hands.",
+    "key": "We wash our hands."
+  },
+  {
+    "language": "en",
+    "text": "our",
+    "key": "our"
+  },
+  {
+    "language": "en",
+    "text": "hands",
+    "key": "hands"
+  },
+  {
+    "language": "en",
+    "text": "The cook cuts a carrot.",
+    "key": "The cook cuts a carrot."
+  },
+  {
+    "language": "en",
+    "text": "cuts",
+    "key": "cuts"
+  },
+  {
+    "language": "en",
+    "text": "We sit at the table.",
+    "key": "We sit at the table."
+  },
+  {
+    "language": "en",
+    "text": "I say thank you.",
+    "key": "I say thank you."
+  },
+  {
+    "language": "en",
+    "text": "I roll the ball.",
+    "key": "I roll the ball."
+  },
+  {
+    "language": "en",
+    "text": "roll",
+    "key": "roll"
+  },
+  {
+    "language": "en",
+    "text": "We play together.",
+    "key": "We play together."
+  },
+  {
+    "language": "en",
+    "text": "play",
+    "key": "play"
+  },
+  {
+    "language": "en",
+    "text": "The sun is up.",
+    "key": "The sun is up."
+  },
+  {
+    "language": "en",
+    "text": "up",
+    "key": "up"
+  },
+  {
+    "language": "en",
+    "text": "I wear a hat.",
+    "key": "I wear a hat."
+  },
+  {
+    "language": "en",
+    "text": "wear",
+    "key": "wear"
+  },
+  {
+    "language": "en",
+    "text": "We take a little rest.",
+    "key": "We take a little rest."
+  },
+  {
+    "language": "en",
+    "text": "take",
+    "key": "take"
+  },
+  {
+    "language": "en",
+    "text": "little",
+    "key": "little"
+  },
+  {
+    "language": "en",
+    "text": "rest",
+    "key": "rest"
+  },
+  {
+    "language": "en",
+    "text": "A puppy runs past.",
+    "key": "A puppy runs past."
+  },
+  {
+    "language": "en",
+    "text": "runs",
+    "key": "runs"
+  },
+  {
+    "language": "en",
+    "text": "I pass the ball.",
+    "key": "I pass the ball."
+  },
+  {
+    "language": "en",
+    "text": "pass",
+    "key": "pass"
+  },
+  {
+    "language": "en",
+    "text": "We wait for our turn.",
+    "key": "We wait for our turn."
+  },
+  {
+    "language": "en",
+    "text": "wait",
+    "key": "wait"
+  },
+  {
+    "language": "en",
+    "text": "for",
+    "key": "for"
+  },
+  {
+    "language": "en",
+    "text": "turn",
+    "key": "turn"
+  },
+  {
+    "language": "en",
+    "text": "I see my friend.",
+    "key": "I see my friend."
+  },
+  {
+    "language": "en",
+    "text": "I hug my teddy.",
+    "key": "I hug my teddy."
+  },
+  {
+    "language": "en",
+    "text": "hug",
+    "key": "hug"
+  },
+  {
+    "language": "en",
+    "text": "The doctor is kind.",
+    "key": "The doctor is kind."
+  },
+  {
+    "language": "en",
+    "text": "kind",
+    "key": "kind"
+  },
+  {
+    "language": "en",
+    "text": "We wait together.",
+    "key": "We wait together."
+  },
+  {
+    "language": "en",
+    "text": "The teddy can rest.",
+    "key": "The teddy can rest."
+  },
+  {
+    "language": "en",
+    "text": "I wash my hands.",
+    "key": "I wash my hands."
+  },
+  {
+    "language": "en",
+    "text": "We say hello.",
+    "key": "We say hello."
+  },
+  {
+    "language": "en",
+    "text": "The doctor helps us.",
+    "key": "The doctor helps us."
+  },
+  {
+    "language": "en",
+    "text": "helps",
+    "key": "helps"
+  },
+  {
+    "language": "en",
+    "text": "I sit with a grown-up.",
+    "key": "I sit with a grown-up."
+  },
+  {
+    "language": "en",
+    "text": "with",
+    "key": "with"
+  },
+  {
+    "language": "en",
+    "text": "grown-up",
+    "key": "grown-up"
+  },
+  {
+    "language": "en",
+    "text": "I see a helmet.",
+    "key": "I see a helmet."
+  },
+  {
+    "language": "en",
+    "text": "The team is ready.",
+    "key": "The team is ready."
+  },
+  {
+    "language": "en",
+    "text": "team",
+    "key": "team"
+  },
+  {
+    "language": "en",
+    "text": "ready",
+    "key": "ready"
+  },
+  {
+    "language": "en",
+    "text": "The hose is long.",
+    "key": "The hose is long."
+  },
+  {
+    "language": "en",
+    "text": "long",
+    "key": "long"
+  },
+  {
+    "language": "en",
+    "text": "The firefighter wears a helmet.",
+    "key": "The firefighter wears a helmet."
+  },
+  {
+    "language": "en",
+    "text": "wears",
+    "key": "wears"
+  },
+  {
+    "language": "en",
+    "text": "We listen to the firefighter.",
+    "key": "We listen to the firefighter."
+  },
+  {
+    "language": "en",
+    "text": "The team checks the truck.",
+    "key": "The team checks the truck."
+  },
+  {
+    "language": "en",
+    "text": "truck",
+    "key": "truck"
+  },
+  {
+    "language": "en",
+    "text": "I wave to the team.",
+    "key": "I wave to the team."
+  },
+  {
+    "language": "en",
+    "text": "wave",
+    "key": "wave"
+  },
+  {
+    "language": "en",
+    "text": "We stay with a grown-up.",
+    "key": "We stay with a grown-up."
+  },
+  {
+    "language": "en",
+    "text": "stay",
+    "key": "stay"
+  },
+  {
+    "language": "en",
+    "text": "I see a wheel.",
+    "key": "I see a wheel."
+  },
+  {
+    "language": "en",
+    "text": "The mechanic can help.",
+    "key": "The mechanic can help."
+  },
+  {
+    "language": "en",
+    "text": "We bring a toy car.",
+    "key": "We bring a toy car."
+  },
+  {
+    "language": "en",
+    "text": "bring",
+    "key": "bring"
+  },
+  {
+    "language": "en",
+    "text": "toy",
+    "key": "toy"
+  },
+  {
+    "language": "en",
+    "text": "The car has wheels.",
+    "key": "The car has wheels."
+  },
+  {
+    "language": "en",
+    "text": "wheels",
+    "key": "wheels"
+  },
+  {
+    "language": "en",
+    "text": "We watch the mechanic.",
+    "key": "We watch the mechanic."
+  },
+  {
+    "language": "en",
+    "text": "The wheel can turn.",
+    "key": "The wheel can turn."
+  },
+  {
+    "language": "en",
+    "text": "I roll the toy car.",
+    "key": "I roll the toy car."
+  },
+  {
+    "language": "en",
+    "text": "We put the tools away.",
+    "key": "We put the tools away."
+  },
+  {
+    "language": "en",
+    "text": "tools",
+    "key": "tools"
+  },
+  {
+    "language": "en",
+    "text": "away",
+    "key": "away"
+  },
+  {
+    "language": "en",
+    "text": "The toy is ready.",
+    "key": "The toy is ready."
+  },
+  {
+    "language": "en",
+    "text": "We wait at the stop.",
+    "key": "We wait at the stop."
+  },
+  {
+    "language": "en",
+    "text": "The bus is here.",
+    "key": "The bus is here."
+  },
+  {
+    "language": "en",
+    "text": "I carry my bag.",
+    "key": "I carry my bag."
+  },
+  {
+    "language": "en",
+    "text": "We sit on the bus.",
+    "key": "We sit on the bus."
+  },
+  {
+    "language": "en",
+    "text": "The driver says hello.",
+    "key": "The driver says hello."
+  },
+  {
+    "language": "en",
+    "text": "says",
+    "key": "says"
+  },
+  {
+    "language": "en",
+    "text": "We ride together.",
+    "key": "We ride together."
+  },
+  {
+    "language": "en",
+    "text": "The bus has wheels.",
+    "key": "The bus has wheels."
+  },
+  {
+    "language": "en",
+    "text": "We wait for the bus to stop.",
+    "key": "We wait for the bus to stop."
+  },
+  {
+    "language": "en",
+    "text": "I stay with a grown-up.",
+    "key": "I stay with a grown-up."
+  },
+  {
+    "language": "en",
+    "text": "Who is in this story?",
+    "key": "Who is in this story?"
+  },
+  {
+    "language": "en",
+    "text": "A cat.",
+    "key": "A cat."
+  },
+  {
+    "language": "en",
+    "text": "A cat can sit.",
+    "key": "A cat can sit."
+  },
+  {
+    "language": "en",
+    "text": "A cat can nap.",
+    "key": "A cat can nap."
+  },
+  {
+    "language": "en",
+    "text": "What is big?",
+    "key": "What is big?"
+  },
+  {
+    "language": "en",
+    "text": "A bus.",
+    "key": "A bus."
+  },
+  {
+    "language": "en",
+    "text": "A bus is big.",
+    "key": "A bus is big."
+  },
+  {
+    "language": "en",
+    "text": "A bus can stop.",
+    "key": "A bus can stop."
+  },
+  {
+    "language": "en",
+    "text": "What is hot?",
+    "key": "What is hot?"
+  },
+  {
+    "language": "en",
+    "text": "The sun is hot.",
+    "key": "The sun is hot."
+  },
+  {
+    "language": "en",
+    "text": "What is blue?",
+    "key": "What is blue?"
+  },
+  {
+    "language": "en",
+    "text": "A cup.",
+    "key": "A cup."
+  },
+  {
+    "language": "en",
+    "text": "The cup is blue.",
+    "key": "The cup is blue."
+  },
+  {
+    "language": "en",
+    "text": "We can fill the cup.",
+    "key": "We can fill the cup."
+  },
+  {
+    "language": "en",
+    "text": "What can swim?",
+    "key": "What can swim?"
+  },
+  {
+    "language": "en",
+    "text": "A fish.",
+    "key": "A fish."
+  },
+  {
+    "language": "en",
+    "text": "The fish can swim.",
+    "key": "The fish can swim."
+  },
+  {
+    "language": "en",
+    "text": "The fish swims in water.",
+    "key": "The fish swims in water."
+  },
+  {
+    "language": "en",
+    "text": "What is open?",
+    "key": "What is open?"
+  },
+  {
+    "language": "en",
+    "text": "A book.",
+    "key": "A book."
+  },
+  {
+    "language": "en",
+    "text": "The book is open.",
+    "key": "The book is open."
+  },
+  {
+    "language": "en",
+    "text": "Let us read together.",
+    "key": "Let us read together."
+  },
+  {
+    "language": "en",
+    "text": "What is yellow?",
+    "key": "What is yellow?"
+  },
+  {
+    "language": "en",
+    "text": "A hat.",
+    "key": "A hat."
+  },
+  {
+    "language": "en",
+    "text": "The hat is yellow.",
+    "key": "The hat is yellow."
+  },
+  {
+    "language": "en",
+    "text": "A hat goes on your head.",
+    "key": "A hat goes on your head."
+  },
+  {
+    "language": "en",
+    "text": "What is green?",
+    "key": "What is green?"
+  },
+  {
+    "language": "en",
+    "text": "A leaf.",
+    "key": "A leaf."
+  },
+  {
+    "language": "en",
+    "text": "Look at the little leaf.",
+    "key": "Look at the little leaf."
+  },
+  {
+    "language": "en",
+    "text": "What can we roll?",
+    "key": "What can we roll?"
+  },
+  {
+    "language": "en",
+    "text": "A ball.",
+    "key": "A ball."
+  },
+  {
+    "language": "en",
+    "text": "The ball is red and blue.",
+    "key": "The ball is red and blue."
+  },
+  {
+    "language": "en",
+    "text": "We can roll the ball.",
+    "key": "We can roll the ball."
+  },
+  {
+    "language": "en",
+    "text": "What is red?",
+    "key": "What is red?"
+  },
+  {
+    "language": "en",
+    "text": "A toy car.",
+    "key": "A toy car."
+  },
+  {
+    "language": "en",
+    "text": "The car is red.",
+    "key": "The car is red."
+  },
+  {
+    "language": "en",
+    "text": "The toy car can roll.",
+    "key": "The toy car can roll."
+  },
+  {
+    "language": "en",
+    "text": "What can hop?",
+    "key": "What can hop?"
+  },
+  {
+    "language": "en",
+    "text": "A rabbit has long ears.",
+    "key": "A rabbit has long ears."
+  },
+  {
+    "language": "en",
+    "text": "The rabbit can hop.",
+    "key": "The rabbit can hop."
+  },
+  {
+    "language": "en",
+    "text": "We watch the rabbit hop.",
+    "key": "We watch the rabbit hop."
+  },
+  {
+    "language": "en",
+    "text": "Who plays with a ball?",
+    "key": "Who plays with a ball?"
+  },
+  {
+    "language": "en",
+    "text": "A puppy can play.",
+    "key": "A puppy can play."
+  },
+  {
+    "language": "en",
+    "text": "The puppy rolls a ball.",
+    "key": "The puppy rolls a ball."
+  },
+  {
+    "language": "en",
+    "text": "It is time for a rest.",
+    "key": "It is time for a rest."
+  },
+  {
+    "language": "en",
+    "text": "What do we peel?",
+    "key": "What do we peel?"
+  },
+  {
+    "language": "en",
+    "text": "Here is a banana.",
+    "key": "Here is a banana."
+  },
+  {
+    "language": "en",
+    "text": "We peel the banana.",
+    "key": "We peel the banana."
+  },
+  {
+    "language": "en",
+    "text": "We share a little snack.",
+    "key": "We share a little snack."
+  },
+  {
+    "language": "en",
+    "text": "Who has a trunk?",
+    "key": "Who has a trunk?"
+  },
+  {
+    "language": "en",
+    "text": "An elephant has a trunk.",
+    "key": "An elephant has a trunk."
+  },
+  {
+    "language": "en",
+    "text": "The elephant drinks water.",
+    "key": "The elephant drinks water."
+  },
+  {
+    "language": "en",
+    "text": "We watch from a safe place.",
+    "key": "We watch from a safe place."
+  },
+  {
+    "language": "en",
+    "text": "What has wings?",
+    "key": "What has wings?"
+  },
+  {
+    "language": "en",
+    "text": "A butterfly has wings.",
+    "key": "A butterfly has wings."
+  },
+  {
+    "language": "en",
+    "text": "It rests on a leaf.",
+    "key": "It rests on a leaf."
+  },
+  {
+    "language": "en",
+    "text": "Then it flies away.",
+    "key": "Then it flies away."
+  },
+  {
+    "language": "en",
+    "text": "Who has stripes?",
+    "key": "Who has stripes?"
+  },
+  {
+    "language": "en",
+    "text": "A tiger has stripes.",
+    "key": "A tiger has stripes."
+  },
+  {
+    "language": "en",
+    "text": "The tiger walks slowly.",
+    "key": "The tiger walks slowly."
+  },
+  {
+    "language": "en",
+    "text": "The keeper brings water.",
+    "key": "The keeper brings water."
+  },
+  {
+    "language": "en",
+    "text": "A lemon is yellow.",
+    "key": "A lemon is yellow."
+  },
+  {
+    "language": "en",
+    "text": "The lemon is on the table.",
+    "key": "The lemon is on the table."
+  },
+  {
+    "language": "en",
+    "text": "A grown-up cuts the lemon.",
+    "key": "A grown-up cuts the lemon."
+  },
+  {
+    "language": "en",
+    "text": "What grows in the garden?",
+    "key": "What grows in the garden?"
+  },
+  {
+    "language": "en",
+    "text": "A carrot grows in the garden.",
+    "key": "A carrot grows in the garden."
+  },
+  {
+    "language": "en",
+    "text": "We wash the carrot.",
+    "key": "We wash the carrot."
+  },
+  {
+    "language": "en",
+    "text": "A grown-up cuts it for a snack.",
+    "key": "A grown-up cuts it for a snack."
+  },
+  {
+    "language": "en",
+    "text": "What has green leaves?",
+    "key": "What has green leaves?"
+  },
+  {
+    "language": "en",
+    "text": "Lettuce has green leaves.",
+    "key": "Lettuce has green leaves."
+  },
+  {
+    "language": "en",
+    "text": "We wash the leaves.",
+    "key": "We wash the leaves."
+  },
+  {
+    "language": "en",
+    "text": "The leaves go in a bowl.",
+    "key": "The leaves go in a bowl."
+  },
+  {
+    "language": "en",
+    "text": "What do we wear for the ride?",
+    "key": "What do we wear for the ride?"
+  },
+  {
+    "language": "en",
+    "text": "Here is a helmet.",
+    "key": "Here is a helmet."
+  },
+  {
+    "language": "en",
+    "text": "A grown-up helps it fit.",
+    "key": "A grown-up helps it fit."
+  },
+  {
+    "language": "en",
+    "text": "We wear it for our bike ride.",
+    "key": "We wear it for our bike ride."
+  },
+  {
+    "language": "en",
+    "text": "What makes the line?",
+    "key": "What makes the line?"
+  },
+  {
+    "language": "en",
+    "text": "I have a pen.",
+    "key": "I have a pen."
+  },
+  {
+    "language": "en",
+    "text": "I draw a little line.",
+    "key": "I draw a little line."
+  },
+  {
+    "language": "en",
+    "text": "Then I put the pen away.",
+    "key": "Then I put the pen away."
+  },
+  {
+    "language": "en",
+    "text": "What gives us light?",
+    "key": "What gives us light?"
+  },
+  {
+    "language": "en",
+    "text": "Here is a lamp.",
+    "key": "Here is a lamp."
+  },
+  {
+    "language": "en",
+    "text": "A grown-up turns it on.",
+    "key": "A grown-up turns it on."
+  },
+  {
+    "language": "en",
+    "text": "Now we can see our book.",
+    "key": "Now we can see our book."
+  },
+  {
+    "language": "en",
+    "text": "What holds the book?",
+    "key": "What holds the book?"
+  },
+  {
+    "language": "en",
+    "text": "I open my bag.",
+    "key": "I open my bag."
+  },
+  {
+    "language": "en",
+    "text": "I put my book inside.",
+    "key": "I put my book inside."
+  },
+  {
+    "language": "en",
+    "text": "Now I can carry the book.",
+    "key": "Now I can carry the book."
+  },
+  {
+    "language": "en",
+    "text": "What do I put on?",
+    "key": "What do I put on?"
+  },
+  {
+    "language": "en",
+    "text": "Here is my shirt.",
+    "key": "Here is my shirt."
+  },
+  {
+    "language": "en",
+    "text": "I put my arms in.",
+    "key": "I put my arms in."
+  },
+  {
+    "language": "en",
+    "text": "A grown-up helps me dress.",
+    "key": "A grown-up helps me dress."
+  },
+  {
+    "language": "en",
+    "text": "What goes on my foot?",
+    "key": "What goes on my foot?"
+  },
+  {
+    "language": "en",
+    "text": "Here is a sock.",
+    "key": "Here is a sock."
+  },
+  {
+    "language": "en",
+    "text": "The sock goes on my foot.",
+    "key": "The sock goes on my foot."
+  },
+  {
+    "language": "en",
+    "text": "Then I put on my shoe.",
+    "key": "Then I put on my shoe."
+  },
+  {
+    "language": "en",
+    "text": "What do we put in soil?",
+    "key": "What do we put in soil?"
+  },
+  {
+    "language": "en",
+    "text": "A seed is small.",
+    "key": "A seed is small."
+  },
+  {
+    "language": "en",
+    "text": "We put it in soil.",
+    "key": "We put it in soil."
+  },
+  {
+    "language": "en",
+    "text": "We give it a little water.",
+    "key": "We give it a little water."
+  },
+  {
+    "language": "en",
+    "text": "What is in the sky?",
+    "key": "What is in the sky?"
+  },
+  {
+    "language": "en",
+    "text": "A cloud is in the sky.",
+    "key": "A cloud is in the sky."
+  },
+  {
+    "language": "en",
+    "text": "It moves in the wind.",
+    "key": "It moves in the wind."
+  },
+  {
+    "language": "en",
+    "text": "We look up together.",
+    "key": "We look up together."
+  },
+  {
+    "language": "en",
+    "text": "What is small?",
+    "key": "What is small?"
+  },
+  {
+    "language": "en",
+    "text": "An ant is small.",
+    "key": "An ant is small."
+  },
+  {
+    "language": "en",
+    "text": "The ant walks on the ground.",
+    "key": "The ant walks on the ground."
+  },
+  {
+    "language": "en",
+    "text": "We look without touching.",
+    "key": "We look without touching."
+  },
+  {
+    "language": "en",
+    "text": "What turns?",
+    "key": "What turns?"
+  },
+  {
+    "language": "en",
+    "text": "A wheel is round.",
+    "key": "A wheel is round."
+  },
+  {
+    "language": "en",
+    "text": "The wheel turns.",
+    "key": "The wheel turns."
+  },
+  {
+    "language": "en",
+    "text": "The toy car rolls forward.",
+    "key": "The toy car rolls forward."
+  },
+  {
+    "language": "en",
+    "text": "What shows the path?",
+    "key": "What shows the path?"
+  },
+  {
+    "language": "en",
+    "text": "We open a map.",
+    "key": "We open a map."
+  },
+  {
+    "language": "en",
+    "text": "The map shows a path.",
+    "key": "The map shows a path."
+  },
+  {
+    "language": "en",
+    "text": "We look at it together.",
+    "key": "We look at it together."
+  },
+  {
+    "language": "en",
+    "text": "What does Wopi choose?",
+    "key": "What does Wopi choose?"
+  },
+  {
+    "language": "en",
+    "text": "Wopi puts them in a bag.",
+    "key": "Wopi puts them in a bag."
+  },
+  {
+    "language": "en",
+    "text": "a book",
+    "key": "a book"
+  },
+  {
+    "language": "en",
+    "text": "a cup",
+    "key": "a cup"
+  },
+  {
+    "language": "en",
+    "text": "What holds the apples?",
+    "key": "What holds the apples?"
+  },
+  {
+    "language": "en",
+    "text": "a bag",
+    "key": "a bag"
+  },
+  {
+    "language": "en",
+    "text": "a box",
+    "key": "a box"
+  },
+  {
+    "language": "en",
+    "text": "Where does Wopi shop?",
+    "key": "Where does Wopi shop?"
+  },
+  {
+    "language": "en",
+    "text": "the market",
+    "key": "the market"
+  },
+  {
+    "language": "en",
+    "text": "the kitchen",
+    "key": "the kitchen"
+  },
+  {
+    "language": "en",
+    "text": "the park",
+    "key": "the park"
+  },
+  {
+    "language": "en",
+    "text": "What does the teacher share?",
+    "key": "What does the teacher share?"
+  },
+  {
+    "language": "en",
+    "text": "Bipi listens to the story.",
+    "key": "Bipi listens to the story."
+  },
+  {
+    "language": "en",
+    "text": "a leaf",
+    "key": "a leaf"
+  },
+  {
+    "language": "en",
+    "text": "Who shares the book?",
+    "key": "Who shares the book?"
+  },
+  {
+    "language": "en",
+    "text": "the driver",
+    "key": "the driver"
+  },
+  {
+    "language": "en",
+    "text": "the teacher",
+    "key": "the teacher"
+  },
+  {
+    "language": "en",
+    "text": "the doctor",
+    "key": "the doctor"
+  },
+  {
+    "language": "en",
+    "text": "Where does Bipi go?",
+    "key": "Where does Bipi go?"
+  },
+  {
+    "language": "en",
+    "text": "Which animal does Mimo see?",
+    "key": "Which animal does Mimo see?"
+  },
+  {
+    "language": "en",
+    "text": "The keeper cares for the animals.",
+    "key": "The keeper cares for the animals."
+  },
+  {
+    "language": "en",
+    "text": "a zebra",
+    "key": "a zebra"
+  },
+  {
+    "language": "en",
+    "text": "Who cares for the animals?",
+    "key": "Who cares for the animals?"
+  },
+  {
+    "language": "en",
+    "text": "the keeper",
+    "key": "the keeper"
+  },
+  {
+    "language": "en",
+    "text": "the cook",
+    "key": "the cook"
+  },
+  {
+    "language": "en",
+    "text": "Where does Mimo visit?",
+    "key": "Where does Mimo visit?"
+  },
+  {
+    "language": "en",
+    "text": "the zoo",
+    "key": "the zoo"
+  },
+  {
+    "language": "en",
+    "text": "What does Wopi find?",
+    "key": "What does Wopi find?"
+  },
+  {
+    "language": "en",
+    "text": "Wopi puts the cup on the table.",
+    "key": "Wopi puts the cup on the table."
+  },
+  {
+    "language": "en",
+    "text": "Where does Wopi put the cup?",
+    "key": "Where does Wopi put the cup?"
+  },
+  {
+    "language": "en",
+    "text": "the floor",
+    "key": "the floor"
+  },
+  {
+    "language": "en",
+    "text": "the table",
+    "key": "the table"
+  },
+  {
+    "language": "en",
+    "text": "the chair",
+    "key": "the chair"
+  },
+  {
+    "language": "en",
+    "text": "Where is Wopi?",
+    "key": "Where is Wopi?"
+  },
+  {
+    "language": "en",
+    "text": "What does Bipi plant?",
+    "key": "What does Bipi plant?"
+  },
+  {
+    "language": "en",
+    "text": "Bipi waters the seed.",
+    "key": "Bipi waters the seed."
+  },
+  {
+    "language": "en",
+    "text": "a seed",
+    "key": "a seed"
+  },
+  {
+    "language": "en",
+    "text": "What does the seed receive?",
+    "key": "What does the seed receive?"
+  },
+  {
+    "language": "en",
+    "text": "sand",
+    "key": "sand"
+  },
+  {
+    "language": "en",
+    "text": "milk",
+    "key": "milk"
+  },
+  {
+    "language": "en",
+    "text": "Where does Bipi visit?",
+    "key": "Where does Bipi visit?"
+  },
+  {
+    "language": "en",
+    "text": "the garden",
+    "key": "the garden"
+  },
+  {
+    "language": "en",
+    "text": "The farmer cares for the cow.",
+    "key": "The farmer cares for the cow."
+  },
+  {
+    "language": "en",
+    "text": "a cow",
+    "key": "a cow"
+  },
+  {
+    "language": "en",
+    "text": "Who cares for the cow?",
+    "key": "Who cares for the cow?"
+  },
+  {
+    "language": "en",
+    "text": "the farmer",
+    "key": "the farmer"
+  },
+  {
+    "language": "en",
+    "text": "the farm",
+    "key": "the farm"
+  },
+  {
+    "language": "en",
+    "text": "What does Wopi help mix?",
+    "key": "What does Wopi help mix?"
+  },
+  {
+    "language": "en",
+    "text": "Wopi helps mix the food.",
+    "key": "Wopi helps mix the food."
+  },
+  {
+    "language": "en",
+    "text": "What holds the food?",
+    "key": "What holds the food?"
+  },
+  {
+    "language": "en",
+    "text": "a plate",
+    "key": "a plate"
+  },
+  {
+    "language": "en",
+    "text": "a bowl",
+    "key": "a bowl"
+  },
+  {
+    "language": "en",
+    "text": "Where does Wopi visit?",
+    "key": "Where does Wopi visit?"
+  },
+  {
+    "language": "en",
+    "text": "the school",
+    "key": "the school"
+  },
+  {
+    "language": "en",
+    "text": "Who does Bipi meet?",
+    "key": "Who does Bipi meet?"
+  },
+  {
+    "language": "en",
+    "text": "They take turns on the slide.",
+    "key": "They take turns on the slide."
+  },
+  {
+    "language": "en",
+    "text": "a friend",
+    "key": "a friend"
+  },
+  {
+    "language": "en",
+    "text": "What do the friends take turns on?",
+    "key": "What do the friends take turns on?"
+  },
+  {
+    "language": "en",
+    "text": "the bench",
+    "key": "the bench"
+  },
+  {
+    "language": "en",
+    "text": "the slide",
+    "key": "the slide"
+  },
+  {
+    "language": "en",
+    "text": "the swing",
+    "key": "the swing"
+  },
+  {
+    "language": "en",
+    "text": "What does Wopi bring?",
+    "key": "What does Wopi bring?"
+  },
+  {
+    "language": "en",
+    "text": "Wopi gives the teddy a hug.",
+    "key": "Wopi gives the teddy a hug."
+  },
+  {
+    "language": "en",
+    "text": "a teddy",
+    "key": "a teddy"
+  },
+  {
+    "language": "en",
+    "text": "Who checks the teddy?",
+    "key": "Who checks the teddy?"
+  },
+  {
+    "language": "en",
+    "text": "Where does Wopi bring the teddy?",
+    "key": "Where does Wopi bring the teddy?"
+  },
+  {
+    "language": "en",
+    "text": "the clinic",
+    "key": "the clinic"
+  },
+  {
+    "language": "en",
+    "text": "What does the firefighter check?",
+    "key": "What does the firefighter check?"
+  },
+  {
+    "language": "en",
+    "text": "The team gets ready to help.",
+    "key": "The team gets ready to help."
+  },
+  {
+    "language": "en",
+    "text": "a hose",
+    "key": "a hose"
+  },
+  {
+    "language": "en",
+    "text": "Who checks the hose?",
+    "key": "Who checks the hose?"
+  },
+  {
+    "language": "en",
+    "text": "the firefighter",
+    "key": "the firefighter"
+  },
+  {
+    "language": "en",
+    "text": "the fire station",
+    "key": "the fire station"
+  },
+  {
+    "language": "en",
+    "text": "What does the mechanic check?",
+    "key": "What does the mechanic check?"
+  },
+  {
+    "language": "en",
+    "text": "The toy car is ready to roll.",
+    "key": "The toy car is ready to roll."
+  },
+  {
+    "language": "en",
+    "text": "a wheel",
+    "key": "a wheel"
+  },
+  {
+    "language": "en",
+    "text": "Who checks the wheel?",
+    "key": "Who checks the wheel?"
+  },
+  {
+    "language": "en",
+    "text": "the mechanic",
+    "key": "the mechanic"
+  },
+  {
+    "language": "en",
+    "text": "the workshop",
+    "key": "the workshop"
+  },
+  {
+    "language": "en",
+    "text": "What does Wopi ride?",
+    "key": "What does Wopi ride?"
+  },
+  {
+    "language": "en",
+    "text": "Wopi gets on with a grown-up.",
+    "key": "Wopi gets on with a grown-up."
+  },
+  {
+    "language": "en",
+    "text": "a bus",
+    "key": "a bus"
+  },
+  {
+    "language": "en",
+    "text": "Who stops the bus?",
+    "key": "Who stops the bus?"
+  },
+  {
+    "language": "en",
+    "text": "Where does Wopi wait?",
+    "key": "Where does Wopi wait?"
+  },
+  {
+    "language": "en",
+    "text": "the bus stop",
+    "key": "the bus stop"
+  },
+  {
+    "language": "en",
+    "text": "Make your little book",
+    "key": "Make your little book"
+  },
+  {
+    "language": "en",
+    "text": "eyes",
+    "key": "eyes"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter A.",
+    "key": "Find the big letter A."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter A.",
+    "key": "Find the little letter A."
+  },
+  {
+    "language": "en",
+    "text": "Letter A",
+    "key": "Letter A"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter B.",
+    "key": "Find the big letter B."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter B.",
+    "key": "Find the little letter B."
+  },
+  {
+    "language": "en",
+    "text": "Letter B",
+    "key": "Letter B"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter C.",
+    "key": "Find the big letter C."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter C.",
+    "key": "Find the little letter C."
+  },
+  {
+    "language": "en",
+    "text": "Letter C",
+    "key": "Letter C"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter D.",
+    "key": "Find the big letter D."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter D.",
+    "key": "Find the little letter D."
+  },
+  {
+    "language": "en",
+    "text": "Letter D",
+    "key": "Letter D"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter E.",
+    "key": "Find the big letter E."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter E.",
+    "key": "Find the little letter E."
+  },
+  {
+    "language": "en",
+    "text": "Letter E",
+    "key": "Letter E"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter F.",
+    "key": "Find the big letter F."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter F.",
+    "key": "Find the little letter F."
+  },
+  {
+    "language": "en",
+    "text": "Letter F",
+    "key": "Letter F"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter G.",
+    "key": "Find the big letter G."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter G.",
+    "key": "Find the little letter G."
+  },
+  {
+    "language": "en",
+    "text": "Letter G",
+    "key": "Letter G"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter H.",
+    "key": "Find the big letter H."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter H.",
+    "key": "Find the little letter H."
+  },
+  {
+    "language": "en",
+    "text": "Letter H",
+    "key": "Letter H"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter I.",
+    "key": "Find the big letter I."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter I.",
+    "key": "Find the little letter I."
+  },
+  {
+    "language": "en",
+    "text": "Letter I",
+    "key": "Letter I"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter J.",
+    "key": "Find the big letter J."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter J.",
+    "key": "Find the little letter J."
+  },
+  {
+    "language": "en",
+    "text": "Letter J",
+    "key": "Letter J"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter K.",
+    "key": "Find the big letter K."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter K.",
+    "key": "Find the little letter K."
+  },
+  {
+    "language": "en",
+    "text": "Letter K",
+    "key": "Letter K"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter L.",
+    "key": "Find the big letter L."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter L.",
+    "key": "Find the little letter L."
+  },
+  {
+    "language": "en",
+    "text": "Letter L",
+    "key": "Letter L"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter M.",
+    "key": "Find the big letter M."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter M.",
+    "key": "Find the little letter M."
+  },
+  {
+    "language": "en",
+    "text": "Letter M",
+    "key": "Letter M"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter N.",
+    "key": "Find the big letter N."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter N.",
+    "key": "Find the little letter N."
+  },
+  {
+    "language": "en",
+    "text": "Letter N",
+    "key": "Letter N"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter O.",
+    "key": "Find the big letter O."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter O.",
+    "key": "Find the little letter O."
+  },
+  {
+    "language": "en",
+    "text": "Letter O",
+    "key": "Letter O"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter P.",
+    "key": "Find the big letter P."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter P.",
+    "key": "Find the little letter P."
+  },
+  {
+    "language": "en",
+    "text": "Letter P",
+    "key": "Letter P"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter Q.",
+    "key": "Find the big letter Q."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter Q.",
+    "key": "Find the little letter Q."
+  },
+  {
+    "language": "en",
+    "text": "Letter Q",
+    "key": "Letter Q"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter R.",
+    "key": "Find the big letter R."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter R.",
+    "key": "Find the little letter R."
+  },
+  {
+    "language": "en",
+    "text": "Letter R",
+    "key": "Letter R"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter S.",
+    "key": "Find the big letter S."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter S.",
+    "key": "Find the little letter S."
+  },
+  {
+    "language": "en",
+    "text": "Letter S",
+    "key": "Letter S"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter T.",
+    "key": "Find the big letter T."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter T.",
+    "key": "Find the little letter T."
+  },
+  {
+    "language": "en",
+    "text": "Letter T",
+    "key": "Letter T"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter U.",
+    "key": "Find the big letter U."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter U.",
+    "key": "Find the little letter U."
+  },
+  {
+    "language": "en",
+    "text": "Letter U",
+    "key": "Letter U"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter V.",
+    "key": "Find the big letter V."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter V.",
+    "key": "Find the little letter V."
+  },
+  {
+    "language": "en",
+    "text": "Letter V",
+    "key": "Letter V"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter W.",
+    "key": "Find the big letter W."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter W.",
+    "key": "Find the little letter W."
+  },
+  {
+    "language": "en",
+    "text": "Letter W",
+    "key": "Letter W"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter X.",
+    "key": "Find the big letter X."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter X.",
+    "key": "Find the little letter X."
+  },
+  {
+    "language": "en",
+    "text": "Letter X",
+    "key": "Letter X"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter Y.",
+    "key": "Find the big letter Y."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter Y.",
+    "key": "Find the little letter Y."
+  },
+  {
+    "language": "en",
+    "text": "Letter Y",
+    "key": "Letter Y"
+  },
+  {
+    "language": "en",
+    "text": "Find the big letter Z.",
+    "key": "Find the big letter Z."
+  },
+  {
+    "language": "en",
+    "text": "Find the little letter Z.",
+    "key": "Find the little letter Z."
+  },
+  {
+    "language": "en",
+    "text": "Letter Z",
+    "key": "Letter Z"
+  },
+  {
+    "language": "en",
+    "text": "0",
+    "key": "0"
+  },
+  {
+    "language": "en",
+    "text": "1",
+    "key": "1"
+  },
+  {
+    "language": "en",
+    "text": "2",
+    "key": "2"
+  },
+  {
+    "language": "en",
+    "text": "3",
+    "key": "3"
+  },
+  {
+    "language": "en",
+    "text": "4",
+    "key": "4"
+  },
+  {
+    "language": "en",
+    "text": "5",
+    "key": "5"
+  },
+  {
+    "language": "en",
+    "text": "6",
+    "key": "6"
+  },
+  {
+    "language": "en",
+    "text": "7",
+    "key": "7"
+  },
+  {
+    "language": "en",
+    "text": "8",
+    "key": "8"
+  },
+  {
+    "language": "en",
+    "text": "9",
+    "key": "9"
+  },
+  {
+    "language": "en",
+    "text": "10",
+    "key": "10"
+  },
+  {
+    "language": "en",
+    "text": "11",
+    "key": "11"
+  },
+  {
+    "language": "en",
+    "text": "12",
+    "key": "12"
+  },
+  {
+    "language": "en",
+    "text": "13",
+    "key": "13"
+  },
+  {
+    "language": "en",
+    "text": "14",
+    "key": "14"
+  },
+  {
+    "language": "en",
+    "text": "15",
+    "key": "15"
+  },
+  {
+    "language": "en",
+    "text": "16",
+    "key": "16"
+  },
+  {
+    "language": "en",
+    "text": "17",
+    "key": "17"
+  },
+  {
+    "language": "en",
+    "text": "18",
+    "key": "18"
+  },
+  {
+    "language": "en",
+    "text": "19",
+    "key": "19"
+  },
+  {
+    "language": "en",
+    "text": "20",
+    "key": "20"
+  },
+  {
+    "language": "en",
+    "text": "21",
+    "key": "21"
+  },
+  {
+    "language": "en",
+    "text": "22",
+    "key": "22"
+  },
+  {
+    "language": "en",
+    "text": "23",
+    "key": "23"
+  },
+  {
+    "language": "en",
+    "text": "24",
+    "key": "24"
+  },
+  {
+    "language": "en",
+    "text": "25",
+    "key": "25"
+  },
+  {
+    "language": "en",
+    "text": "26",
+    "key": "26"
+  },
+  {
+    "language": "en",
+    "text": "27",
+    "key": "27"
+  },
+  {
+    "language": "en",
+    "text": "28",
+    "key": "28"
+  },
+  {
+    "language": "en",
+    "text": "29",
+    "key": "29"
+  },
+  {
+    "language": "en",
+    "text": "30",
+    "key": "30"
+  },
+  {
+    "language": "en",
+    "text": "Tap each part. Then say the whole word.",
+    "key": "Tap each part. Then say the whole word."
+  },
+  {
+    "language": "en",
+    "text": "Find the picture for the word you heard.",
+    "key": "Find the picture for the word you heard."
+  },
+  {
+    "language": "en",
+    "text": "Listen to the whole word.",
+    "key": "Listen to the whole word."
+  },
+  {
+    "language": "en",
+    "text": "Great trying!",
+    "key": "Great trying!"
+  },
+  {
+    "language": "en",
+    "text": "Try another picture.",
+    "key": "Try another picture."
+  },
+  {
+    "language": "en",
+    "text": "You read it in little steps!",
+    "key": "You read it in little steps!"
+  },
+  {
+    "language": "id",
+    "text": "halo",
+    "key": "halo"
+  },
+  {
+    "language": "id",
+    "text": "ha",
+    "key": "@halo:0",
+    "phonemes": "ha"
+  },
+  {
+    "language": "id",
+    "text": "lo",
+    "key": "@halo:1",
+    "phonemes": "lo"
+  },
+  {
+    "language": "id",
+    "text": "pagi",
+    "key": "pagi"
+  },
+  {
+    "language": "id",
+    "text": "pa",
+    "key": "@pagi:0",
+    "phonemes": "pa"
+  },
+  {
+    "language": "id",
+    "text": "gi",
+    "key": "@pagi:1",
+    "phonemes": "ɡi"
+  },
+  {
+    "language": "id",
+    "text": "buku",
+    "key": "buku"
+  },
+  {
+    "language": "id",
+    "text": "bu",
+    "key": "@buku:0",
+    "phonemes": "bu"
+  },
+  {
+    "language": "id",
+    "text": "ku",
+    "key": "@buku:1",
+    "phonemes": "ku"
+  },
+  {
+    "language": "id",
+    "text": "meja",
+    "key": "meja"
+  },
+  {
+    "language": "id",
+    "text": "me",
+    "key": "@meja:0",
+    "phonemes": "me"
+  },
+  {
+    "language": "id",
+    "text": "ja",
+    "key": "@meja:1",
+    "phonemes": "dʒa"
+  },
+  {
+    "language": "id",
+    "text": "topi",
+    "key": "topi"
+  },
+  {
+    "language": "id",
+    "text": "to",
+    "key": "@topi:0",
+    "phonemes": "to"
+  },
+  {
+    "language": "id",
+    "text": "pi",
+    "key": "@topi:1",
+    "phonemes": "pi"
+  },
+  {
+    "language": "id",
+    "text": "roda",
+    "key": "roda"
+  },
+  {
+    "language": "id",
+    "text": "ro",
+    "key": "@roda:0",
+    "phonemes": "ro"
+  },
+  {
+    "language": "id",
+    "text": "da",
+    "key": "@roda:1",
+    "phonemes": "da"
+  },
+  {
+    "language": "id",
+    "text": "baju",
+    "key": "baju"
+  },
+  {
+    "language": "id",
+    "text": "ba",
+    "key": "@baju:0",
+    "phonemes": "ba"
+  },
+  {
+    "language": "id",
+    "text": "ju",
+    "key": "@baju:1",
+    "phonemes": "dʒu"
+  },
+  {
+    "language": "id",
+    "text": "bola",
+    "key": "bola"
+  },
+  {
+    "language": "id",
+    "text": "bo",
+    "key": "@bola:0",
+    "phonemes": "bo"
+  },
+  {
+    "language": "id",
+    "text": "la",
+    "key": "@bola:1",
+    "phonemes": "la"
+  },
+  {
+    "language": "id",
+    "text": "mobil",
+    "key": "mobil"
+  },
+  {
+    "language": "id",
+    "text": "mo",
+    "key": "@mobil:0",
+    "phonemes": "mo"
+  },
+  {
+    "language": "id",
+    "text": "bil",
+    "key": "@mobil:1",
+    "phonemes": "bil"
+  },
+  {
+    "language": "id",
+    "text": "ikan",
+    "key": "ikan"
+  },
+  {
+    "language": "id",
+    "text": "i",
+    "key": "@ikan:0",
+    "phonemes": "i"
+  },
+  {
+    "language": "id",
+    "text": "kan",
+    "key": "@ikan:1",
+    "phonemes": "kan"
+  },
+  {
+    "language": "id",
+    "text": "kucing",
+    "key": "kucing"
+  },
+  {
+    "language": "id",
+    "text": "ku",
+    "key": "@kucing:0",
+    "phonemes": "ku"
+  },
+  {
+    "language": "id",
+    "text": "cing",
+    "key": "@kucing:1",
+    "phonemes": "tʃɪŋ"
+  },
+  {
+    "language": "id",
+    "text": "anjing",
+    "key": "anjing"
+  },
+  {
+    "language": "id",
+    "text": "an",
+    "key": "@anjing:0",
+    "phonemes": "an"
+  },
+  {
+    "language": "id",
+    "text": "jing",
+    "key": "@anjing:1",
+    "phonemes": "dʒɪŋ"
+  },
+  {
+    "language": "id",
+    "text": "apel",
+    "key": "apel"
+  },
+  {
+    "language": "id",
+    "text": "a",
+    "key": "@apel:0",
+    "phonemes": "a"
+  },
+  {
+    "language": "id",
+    "text": "pel",
+    "key": "@apel:1",
+    "phonemes": "pəl"
+  },
+  {
+    "language": "id",
+    "text": "lemon",
+    "key": "lemon"
+  },
+  {
+    "language": "id",
+    "text": "le",
+    "key": "@lemon:0",
+    "phonemes": "le"
+  },
+  {
+    "language": "id",
+    "text": "mon",
+    "key": "@lemon:1",
+    "phonemes": "mon"
+  },
+  {
+    "language": "id",
+    "text": "pisang",
+    "key": "pisang"
+  },
+  {
+    "language": "id",
+    "text": "pi",
+    "key": "@pisang:0",
+    "phonemes": "pi"
+  },
+  {
+    "language": "id",
+    "text": "sang",
+    "key": "@pisang:1",
+    "phonemes": "saŋ"
+  },
+  {
+    "language": "id",
+    "text": "gajah",
+    "key": "gajah"
+  },
+  {
+    "language": "id",
+    "text": "ga",
+    "key": "@gajah:0",
+    "phonemes": "ɡa"
+  },
+  {
+    "language": "id",
+    "text": "jah",
+    "key": "@gajah:1",
+    "phonemes": "dʒah"
+  },
+  {
+    "language": "id",
+    "text": "sayur",
+    "key": "sayur"
+  },
+  {
+    "language": "id",
+    "text": "sa",
+    "key": "@sayur:0",
+    "phonemes": "sa"
+  },
+  {
+    "language": "id",
+    "text": "yur",
+    "key": "@sayur:1",
+    "phonemes": "jur"
+  },
+  {
+    "language": "id",
+    "text": "wortel",
+    "key": "wortel"
+  },
+  {
+    "language": "id",
+    "text": "wor",
+    "key": "@wortel:0",
+    "phonemes": "wor"
+  },
+  {
+    "language": "id",
+    "text": "tel",
+    "key": "@wortel:1",
+    "phonemes": "təl"
+  },
+  {
+    "language": "id",
+    "text": "bulan",
+    "key": "bulan"
+  },
+  {
+    "language": "id",
+    "text": "bu",
+    "key": "@bulan:0",
+    "phonemes": "bu"
+  },
+  {
+    "language": "id",
+    "text": "lan",
+    "key": "@bulan:1",
+    "phonemes": "lan"
+  },
+  {
+    "language": "id",
+    "text": "mata",
+    "key": "mata"
+  },
+  {
+    "language": "id",
+    "text": "ma",
+    "key": "@mata:0",
+    "phonemes": "ma"
+  },
+  {
+    "language": "id",
+    "text": "ta",
+    "key": "@mata:1",
+    "phonemes": "ta"
+  },
+  {
+    "language": "id",
+    "text": "peta",
+    "key": "peta"
+  },
+  {
+    "language": "id",
+    "text": "pe",
+    "key": "@peta:0",
+    "phonemes": "pə"
+  },
+  {
+    "language": "id",
+    "text": "ta",
+    "key": "@peta:1",
+    "phonemes": "ta"
+  },
+  {
+    "language": "id",
+    "text": "awan",
+    "key": "awan"
+  },
+  {
+    "language": "id",
+    "text": "a",
+    "key": "@awan:0",
+    "phonemes": "a"
+  },
+  {
+    "language": "id",
+    "text": "wan",
+    "key": "@awan:1",
+    "phonemes": "wan"
+  },
+  {
+    "language": "id",
+    "text": "ular",
+    "key": "ular"
+  },
+  {
+    "language": "id",
+    "text": "u",
+    "key": "@ular:0",
+    "phonemes": "u"
+  },
+  {
+    "language": "id",
+    "text": "lar",
+    "key": "@ular:1",
+    "phonemes": "lar"
+  },
+  {
+    "language": "id",
+    "text": "benih",
+    "key": "benih"
+  },
+  {
+    "language": "id",
+    "text": "be",
+    "key": "@benih:0",
+    "phonemes": "bə"
+  },
+  {
+    "language": "id",
+    "text": "nih",
+    "key": "@benih:1",
+    "phonemes": "nih"
+  },
+  {
+    "language": "id",
+    "text": "semut",
+    "key": "semut"
+  },
+  {
+    "language": "id",
+    "text": "se",
+    "key": "@semut:0",
+    "phonemes": "sə"
+  },
+  {
+    "language": "id",
+    "text": "mut",
+    "key": "@semut:1",
+    "phonemes": "mut"
+  },
+  {
+    "language": "id",
+    "text": "zebra",
+    "key": "zebra"
+  },
+  {
+    "language": "id",
+    "text": "ze",
+    "key": "@zebra:0",
+    "phonemes": "zɛ"
+  },
+  {
+    "language": "id",
+    "text": "bra",
+    "key": "@zebra:1",
+    "phonemes": "bra"
+  },
+  {
+    "language": "id",
+    "text": "ayam",
+    "key": "ayam"
+  },
+  {
+    "language": "id",
+    "text": "a",
+    "key": "@ayam:0",
+    "phonemes": "a"
+  },
+  {
+    "language": "id",
+    "text": "yam",
+    "key": "@ayam:1",
+    "phonemes": "jam"
+  },
+  {
+    "language": "id",
+    "text": "kelinci",
+    "key": "kelinci"
+  },
+  {
+    "language": "id",
+    "text": "ke",
+    "key": "@kelinci:0",
+    "phonemes": "kə"
+  },
+  {
+    "language": "id",
+    "text": "lin",
+    "key": "@kelinci:1",
+    "phonemes": "lin"
+  },
+  {
+    "language": "id",
+    "text": "ci",
+    "key": "@kelinci:2",
+    "phonemes": "tʃi"
+  },
+  {
+    "language": "id",
+    "text": "boneka",
+    "key": "boneka"
+  },
+  {
+    "language": "id",
+    "text": "bo",
+    "key": "@boneka:0",
+    "phonemes": "bo"
+  },
+  {
+    "language": "id",
+    "text": "ne",
+    "key": "@boneka:1",
+    "phonemes": "ne"
+  },
+  {
+    "language": "id",
+    "text": "ka",
+    "key": "@boneka:2",
+    "phonemes": "ka"
+  },
+  {
+    "language": "id",
+    "text": "selada",
+    "key": "selada"
+  },
+  {
+    "language": "id",
+    "text": "se",
+    "key": "@selada:0",
+    "phonemes": "sə"
+  },
+  {
+    "language": "id",
+    "text": "la",
+    "key": "@selada:1",
+    "phonemes": "la"
+  },
+  {
+    "language": "id",
+    "text": "da",
+    "key": "@selada:2",
+    "phonemes": "da"
+  },
+  {
+    "language": "id",
+    "text": "harimau",
+    "key": "harimau"
+  },
+  {
+    "language": "id",
+    "text": "ha",
+    "key": "@harimau:0",
+    "phonemes": "ha"
+  },
+  {
+    "language": "id",
+    "text": "ri",
+    "key": "@harimau:1",
+    "phonemes": "ri"
+  },
+  {
+    "language": "id",
+    "text": "mau",
+    "key": "@harimau:2",
+    "phonemes": "mau"
+  },
+  {
+    "language": "id",
+    "text": "membaca",
+    "key": "membaca"
+  },
+  {
+    "language": "id",
+    "text": "mem",
+    "key": "@membaca:0",
+    "phonemes": "məm"
+  },
+  {
+    "language": "id",
+    "text": "ba",
+    "key": "@membaca:1",
+    "phonemes": "ba"
+  },
+  {
+    "language": "id",
+    "text": "ca",
+    "key": "@membaca:2",
+    "phonemes": "tʃa"
+  },
+  {
+    "language": "id",
+    "text": "Mulai di titik kuning. Ikuti arah panah dengan jarimu.",
+    "key": "Mulai di titik kuning. Ikuti arah panah dengan jarimu."
+  },
+  {
+    "language": "id",
+    "text": "Mulai dari huruf besar. Gambar jalur melalui ruang kosong menuju huruf kecil pasangannya.",
+    "key": "Mulai dari huruf besar. Gambar jalur melalui ruang kosong menuju huruf kecil pasangannya."
+  },
+  {
+    "language": "id",
+    "text": "Mulai dari satu. Ketuk angka secara berurutan.",
+    "key": "Mulai dari satu. Ketuk angka secara berurutan."
+  },
+  {
+    "language": "id",
+    "text": "Lihat contohnya. Ketuk huruf yang sama.",
+    "key": "Lihat contohnya. Ketuk huruf yang sama."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan katanya. Ketuk huruf untuk menyusunnya.",
+    "key": "Dengarkan katanya. Ketuk huruf untuk menyusunnya."
+  },
+  {
+    "language": "id",
+    "text": "Lihat bentuknya. Ketuk bentuk yang sama.",
+    "key": "Lihat bentuknya. Ketuk bentuk yang sama."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan katanya. Coba ucapkan bersama.",
+    "key": "Dengarkan katanya. Coba ucapkan bersama."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan kalimatnya. Ketuk kata untuk mengurutkannya.",
+    "key": "Dengarkan kalimatnya. Ketuk kata untuk mengurutkannya."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan katanya. Ketuk sekali untuk setiap suku kata.",
+    "key": "Dengarkan katanya. Ketuk sekali untuk setiap suku kata."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan kata barunya. Ganti huruf yang ditandai.",
+    "key": "Dengarkan kata barunya. Ganti huruf yang ditandai."
+  },
+  {
+    "language": "id",
+    "text": "Seret wortel ke mulutku. Sikat bercak debu dengan lembut. Ketuk tempat tidur untuk beristirahat.",
+    "key": "Seret wortel ke mulutku. Sikat bercak debu dengan lembut. Ketuk tempat tidur untuk beristirahat."
+  },
+  {
+    "language": "id",
+    "text": "Seret wortel ke mulutku.",
+    "key": "Seret wortel ke mulutku."
+  },
+  {
+    "language": "id",
+    "text": "Sikat setiap bercak debu bolak-balik dengan lembut beberapa kali.",
+    "key": "Sikat setiap bercak debu bolak-balik dengan lembut beberapa kali."
+  },
+  {
+    "language": "id",
+    "text": "Sudah bersih! Terima kasih sudah menyikat lembut.",
+    "key": "Sudah bersih! Terima kasih sudah menyikat lembut."
+  },
+  {
+    "language": "id",
+    "text": "Halo, teman kecil!",
+    "key": "Halo, teman kecil!"
+  },
+  {
+    "language": "id",
+    "text": "Nyam! Terima kasih sudah memberiku makan.",
+    "key": "Nyam! Terima kasih sudah memberiku makan."
+  },
+  {
+    "language": "id",
+    "text": "Aku sudah kenyang. Ayo bermain dan belajar!",
+    "key": "Aku sudah kenyang. Ayo bermain dan belajar!"
+  },
+  {
+    "language": "id",
+    "text": "Waktunya beristirahat sebentar. Selamat tidur!",
+    "key": "Waktunya beristirahat sebentar. Selamat tidur!"
+  },
+  {
+    "language": "id",
+    "text": "Selamat pagi! Aku siap bermain.",
+    "key": "Selamat pagi! Aku siap bermain."
+  },
+  {
+    "language": "id",
+    "text": "Ayo selesaikan permainan belajar untuk mendapat koin lagi.",
+    "key": "Ayo selesaikan permainan belajar untuk mendapat koin lagi."
+  },
+  {
+    "language": "id",
+    "text": "api",
+    "key": "api"
+  },
+  {
+    "language": "id",
+    "text": "Geser, satukan, temukan",
+    "key": "Geser, satukan, temukan"
+  },
+  {
+    "language": "id",
+    "text": "ubi",
+    "key": "ubi"
+  },
+  {
+    "language": "id",
+    "text": "bus",
+    "key": "bus"
+  },
+  {
+    "language": "id",
+    "text": "kaki",
+    "key": "kaki"
+  },
+  {
+    "language": "id",
+    "text": "kaus kaki",
+    "key": "kaus kaki"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama",
+    "key": "Cari bunyi awal yang sama"
+  },
+  {
+    "language": "id",
+    "text": "matahari",
+    "key": "matahari"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama kaus kaki?",
+    "key": "Cari bunyi awal yang sama kaus kaki?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama mata?",
+    "key": "Cari bunyi awal yang sama mata?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama bulan?",
+    "key": "Cari bunyi awal yang sama bulan?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama ayam?",
+    "key": "Cari bunyi awal yang sama ayam?"
+  },
+  {
+    "language": "id",
+    "text": "gelas",
+    "key": "gelas"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama bus?",
+    "key": "Cari bunyi awal yang sama bus?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama ular?",
+    "key": "Cari bunyi awal yang sama ular?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama gajah?",
+    "key": "Cari bunyi awal yang sama gajah?"
+  },
+  {
+    "language": "id",
+    "text": "tas",
+    "key": "tas"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama tas?",
+    "key": "Cari bunyi awal yang sama tas?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama apel?",
+    "key": "Cari bunyi awal yang sama apel?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama selada?",
+    "key": "Cari bunyi awal yang sama selada?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama pisang?",
+    "key": "Cari bunyi awal yang sama pisang?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama kucing?",
+    "key": "Cari bunyi awal yang sama kucing?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama topi?",
+    "key": "Cari bunyi awal yang sama topi?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama matahari?",
+    "key": "Cari bunyi awal yang sama matahari?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama ubi?",
+    "key": "Cari bunyi awal yang sama ubi?"
+  },
+  {
+    "language": "id",
+    "text": "helm",
+    "key": "helm"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama harimau?",
+    "key": "Cari bunyi awal yang sama harimau?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama peta?",
+    "key": "Cari bunyi awal yang sama peta?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama gelas?",
+    "key": "Cari bunyi awal yang sama gelas?"
+  },
+  {
+    "language": "id",
+    "text": "kupu-kupu",
+    "key": "kupu-kupu"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama helm?",
+    "key": "Cari bunyi awal yang sama helm?"
+  },
+  {
+    "language": "id",
+    "text": "lampu",
+    "key": "lampu"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama lampu?",
+    "key": "Cari bunyi awal yang sama lampu?"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama semut?",
+    "key": "Cari bunyi awal yang sama semut?"
+  },
+  {
+    "language": "id",
+    "text": "pena",
+    "key": "pena"
+  },
+  {
+    "language": "id",
+    "text": "Cari bunyi awal yang sama lemon?",
+    "key": "Cari bunyi awal yang sama lemon?"
+  },
+  {
+    "language": "id",
+    "text": "Ketuk suku katanya",
+    "key": "Ketuk suku katanya"
+  },
+  {
+    "language": "id",
+    "text": "daun",
+    "key": "daun"
+  },
+  {
+    "language": "id",
+    "text": "Wopi",
+    "key": "Wopi"
+  },
+  {
+    "language": "id",
+    "text": "Bipi",
+    "key": "Bipi"
+  },
+  {
+    "language": "id",
+    "text": "Mimo",
+    "key": "Mimo"
+  },
+  {
+    "language": "id",
+    "text": "Lumi",
+    "key": "Lumi"
+  },
+  {
+    "language": "id",
+    "text": "huruf",
+    "key": "huruf"
+  },
+  {
+    "language": "id",
+    "text": "angka",
+    "key": "angka"
+  },
+  {
+    "language": "id",
+    "text": "bintang",
+    "key": "bintang"
+  },
+  {
+    "language": "id",
+    "text": "musik",
+    "key": "musik"
+  },
+  {
+    "language": "id",
+    "text": "tidur",
+    "key": "tidur"
+  },
+  {
+    "language": "id",
+    "text": "tari",
+    "key": "tari"
+  },
+  {
+    "language": "id",
+    "text": "Buat kata baru",
+    "key": "Buat kata baru"
+  },
+  {
+    "language": "id",
+    "text": "l",
+    "key": "l"
+  },
+  {
+    "language": "id",
+    "text": "n",
+    "key": "n"
+  },
+  {
+    "language": "id",
+    "text": "r",
+    "key": "r"
+  },
+  {
+    "language": "id",
+    "text": "Ubah tali menjadi tari.",
+    "key": "Ubah tali menjadi tari."
+  },
+  {
+    "language": "id",
+    "text": "j",
+    "key": "j"
+  },
+  {
+    "language": "id",
+    "text": "t",
+    "key": "t"
+  },
+  {
+    "language": "id",
+    "text": "Ubah batu menjadi baju.",
+    "key": "Ubah batu menjadi baju."
+  },
+  {
+    "language": "id",
+    "text": "sapu",
+    "key": "sapu"
+  },
+  {
+    "language": "id",
+    "text": "u",
+    "key": "u"
+  },
+  {
+    "language": "id",
+    "text": "i",
+    "key": "i"
+  },
+  {
+    "language": "id",
+    "text": "Ubah sapi menjadi sapu.",
+    "key": "Ubah sapi menjadi sapu."
+  },
+  {
+    "language": "id",
+    "text": "buka",
+    "key": "buka"
+  },
+  {
+    "language": "id",
+    "text": "a",
+    "key": "a"
+  },
+  {
+    "language": "id",
+    "text": "Ubah buku menjadi buka.",
+    "key": "Ubah buku menjadi buka."
+  },
+  {
+    "language": "id",
+    "text": "palu",
+    "key": "palu"
+  },
+  {
+    "language": "id",
+    "text": "k",
+    "key": "k"
+  },
+  {
+    "language": "id",
+    "text": "Ubah paku menjadi palu.",
+    "key": "Ubah paku menjadi palu."
+  },
+  {
+    "language": "id",
+    "text": "kaku",
+    "key": "kaku"
+  },
+  {
+    "language": "id",
+    "text": "Ubah kaki menjadi kaku.",
+    "key": "Ubah kaki menjadi kaku."
+  },
+  {
+    "language": "id",
+    "text": "sate",
+    "key": "sate"
+  },
+  {
+    "language": "id",
+    "text": "e",
+    "key": "e"
+  },
+  {
+    "language": "id",
+    "text": "Ubah satu menjadi sate.",
+    "key": "Ubah satu menjadi sate."
+  },
+  {
+    "language": "id",
+    "text": "pipa",
+    "key": "pipa"
+  },
+  {
+    "language": "id",
+    "text": "p",
+    "key": "p"
+  },
+  {
+    "language": "id",
+    "text": "Ubah pita menjadi pipa.",
+    "key": "Ubah pita menjadi pipa."
+  },
+  {
+    "language": "id",
+    "text": "kata",
+    "key": "kata"
+  },
+  {
+    "language": "id",
+    "text": "o",
+    "key": "o"
+  },
+  {
+    "language": "id",
+    "text": "Ubah kota menjadi kata.",
+    "key": "Ubah kota menjadi kata."
+  },
+  {
+    "language": "id",
+    "text": "masa",
+    "key": "masa"
+  },
+  {
+    "language": "id",
+    "text": "s",
+    "key": "s"
+  },
+  {
+    "language": "id",
+    "text": "Ubah mata menjadi masa.",
+    "key": "Ubah mata menjadi masa."
+  },
+  {
+    "language": "id",
+    "text": "tamu",
+    "key": "tamu"
+  },
+  {
+    "language": "id",
+    "text": "m",
+    "key": "m"
+  },
+  {
+    "language": "id",
+    "text": "h",
+    "key": "h"
+  },
+  {
+    "language": "id",
+    "text": "Ubah tahu menjadi tamu.",
+    "key": "Ubah tahu menjadi tamu."
+  },
+  {
+    "language": "id",
+    "text": "busa",
+    "key": "busa"
+  },
+  {
+    "language": "id",
+    "text": "Ubah bisa menjadi busa.",
+    "key": "Ubah bisa menjadi busa."
+  },
+  {
+    "language": "id",
+    "text": "tali",
+    "key": "tali"
+  },
+  {
+    "language": "id",
+    "text": "Ubah tari menjadi tali.",
+    "key": "Ubah tari menjadi tali."
+  },
+  {
+    "language": "id",
+    "text": "batu",
+    "key": "batu"
+  },
+  {
+    "language": "id",
+    "text": "Ubah baju menjadi batu.",
+    "key": "Ubah baju menjadi batu."
+  },
+  {
+    "language": "id",
+    "text": "sapi",
+    "key": "sapi"
+  },
+  {
+    "language": "id",
+    "text": "Ubah sapu menjadi sapi.",
+    "key": "Ubah sapu menjadi sapi."
+  },
+  {
+    "language": "id",
+    "text": "Ubah buka menjadi buku.",
+    "key": "Ubah buka menjadi buku."
+  },
+  {
+    "language": "id",
+    "text": "paku",
+    "key": "paku"
+  },
+  {
+    "language": "id",
+    "text": "Ubah palu menjadi paku.",
+    "key": "Ubah palu menjadi paku."
+  },
+  {
+    "language": "id",
+    "text": "Ubah kaku menjadi kaki.",
+    "key": "Ubah kaku menjadi kaki."
+  },
+  {
+    "language": "id",
+    "text": "satu",
+    "key": "satu"
+  },
+  {
+    "language": "id",
+    "text": "Ubah sate menjadi satu.",
+    "key": "Ubah sate menjadi satu."
+  },
+  {
+    "language": "id",
+    "text": "pita",
+    "key": "pita"
+  },
+  {
+    "language": "id",
+    "text": "Ubah pipa menjadi pita.",
+    "key": "Ubah pipa menjadi pita."
+  },
+  {
+    "language": "id",
+    "text": "kota",
+    "key": "kota"
+  },
+  {
+    "language": "id",
+    "text": "Ubah kata menjadi kota.",
+    "key": "Ubah kata menjadi kota."
+  },
+  {
+    "language": "id",
+    "text": "Ubah masa menjadi mata.",
+    "key": "Ubah masa menjadi mata."
+  },
+  {
+    "language": "id",
+    "text": "tahu",
+    "key": "tahu"
+  },
+  {
+    "language": "id",
+    "text": "Ubah tamu menjadi tahu.",
+    "key": "Ubah tamu menjadi tahu."
+  },
+  {
+    "language": "id",
+    "text": "bisa",
+    "key": "bisa"
+  },
+  {
+    "language": "id",
+    "text": "Ubah busa menjadi bisa.",
+    "key": "Ubah busa menjadi bisa."
+  },
+  {
+    "language": "id",
+    "text": "pola",
+    "key": "pola"
+  },
+  {
+    "language": "id",
+    "text": "b",
+    "key": "b"
+  },
+  {
+    "language": "id",
+    "text": "Ubah bola menjadi pola.",
+    "key": "Ubah bola menjadi pola."
+  },
+  {
+    "language": "id",
+    "text": "pula",
+    "key": "pula"
+  },
+  {
+    "language": "id",
+    "text": "Ubah pola menjadi pula.",
+    "key": "Ubah pola menjadi pula."
+  },
+  {
+    "language": "id",
+    "text": "gila",
+    "key": "gila"
+  },
+  {
+    "language": "id",
+    "text": "Ubah gula menjadi gila.",
+    "key": "Ubah gula menjadi gila."
+  },
+  {
+    "language": "id",
+    "text": "bata",
+    "key": "bata"
+  },
+  {
+    "language": "id",
+    "text": "Ubah mata menjadi bata.",
+    "key": "Ubah mata menjadi bata."
+  },
+  {
+    "language": "id",
+    "text": "Ubah bata menjadi batu.",
+    "key": "Ubah bata menjadi batu."
+  },
+  {
+    "language": "id",
+    "text": "Ubah batu menjadi satu.",
+    "key": "Ubah batu menjadi satu."
+  },
+  {
+    "language": "id",
+    "text": "saku",
+    "key": "saku"
+  },
+  {
+    "language": "id",
+    "text": "Ubah satu menjadi saku.",
+    "key": "Ubah satu menjadi saku."
+  },
+  {
+    "language": "id",
+    "text": "Ubah saku menjadi sapu.",
+    "key": "Ubah saku menjadi sapu."
+  },
+  {
+    "language": "id",
+    "text": "sari",
+    "key": "sari"
+  },
+  {
+    "language": "id",
+    "text": "Ubah sapi menjadi sari.",
+    "key": "Ubah sapi menjadi sari."
+  },
+  {
+    "language": "id",
+    "text": "baru",
+    "key": "baru"
+  },
+  {
+    "language": "id",
+    "text": "Ubah baju menjadi baru.",
+    "key": "Ubah baju menjadi baru."
+  },
+  {
+    "language": "id",
+    "text": "biru",
+    "key": "biru"
+  },
+  {
+    "language": "id",
+    "text": "Ubah baru menjadi biru.",
+    "key": "Ubah baru menjadi biru."
+  },
+  {
+    "language": "id",
+    "text": "biro",
+    "key": "biro"
+  },
+  {
+    "language": "id",
+    "text": "Ubah biru menjadi biro.",
+    "key": "Ubah biru menjadi biro."
+  },
+  {
+    "language": "id",
+    "text": "Susun kalimatnya",
+    "key": "Susun kalimatnya"
+  },
+  {
+    "language": "id",
+    "text": "Aku membeli apel.",
+    "key": "Aku membeli apel."
+  },
+  {
+    "language": "id",
+    "text": "Aku",
+    "key": "Aku"
+  },
+  {
+    "language": "id",
+    "text": "membeli",
+    "key": "membeli"
+  },
+  {
+    "language": "id",
+    "text": "Wopi pergi ke pasar.",
+    "key": "Wopi pergi ke pasar."
+  },
+  {
+    "language": "id",
+    "text": "pergi",
+    "key": "pergi"
+  },
+  {
+    "language": "id",
+    "text": "ke",
+    "key": "ke"
+  },
+  {
+    "language": "id",
+    "text": "pasar",
+    "key": "pasar"
+  },
+  {
+    "language": "id",
+    "text": "Wopi memilih apel.",
+    "key": "Wopi memilih apel."
+  },
+  {
+    "language": "id",
+    "text": "memilih",
+    "key": "memilih"
+  },
+  {
+    "language": "id",
+    "text": "Aku membaca buku.",
+    "key": "Aku membaca buku."
+  },
+  {
+    "language": "id",
+    "text": "Bipi pergi ke sekolah.",
+    "key": "Bipi pergi ke sekolah."
+  },
+  {
+    "language": "id",
+    "text": "sekolah",
+    "key": "sekolah"
+  },
+  {
+    "language": "id",
+    "text": "Guru membacakan buku.",
+    "key": "Guru membacakan buku."
+  },
+  {
+    "language": "id",
+    "text": "Guru",
+    "key": "Guru"
+  },
+  {
+    "language": "id",
+    "text": "membacakan",
+    "key": "membacakan"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat zebra.",
+    "key": "Aku melihat zebra."
+  },
+  {
+    "language": "id",
+    "text": "melihat",
+    "key": "melihat"
+  },
+  {
+    "language": "id",
+    "text": "Mimo pergi ke kebun binatang.",
+    "key": "Mimo pergi ke kebun binatang."
+  },
+  {
+    "language": "id",
+    "text": "kebun",
+    "key": "kebun"
+  },
+  {
+    "language": "id",
+    "text": "binatang",
+    "key": "binatang"
+  },
+  {
+    "language": "id",
+    "text": "Mimo melihat zebra.",
+    "key": "Mimo melihat zebra."
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat gelas.",
+    "key": "Aku melihat gelas."
+  },
+  {
+    "language": "id",
+    "text": "Wopi berada di rumah.",
+    "key": "Wopi berada di rumah."
+  },
+  {
+    "language": "id",
+    "text": "berada",
+    "key": "berada"
+  },
+  {
+    "language": "id",
+    "text": "di",
+    "key": "di"
+  },
+  {
+    "language": "id",
+    "text": "rumah",
+    "key": "rumah"
+  },
+  {
+    "language": "id",
+    "text": "Wopi menemukan gelas.",
+    "key": "Wopi menemukan gelas."
+  },
+  {
+    "language": "id",
+    "text": "menemukan",
+    "key": "menemukan"
+  },
+  {
+    "language": "id",
+    "text": "Aku menyiram benih.",
+    "key": "Aku menyiram benih."
+  },
+  {
+    "language": "id",
+    "text": "menyiram",
+    "key": "menyiram"
+  },
+  {
+    "language": "id",
+    "text": "Bipi pergi ke kebun.",
+    "key": "Bipi pergi ke kebun."
+  },
+  {
+    "language": "id",
+    "text": "Bipi menanam benih.",
+    "key": "Bipi menanam benih."
+  },
+  {
+    "language": "id",
+    "text": "menanam",
+    "key": "menanam"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat sapi.",
+    "key": "Aku melihat sapi."
+  },
+  {
+    "language": "id",
+    "text": "Mimo pergi ke peternakan.",
+    "key": "Mimo pergi ke peternakan."
+  },
+  {
+    "language": "id",
+    "text": "peternakan",
+    "key": "peternakan"
+  },
+  {
+    "language": "id",
+    "text": "Mimo melihat sapi.",
+    "key": "Mimo melihat sapi."
+  },
+  {
+    "language": "id",
+    "text": "Aku mengaduk makanan.",
+    "key": "Aku mengaduk makanan."
+  },
+  {
+    "language": "id",
+    "text": "mengaduk",
+    "key": "mengaduk"
+  },
+  {
+    "language": "id",
+    "text": "makanan",
+    "key": "makanan"
+  },
+  {
+    "language": "id",
+    "text": "Wopi pergi ke dapur.",
+    "key": "Wopi pergi ke dapur."
+  },
+  {
+    "language": "id",
+    "text": "dapur",
+    "key": "dapur"
+  },
+  {
+    "language": "id",
+    "text": "Juru masak menaruh makanan di mangkuk.",
+    "key": "Juru masak menaruh makanan di mangkuk."
+  },
+  {
+    "language": "id",
+    "text": "Juru",
+    "key": "Juru"
+  },
+  {
+    "language": "id",
+    "text": "masak",
+    "key": "masak"
+  },
+  {
+    "language": "id",
+    "text": "menaruh",
+    "key": "menaruh"
+  },
+  {
+    "language": "id",
+    "text": "mangkuk",
+    "key": "mangkuk"
+  },
+  {
+    "language": "id",
+    "text": "Aku bisa melompat.",
+    "key": "Aku bisa melompat."
+  },
+  {
+    "language": "id",
+    "text": "melompat",
+    "key": "melompat"
+  },
+  {
+    "language": "id",
+    "text": "Bipi pergi ke taman.",
+    "key": "Bipi pergi ke taman."
+  },
+  {
+    "language": "id",
+    "text": "taman",
+    "key": "taman"
+  },
+  {
+    "language": "id",
+    "text": "Bipi bertemu teman.",
+    "key": "Bipi bertemu teman."
+  },
+  {
+    "language": "id",
+    "text": "bertemu",
+    "key": "bertemu"
+  },
+  {
+    "language": "id",
+    "text": "teman",
+    "key": "teman"
+  },
+  {
+    "language": "id",
+    "text": "Aku bisa membantu.",
+    "key": "Aku bisa membantu."
+  },
+  {
+    "language": "id",
+    "text": "membantu",
+    "key": "membantu"
+  },
+  {
+    "language": "id",
+    "text": "Wopi membawa boneka ke klinik.",
+    "key": "Wopi membawa boneka ke klinik."
+  },
+  {
+    "language": "id",
+    "text": "membawa",
+    "key": "membawa"
+  },
+  {
+    "language": "id",
+    "text": "klinik",
+    "key": "klinik"
+  },
+  {
+    "language": "id",
+    "text": "Dokter memeriksa boneka.",
+    "key": "Dokter memeriksa boneka."
+  },
+  {
+    "language": "id",
+    "text": "Dokter",
+    "key": "Dokter"
+  },
+  {
+    "language": "id",
+    "text": "memeriksa",
+    "key": "memeriksa"
+  },
+  {
+    "language": "id",
+    "text": "Kami bisa membantu.",
+    "key": "Kami bisa membantu."
+  },
+  {
+    "language": "id",
+    "text": "Kami",
+    "key": "Kami"
+  },
+  {
+    "language": "id",
+    "text": "Bipi pergi ke pos pemadam.",
+    "key": "Bipi pergi ke pos pemadam."
+  },
+  {
+    "language": "id",
+    "text": "pos",
+    "key": "pos"
+  },
+  {
+    "language": "id",
+    "text": "pemadam",
+    "key": "pemadam"
+  },
+  {
+    "language": "id",
+    "text": "Pemadam memeriksa selang.",
+    "key": "Pemadam memeriksa selang."
+  },
+  {
+    "language": "id",
+    "text": "Pemadam",
+    "key": "Pemadam"
+  },
+  {
+    "language": "id",
+    "text": "selang",
+    "key": "selang"
+  },
+  {
+    "language": "id",
+    "text": "Kami memperbaiki mobil.",
+    "key": "Kami memperbaiki mobil."
+  },
+  {
+    "language": "id",
+    "text": "memperbaiki",
+    "key": "memperbaiki"
+  },
+  {
+    "language": "id",
+    "text": "Mimo pergi ke bengkel.",
+    "key": "Mimo pergi ke bengkel."
+  },
+  {
+    "language": "id",
+    "text": "bengkel",
+    "key": "bengkel"
+  },
+  {
+    "language": "id",
+    "text": "Montir memeriksa roda.",
+    "key": "Montir memeriksa roda."
+  },
+  {
+    "language": "id",
+    "text": "Montir",
+    "key": "Montir"
+  },
+  {
+    "language": "id",
+    "text": "Aku naik bus.",
+    "key": "Aku naik bus."
+  },
+  {
+    "language": "id",
+    "text": "naik",
+    "key": "naik"
+  },
+  {
+    "language": "id",
+    "text": "Wopi menunggu di halte.",
+    "key": "Wopi menunggu di halte."
+  },
+  {
+    "language": "id",
+    "text": "menunggu",
+    "key": "menunggu"
+  },
+  {
+    "language": "id",
+    "text": "halte",
+    "key": "halte"
+  },
+  {
+    "language": "id",
+    "text": "Sopir menghentikan bus.",
+    "key": "Sopir menghentikan bus."
+  },
+  {
+    "language": "id",
+    "text": "Sopir",
+    "key": "Sopir"
+  },
+  {
+    "language": "id",
+    "text": "menghentikan",
+    "key": "menghentikan"
+  },
+  {
+    "language": "id",
+    "text": "Aku membawa tas.",
+    "key": "Aku membawa tas."
+  },
+  {
+    "language": "id",
+    "text": "Kami memilih lemon.",
+    "key": "Kami memilih lemon."
+  },
+  {
+    "language": "id",
+    "text": "Apel ada di sini.",
+    "key": "Apel ada di sini."
+  },
+  {
+    "language": "id",
+    "text": "Apel",
+    "key": "Apel"
+  },
+  {
+    "language": "id",
+    "text": "ada",
+    "key": "ada"
+  },
+  {
+    "language": "id",
+    "text": "sini",
+    "key": "sini"
+  },
+  {
+    "language": "id",
+    "text": "Aku ingin pisang.",
+    "key": "Aku ingin pisang."
+  },
+  {
+    "language": "id",
+    "text": "ingin",
+    "key": "ingin"
+  },
+  {
+    "language": "id",
+    "text": "Wopi memegang tas.",
+    "key": "Wopi memegang tas."
+  },
+  {
+    "language": "id",
+    "text": "memegang",
+    "key": "memegang"
+  },
+  {
+    "language": "id",
+    "text": "Toko sudah buka.",
+    "key": "Toko sudah buka."
+  },
+  {
+    "language": "id",
+    "text": "Toko",
+    "key": "Toko"
+  },
+  {
+    "language": "id",
+    "text": "sudah",
+    "key": "sudah"
+  },
+  {
+    "language": "id",
+    "text": "Kami membeli wortel.",
+    "key": "Kami membeli wortel."
+  },
+  {
+    "language": "id",
+    "text": "Tas sudah penuh.",
+    "key": "Tas sudah penuh."
+  },
+  {
+    "language": "id",
+    "text": "Tas",
+    "key": "Tas"
+  },
+  {
+    "language": "id",
+    "text": "penuh",
+    "key": "penuh"
+  },
+  {
+    "language": "id",
+    "text": "Kami mengucapkan terima kasih.",
+    "key": "Kami mengucapkan terima kasih."
+  },
+  {
+    "language": "id",
+    "text": "mengucapkan",
+    "key": "mengucapkan"
+  },
+  {
+    "language": "id",
+    "text": "terima",
+    "key": "terima"
+  },
+  {
+    "language": "id",
+    "text": "kasih",
+    "key": "kasih"
+  },
+  {
+    "language": "id",
+    "text": "Aku memegang pena.",
+    "key": "Aku memegang pena."
+  },
+  {
+    "language": "id",
+    "text": "Kami membuka buku.",
+    "key": "Kami membuka buku."
+  },
+  {
+    "language": "id",
+    "text": "membuka",
+    "key": "membuka"
+  },
+  {
+    "language": "id",
+    "text": "Guru ada di sini.",
+    "key": "Guru ada di sini."
+  },
+  {
+    "language": "id",
+    "text": "Bipi menggambar bola.",
+    "key": "Bipi menggambar bola."
+  },
+  {
+    "language": "id",
+    "text": "menggambar",
+    "key": "menggambar"
+  },
+  {
+    "language": "id",
+    "text": "Kami duduk bersama.",
+    "key": "Kami duduk bersama."
+  },
+  {
+    "language": "id",
+    "text": "duduk",
+    "key": "duduk"
+  },
+  {
+    "language": "id",
+    "text": "bersama",
+    "key": "bersama"
+  },
+  {
+    "language": "id",
+    "text": "Bukuku terbuka.",
+    "key": "Bukuku terbuka."
+  },
+  {
+    "language": "id",
+    "text": "Bukuku",
+    "key": "Bukuku"
+  },
+  {
+    "language": "id",
+    "text": "terbuka",
+    "key": "terbuka"
+  },
+  {
+    "language": "id",
+    "text": "Aku meletakkan pena.",
+    "key": "Aku meletakkan pena."
+  },
+  {
+    "language": "id",
+    "text": "meletakkan",
+    "key": "meletakkan"
+  },
+  {
+    "language": "id",
+    "text": "Kami berbagi krayon.",
+    "key": "Kami berbagi krayon."
+  },
+  {
+    "language": "id",
+    "text": "berbagi",
+    "key": "berbagi"
+  },
+  {
+    "language": "id",
+    "text": "krayon",
+    "key": "krayon"
+  },
+  {
+    "language": "id",
+    "text": "Aku mendengarkan guru.",
+    "key": "Aku mendengarkan guru."
+  },
+  {
+    "language": "id",
+    "text": "mendengarkan",
+    "key": "mendengarkan"
+  },
+  {
+    "language": "id",
+    "text": "guru",
+    "key": "guru"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat harimau.",
+    "key": "Aku melihat harimau."
+  },
+  {
+    "language": "id",
+    "text": "Gajah itu besar.",
+    "key": "Gajah itu besar."
+  },
+  {
+    "language": "id",
+    "text": "Gajah",
+    "key": "Gajah"
+  },
+  {
+    "language": "id",
+    "text": "itu",
+    "key": "itu"
+  },
+  {
+    "language": "id",
+    "text": "besar",
+    "key": "besar"
+  },
+  {
+    "language": "id",
+    "text": "Kelinci punya telinga.",
+    "key": "Kelinci punya telinga."
+  },
+  {
+    "language": "id",
+    "text": "Kelinci",
+    "key": "Kelinci"
+  },
+  {
+    "language": "id",
+    "text": "punya",
+    "key": "punya"
+  },
+  {
+    "language": "id",
+    "text": "telinga",
+    "key": "telinga"
+  },
+  {
+    "language": "id",
+    "text": "Kami berjalan bersama.",
+    "key": "Kami berjalan bersama."
+  },
+  {
+    "language": "id",
+    "text": "berjalan",
+    "key": "berjalan"
+  },
+  {
+    "language": "id",
+    "text": "Harimau punya belang.",
+    "key": "Harimau punya belang."
+  },
+  {
+    "language": "id",
+    "text": "Harimau",
+    "key": "Harimau"
+  },
+  {
+    "language": "id",
+    "text": "belang",
+    "key": "belang"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat gajah.",
+    "key": "Aku melihat gajah."
+  },
+  {
+    "language": "id",
+    "text": "Zebra punya belang.",
+    "key": "Zebra punya belang."
+  },
+  {
+    "language": "id",
+    "text": "Zebra",
+    "key": "Zebra"
+  },
+  {
+    "language": "id",
+    "text": "Perawat membawa makanan.",
+    "key": "Perawat membawa makanan."
+  },
+  {
+    "language": "id",
+    "text": "Perawat",
+    "key": "Perawat"
+  },
+  {
+    "language": "id",
+    "text": "Kami melihat dari sini.",
+    "key": "Kami melihat dari sini."
+  },
+  {
+    "language": "id",
+    "text": "dari",
+    "key": "dari"
+  },
+  {
+    "language": "id",
+    "text": "Aku membuka bukuku.",
+    "key": "Aku membuka bukuku."
+  },
+  {
+    "language": "id",
+    "text": "bukuku",
+    "key": "bukuku"
+  },
+  {
+    "language": "id",
+    "text": "Gelas ada di sini.",
+    "key": "Gelas ada di sini."
+  },
+  {
+    "language": "id",
+    "text": "Gelas",
+    "key": "Gelas"
+  },
+  {
+    "language": "id",
+    "text": "Kami merapikan mainan.",
+    "key": "Kami merapikan mainan."
+  },
+  {
+    "language": "id",
+    "text": "merapikan",
+    "key": "merapikan"
+  },
+  {
+    "language": "id",
+    "text": "mainan",
+    "key": "mainan"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat lampu.",
+    "key": "Aku melihat lampu."
+  },
+  {
+    "language": "id",
+    "text": "Boneka itu lembut.",
+    "key": "Boneka itu lembut."
+  },
+  {
+    "language": "id",
+    "text": "Boneka",
+    "key": "Boneka"
+  },
+  {
+    "language": "id",
+    "text": "lembut",
+    "key": "lembut"
+  },
+  {
+    "language": "id",
+    "text": "Kami duduk di rumah.",
+    "key": "Kami duduk di rumah."
+  },
+  {
+    "language": "id",
+    "text": "Aku memakai baju.",
+    "key": "Aku memakai baju."
+  },
+  {
+    "language": "id",
+    "text": "memakai",
+    "key": "memakai"
+  },
+  {
+    "language": "id",
+    "text": "Topiku ada di sini.",
+    "key": "Topiku ada di sini."
+  },
+  {
+    "language": "id",
+    "text": "Topiku",
+    "key": "Topiku"
+  },
+  {
+    "language": "id",
+    "text": "Kami membaca bersama.",
+    "key": "Kami membaca bersama."
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat daun.",
+    "key": "Aku melihat daun."
+  },
+  {
+    "language": "id",
+    "text": "Benih itu kecil.",
+    "key": "Benih itu kecil."
+  },
+  {
+    "language": "id",
+    "text": "Benih",
+    "key": "Benih"
+  },
+  {
+    "language": "id",
+    "text": "kecil",
+    "key": "kecil"
+  },
+  {
+    "language": "id",
+    "text": "Kami menyiram tanaman.",
+    "key": "Kami menyiram tanaman."
+  },
+  {
+    "language": "id",
+    "text": "tanaman",
+    "key": "tanaman"
+  },
+  {
+    "language": "id",
+    "text": "Kupu-kupu terbang lewat.",
+    "key": "Kupu-kupu terbang lewat."
+  },
+  {
+    "language": "id",
+    "text": "Kupu-kupu",
+    "key": "Kupu-kupu"
+  },
+  {
+    "language": "id",
+    "text": "terbang",
+    "key": "terbang"
+  },
+  {
+    "language": "id",
+    "text": "lewat",
+    "key": "lewat"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat selada.",
+    "key": "Aku melihat selada."
+  },
+  {
+    "language": "id",
+    "text": "Kami memetik wortel.",
+    "key": "Kami memetik wortel."
+  },
+  {
+    "language": "id",
+    "text": "memetik",
+    "key": "memetik"
+  },
+  {
+    "language": "id",
+    "text": "Daun itu hijau.",
+    "key": "Daun itu hijau."
+  },
+  {
+    "language": "id",
+    "text": "Daun",
+    "key": "Daun"
+  },
+  {
+    "language": "id",
+    "text": "hijau",
+    "key": "hijau"
+  },
+  {
+    "language": "id",
+    "text": "Awan ada di atas kami.",
+    "key": "Awan ada di atas kami."
+  },
+  {
+    "language": "id",
+    "text": "Awan",
+    "key": "Awan"
+  },
+  {
+    "language": "id",
+    "text": "atas",
+    "key": "atas"
+  },
+  {
+    "language": "id",
+    "text": "kami",
+    "key": "kami"
+  },
+  {
+    "language": "id",
+    "text": "Kami mengamati benih tumbuh.",
+    "key": "Kami mengamati benih tumbuh."
+  },
+  {
+    "language": "id",
+    "text": "mengamati",
+    "key": "mengamati"
+  },
+  {
+    "language": "id",
+    "text": "tumbuh",
+    "key": "tumbuh"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat ayam.",
+    "key": "Aku melihat ayam."
+  },
+  {
+    "language": "id",
+    "text": "Kelinci itu kecil.",
+    "key": "Kelinci itu kecil."
+  },
+  {
+    "language": "id",
+    "text": "Kami mengunjungi peternak.",
+    "key": "Kami mengunjungi peternak."
+  },
+  {
+    "language": "id",
+    "text": "mengunjungi",
+    "key": "mengunjungi"
+  },
+  {
+    "language": "id",
+    "text": "peternak",
+    "key": "peternak"
+  },
+  {
+    "language": "id",
+    "text": "Ayam berjalan di sini.",
+    "key": "Ayam berjalan di sini."
+  },
+  {
+    "language": "id",
+    "text": "Ayam",
+    "key": "Ayam"
+  },
+  {
+    "language": "id",
+    "text": "Peternak membawa air.",
+    "key": "Peternak membawa air."
+  },
+  {
+    "language": "id",
+    "text": "Peternak",
+    "key": "Peternak"
+  },
+  {
+    "language": "id",
+    "text": "air",
+    "key": "air"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat anjing.",
+    "key": "Aku melihat anjing."
+  },
+  {
+    "language": "id",
+    "text": "Kami menutup gerbang.",
+    "key": "Kami menutup gerbang."
+  },
+  {
+    "language": "id",
+    "text": "menutup",
+    "key": "menutup"
+  },
+  {
+    "language": "id",
+    "text": "gerbang",
+    "key": "gerbang"
+  },
+  {
+    "language": "id",
+    "text": "Hewan membutuhkan air.",
+    "key": "Hewan membutuhkan air."
+  },
+  {
+    "language": "id",
+    "text": "Hewan",
+    "key": "Hewan"
+  },
+  {
+    "language": "id",
+    "text": "membutuhkan",
+    "key": "membutuhkan"
+  },
+  {
+    "language": "id",
+    "text": "Kami membantu peternak.",
+    "key": "Kami membantu peternak."
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat pisang.",
+    "key": "Aku melihat pisang."
+  },
+  {
+    "language": "id",
+    "text": "Kami mencuci apel.",
+    "key": "Kami mencuci apel."
+  },
+  {
+    "language": "id",
+    "text": "mencuci",
+    "key": "mencuci"
+  },
+  {
+    "language": "id",
+    "text": "Lemon itu kuning.",
+    "key": "Lemon itu kuning."
+  },
+  {
+    "language": "id",
+    "text": "Lemon",
+    "key": "Lemon"
+  },
+  {
+    "language": "id",
+    "text": "kuning",
+    "key": "kuning"
+  },
+  {
+    "language": "id",
+    "text": "Kami menaruh makanan di mangkuk.",
+    "key": "Kami menaruh makanan di mangkuk."
+  },
+  {
+    "language": "id",
+    "text": "Aku membawa gelas.",
+    "key": "Aku membawa gelas."
+  },
+  {
+    "language": "id",
+    "text": "Kami mencuci tangan.",
+    "key": "Kami mencuci tangan."
+  },
+  {
+    "language": "id",
+    "text": "tangan",
+    "key": "tangan"
+  },
+  {
+    "language": "id",
+    "text": "Juru masak memotong wortel.",
+    "key": "Juru masak memotong wortel."
+  },
+  {
+    "language": "id",
+    "text": "memotong",
+    "key": "memotong"
+  },
+  {
+    "language": "id",
+    "text": "Kami duduk di meja.",
+    "key": "Kami duduk di meja."
+  },
+  {
+    "language": "id",
+    "text": "Aku mengucapkan terima kasih.",
+    "key": "Aku mengucapkan terima kasih."
+  },
+  {
+    "language": "id",
+    "text": "Aku menggelindingkan bola.",
+    "key": "Aku menggelindingkan bola."
+  },
+  {
+    "language": "id",
+    "text": "menggelindingkan",
+    "key": "menggelindingkan"
+  },
+  {
+    "language": "id",
+    "text": "Kami bermain bersama.",
+    "key": "Kami bermain bersama."
+  },
+  {
+    "language": "id",
+    "text": "bermain",
+    "key": "bermain"
+  },
+  {
+    "language": "id",
+    "text": "Matahari sudah terbit.",
+    "key": "Matahari sudah terbit."
+  },
+  {
+    "language": "id",
+    "text": "Matahari",
+    "key": "Matahari"
+  },
+  {
+    "language": "id",
+    "text": "terbit",
+    "key": "terbit"
+  },
+  {
+    "language": "id",
+    "text": "Aku memakai topi.",
+    "key": "Aku memakai topi."
+  },
+  {
+    "language": "id",
+    "text": "Kami beristirahat sebentar.",
+    "key": "Kami beristirahat sebentar."
+  },
+  {
+    "language": "id",
+    "text": "beristirahat",
+    "key": "beristirahat"
+  },
+  {
+    "language": "id",
+    "text": "sebentar",
+    "key": "sebentar"
+  },
+  {
+    "language": "id",
+    "text": "Anjing berlari lewat.",
+    "key": "Anjing berlari lewat."
+  },
+  {
+    "language": "id",
+    "text": "Anjing",
+    "key": "Anjing"
+  },
+  {
+    "language": "id",
+    "text": "berlari",
+    "key": "berlari"
+  },
+  {
+    "language": "id",
+    "text": "Aku mengoper bola.",
+    "key": "Aku mengoper bola."
+  },
+  {
+    "language": "id",
+    "text": "mengoper",
+    "key": "mengoper"
+  },
+  {
+    "language": "id",
+    "text": "Kami menunggu giliran.",
+    "key": "Kami menunggu giliran."
+  },
+  {
+    "language": "id",
+    "text": "giliran",
+    "key": "giliran"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat temanku.",
+    "key": "Aku melihat temanku."
+  },
+  {
+    "language": "id",
+    "text": "temanku",
+    "key": "temanku"
+  },
+  {
+    "language": "id",
+    "text": "Aku memeluk bonekaku.",
+    "key": "Aku memeluk bonekaku."
+  },
+  {
+    "language": "id",
+    "text": "memeluk",
+    "key": "memeluk"
+  },
+  {
+    "language": "id",
+    "text": "bonekaku",
+    "key": "bonekaku"
+  },
+  {
+    "language": "id",
+    "text": "Dokter itu baik.",
+    "key": "Dokter itu baik."
+  },
+  {
+    "language": "id",
+    "text": "baik",
+    "key": "baik"
+  },
+  {
+    "language": "id",
+    "text": "Kami menunggu bersama.",
+    "key": "Kami menunggu bersama."
+  },
+  {
+    "language": "id",
+    "text": "Boneka bisa beristirahat.",
+    "key": "Boneka bisa beristirahat."
+  },
+  {
+    "language": "id",
+    "text": "Aku mencuci tanganku.",
+    "key": "Aku mencuci tanganku."
+  },
+  {
+    "language": "id",
+    "text": "tanganku",
+    "key": "tanganku"
+  },
+  {
+    "language": "id",
+    "text": "Kami menyapa.",
+    "key": "Kami menyapa."
+  },
+  {
+    "language": "id",
+    "text": "menyapa",
+    "key": "menyapa"
+  },
+  {
+    "language": "id",
+    "text": "Dokter membantu kami.",
+    "key": "Dokter membantu kami."
+  },
+  {
+    "language": "id",
+    "text": "Aku duduk bersama pendamping.",
+    "key": "Aku duduk bersama pendamping."
+  },
+  {
+    "language": "id",
+    "text": "pendamping",
+    "key": "pendamping"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat helm.",
+    "key": "Aku melihat helm."
+  },
+  {
+    "language": "id",
+    "text": "Tim sudah siap.",
+    "key": "Tim sudah siap."
+  },
+  {
+    "language": "id",
+    "text": "Tim",
+    "key": "Tim"
+  },
+  {
+    "language": "id",
+    "text": "siap",
+    "key": "siap"
+  },
+  {
+    "language": "id",
+    "text": "Selang itu panjang.",
+    "key": "Selang itu panjang."
+  },
+  {
+    "language": "id",
+    "text": "Selang",
+    "key": "Selang"
+  },
+  {
+    "language": "id",
+    "text": "panjang",
+    "key": "panjang"
+  },
+  {
+    "language": "id",
+    "text": "Pemadam memakai helm.",
+    "key": "Pemadam memakai helm."
+  },
+  {
+    "language": "id",
+    "text": "Kami mendengarkan pemadam.",
+    "key": "Kami mendengarkan pemadam."
+  },
+  {
+    "language": "id",
+    "text": "Tim memeriksa truk.",
+    "key": "Tim memeriksa truk."
+  },
+  {
+    "language": "id",
+    "text": "truk",
+    "key": "truk"
+  },
+  {
+    "language": "id",
+    "text": "Aku melambaikan tangan kepada tim.",
+    "key": "Aku melambaikan tangan kepada tim."
+  },
+  {
+    "language": "id",
+    "text": "melambaikan",
+    "key": "melambaikan"
+  },
+  {
+    "language": "id",
+    "text": "kepada",
+    "key": "kepada"
+  },
+  {
+    "language": "id",
+    "text": "tim",
+    "key": "tim"
+  },
+  {
+    "language": "id",
+    "text": "Kami tetap bersama pendamping.",
+    "key": "Kami tetap bersama pendamping."
+  },
+  {
+    "language": "id",
+    "text": "tetap",
+    "key": "tetap"
+  },
+  {
+    "language": "id",
+    "text": "Aku melihat roda.",
+    "key": "Aku melihat roda."
+  },
+  {
+    "language": "id",
+    "text": "Montir bisa membantu.",
+    "key": "Montir bisa membantu."
+  },
+  {
+    "language": "id",
+    "text": "Kami membawa mobil mainan.",
+    "key": "Kami membawa mobil mainan."
+  },
+  {
+    "language": "id",
+    "text": "Mobil punya roda.",
+    "key": "Mobil punya roda."
+  },
+  {
+    "language": "id",
+    "text": "Mobil",
+    "key": "Mobil"
+  },
+  {
+    "language": "id",
+    "text": "Kami mengamati montir.",
+    "key": "Kami mengamati montir."
+  },
+  {
+    "language": "id",
+    "text": "montir",
+    "key": "montir"
+  },
+  {
+    "language": "id",
+    "text": "Roda bisa berputar.",
+    "key": "Roda bisa berputar."
+  },
+  {
+    "language": "id",
+    "text": "Roda",
+    "key": "Roda"
+  },
+  {
+    "language": "id",
+    "text": "berputar",
+    "key": "berputar"
+  },
+  {
+    "language": "id",
+    "text": "Aku menjalankan mobil mainan.",
+    "key": "Aku menjalankan mobil mainan."
+  },
+  {
+    "language": "id",
+    "text": "menjalankan",
+    "key": "menjalankan"
+  },
+  {
+    "language": "id",
+    "text": "Kami menyimpan peralatan.",
+    "key": "Kami menyimpan peralatan."
+  },
+  {
+    "language": "id",
+    "text": "menyimpan",
+    "key": "menyimpan"
+  },
+  {
+    "language": "id",
+    "text": "peralatan",
+    "key": "peralatan"
+  },
+  {
+    "language": "id",
+    "text": "Mainan sudah siap.",
+    "key": "Mainan sudah siap."
+  },
+  {
+    "language": "id",
+    "text": "Mainan",
+    "key": "Mainan"
+  },
+  {
+    "language": "id",
+    "text": "Kami menunggu di halte.",
+    "key": "Kami menunggu di halte."
+  },
+  {
+    "language": "id",
+    "text": "Bus ada di sini.",
+    "key": "Bus ada di sini."
+  },
+  {
+    "language": "id",
+    "text": "Bus",
+    "key": "Bus"
+  },
+  {
+    "language": "id",
+    "text": "Aku membawa tasku.",
+    "key": "Aku membawa tasku."
+  },
+  {
+    "language": "id",
+    "text": "tasku",
+    "key": "tasku"
+  },
+  {
+    "language": "id",
+    "text": "Kami duduk di bus.",
+    "key": "Kami duduk di bus."
+  },
+  {
+    "language": "id",
+    "text": "Sopir menyapa.",
+    "key": "Sopir menyapa."
+  },
+  {
+    "language": "id",
+    "text": "Kami naik bersama.",
+    "key": "Kami naik bersama."
+  },
+  {
+    "language": "id",
+    "text": "Bus punya roda.",
+    "key": "Bus punya roda."
+  },
+  {
+    "language": "id",
+    "text": "Kami menunggu bus berhenti.",
+    "key": "Kami menunggu bus berhenti."
+  },
+  {
+    "language": "id",
+    "text": "berhenti",
+    "key": "berhenti"
+  },
+  {
+    "language": "id",
+    "text": "Aku tetap bersama pendamping.",
+    "key": "Aku tetap bersama pendamping."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang panas?",
+    "key": "Apa yang panas?"
+  },
+  {
+    "language": "id",
+    "text": "Ini api.",
+    "key": "Ini api."
+  },
+  {
+    "language": "id",
+    "text": "Api itu panas.",
+    "key": "Api itu panas."
+  },
+  {
+    "language": "id",
+    "text": "Lihat api bersama orang dewasa.",
+    "key": "Lihat api bersama orang dewasa."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dibawa ibu?",
+    "key": "Apa yang dibawa ibu?"
+  },
+  {
+    "language": "id",
+    "text": "Ini ubi.",
+    "key": "Ini ubi."
+  },
+  {
+    "language": "id",
+    "text": "Ibu membawa ubi.",
+    "key": "Ibu membawa ubi."
+  },
+  {
+    "language": "id",
+    "text": "Ubi untuk dimasak.",
+    "key": "Ubi untuk dimasak."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang ada di halte?",
+    "key": "Apa yang ada di halte?"
+  },
+  {
+    "language": "id",
+    "text": "Ini bus.",
+    "key": "Ini bus."
+  },
+  {
+    "language": "id",
+    "text": "Bus ada di halte.",
+    "key": "Bus ada di halte."
+  },
+  {
+    "language": "id",
+    "text": "Kita naik bersama pendamping.",
+    "key": "Kita naik bersama pendamping."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang terbuka?",
+    "key": "Apa yang terbuka?"
+  },
+  {
+    "language": "id",
+    "text": "Ini buku.",
+    "key": "Ini buku."
+  },
+  {
+    "language": "id",
+    "text": "Buku ini terbuka.",
+    "key": "Buku ini terbuka."
+  },
+  {
+    "language": "id",
+    "text": "Ayo baca bersama.",
+    "key": "Ayo baca bersama."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang kuning?",
+    "key": "Apa yang kuning?"
+  },
+  {
+    "language": "id",
+    "text": "Ini topi.",
+    "key": "Ini topi."
+  },
+  {
+    "language": "id",
+    "text": "Topi ini kuning.",
+    "key": "Topi ini kuning."
+  },
+  {
+    "language": "id",
+    "text": "Topi dipakai di kepala.",
+    "key": "Topi dipakai di kepala."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang berenang?",
+    "key": "Apa yang berenang?"
+  },
+  {
+    "language": "id",
+    "text": "Ini ikan.",
+    "key": "Ini ikan."
+  },
+  {
+    "language": "id",
+    "text": "Ikan berenang di air.",
+    "key": "Ikan berenang di air."
+  },
+  {
+    "language": "id",
+    "text": "Ayo lihat ikannya.",
+    "key": "Ayo lihat ikannya."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang biru?",
+    "key": "Apa yang biru?"
+  },
+  {
+    "language": "id",
+    "text": "Ini gelas.",
+    "key": "Ini gelas."
+  },
+  {
+    "language": "id",
+    "text": "Gelas ini biru.",
+    "key": "Gelas ini biru."
+  },
+  {
+    "language": "id",
+    "text": "Air dapat dituangkan ke gelas.",
+    "key": "Air dapat dituangkan ke gelas."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang duduk?",
+    "key": "Siapa yang duduk?"
+  },
+  {
+    "language": "id",
+    "text": "Ini kucing.",
+    "key": "Ini kucing."
+  },
+  {
+    "language": "id",
+    "text": "Kucing duduk di rumah.",
+    "key": "Kucing duduk di rumah."
+  },
+  {
+    "language": "id",
+    "text": "Kucing bisa beristirahat.",
+    "key": "Kucing bisa beristirahat."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang bisa digelindingkan?",
+    "key": "Apa yang bisa digelindingkan?"
+  },
+  {
+    "language": "id",
+    "text": "Ini bola.",
+    "key": "Ini bola."
+  },
+  {
+    "language": "id",
+    "text": "Bola berwarna merah dan biru.",
+    "key": "Bola berwarna merah dan biru."
+  },
+  {
+    "language": "id",
+    "text": "Ayo gelindingkan bola.",
+    "key": "Ayo gelindingkan bola."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang berwarna merah?",
+    "key": "Apa yang berwarna merah?"
+  },
+  {
+    "language": "id",
+    "text": "Ini mobil mainan.",
+    "key": "Ini mobil mainan."
+  },
+  {
+    "language": "id",
+    "text": "Mobil mainan ini merah.",
+    "key": "Mobil mainan ini merah."
+  },
+  {
+    "language": "id",
+    "text": "Mobil mainan bisa berjalan.",
+    "key": "Mobil mainan bisa berjalan."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang bisa melompat?",
+    "key": "Apa yang bisa melompat?"
+  },
+  {
+    "language": "id",
+    "text": "Kelinci punya telinga panjang.",
+    "key": "Kelinci punya telinga panjang."
+  },
+  {
+    "language": "id",
+    "text": "Kelinci bisa melompat.",
+    "key": "Kelinci bisa melompat."
+  },
+  {
+    "language": "id",
+    "text": "Kami melihat kelinci melompat.",
+    "key": "Kami melihat kelinci melompat."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang bermain bola?",
+    "key": "Siapa yang bermain bola?"
+  },
+  {
+    "language": "id",
+    "text": "Anjing bisa bermain.",
+    "key": "Anjing bisa bermain."
+  },
+  {
+    "language": "id",
+    "text": "Anjing menggelindingkan bola.",
+    "key": "Anjing menggelindingkan bola."
+  },
+  {
+    "language": "id",
+    "text": "Sekarang waktunya beristirahat.",
+    "key": "Sekarang waktunya beristirahat."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang kami kupas?",
+    "key": "Apa yang kami kupas?"
+  },
+  {
+    "language": "id",
+    "text": "Ini pisang.",
+    "key": "Ini pisang."
+  },
+  {
+    "language": "id",
+    "text": "Kami mengupas pisang.",
+    "key": "Kami mengupas pisang."
+  },
+  {
+    "language": "id",
+    "text": "Kami berbagi camilan.",
+    "key": "Kami berbagi camilan."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang punya belalai?",
+    "key": "Siapa yang punya belalai?"
+  },
+  {
+    "language": "id",
+    "text": "Gajah punya belalai.",
+    "key": "Gajah punya belalai."
+  },
+  {
+    "language": "id",
+    "text": "Gajah minum air.",
+    "key": "Gajah minum air."
+  },
+  {
+    "language": "id",
+    "text": "Kami melihat dari tempat aman.",
+    "key": "Kami melihat dari tempat aman."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang punya sayap?",
+    "key": "Apa yang punya sayap?"
+  },
+  {
+    "language": "id",
+    "text": "Kupu-kupu punya sayap.",
+    "key": "Kupu-kupu punya sayap."
+  },
+  {
+    "language": "id",
+    "text": "Ia hinggap di daun.",
+    "key": "Ia hinggap di daun."
+  },
+  {
+    "language": "id",
+    "text": "Lalu ia terbang.",
+    "key": "Lalu ia terbang."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang punya belang?",
+    "key": "Siapa yang punya belang?"
+  },
+  {
+    "language": "id",
+    "text": "Harimau berjalan pelan.",
+    "key": "Harimau berjalan pelan."
+  },
+  {
+    "language": "id",
+    "text": "Perawat membawa air.",
+    "key": "Perawat membawa air."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang berwarna kuning?",
+    "key": "Apa yang berwarna kuning?"
+  },
+  {
+    "language": "id",
+    "text": "Lemon berwarna kuning.",
+    "key": "Lemon berwarna kuning."
+  },
+  {
+    "language": "id",
+    "text": "Lemon ada di meja.",
+    "key": "Lemon ada di meja."
+  },
+  {
+    "language": "id",
+    "text": "Orang dewasa memotong lemon.",
+    "key": "Orang dewasa memotong lemon."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang tumbuh di kebun?",
+    "key": "Apa yang tumbuh di kebun?"
+  },
+  {
+    "language": "id",
+    "text": "Wortel tumbuh di kebun.",
+    "key": "Wortel tumbuh di kebun."
+  },
+  {
+    "language": "id",
+    "text": "Kami mencuci wortel.",
+    "key": "Kami mencuci wortel."
+  },
+  {
+    "language": "id",
+    "text": "Orang dewasa memotongnya untuk camilan.",
+    "key": "Orang dewasa memotongnya untuk camilan."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang punya daun hijau?",
+    "key": "Apa yang punya daun hijau?"
+  },
+  {
+    "language": "id",
+    "text": "Selada punya daun hijau.",
+    "key": "Selada punya daun hijau."
+  },
+  {
+    "language": "id",
+    "text": "Kami mencuci daunnya.",
+    "key": "Kami mencuci daunnya."
+  },
+  {
+    "language": "id",
+    "text": "Daun selada dimasukkan ke mangkuk.",
+    "key": "Daun selada dimasukkan ke mangkuk."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang kami pakai saat bersepeda?",
+    "key": "Apa yang kami pakai saat bersepeda?"
+  },
+  {
+    "language": "id",
+    "text": "Ini helm.",
+    "key": "Ini helm."
+  },
+  {
+    "language": "id",
+    "text": "Orang dewasa membantu memasangnya.",
+    "key": "Orang dewasa membantu memasangnya."
+  },
+  {
+    "language": "id",
+    "text": "Kami memakainya saat bersepeda.",
+    "key": "Kami memakainya saat bersepeda."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dipakai menggambar garis?",
+    "key": "Apa yang dipakai menggambar garis?"
+  },
+  {
+    "language": "id",
+    "text": "Aku punya pena.",
+    "key": "Aku punya pena."
+  },
+  {
+    "language": "id",
+    "text": "Aku menggambar garis kecil.",
+    "key": "Aku menggambar garis kecil."
+  },
+  {
+    "language": "id",
+    "text": "Lalu aku menyimpan pena.",
+    "key": "Lalu aku menyimpan pena."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang memberi cahaya?",
+    "key": "Apa yang memberi cahaya?"
+  },
+  {
+    "language": "id",
+    "text": "Ini lampu.",
+    "key": "Ini lampu."
+  },
+  {
+    "language": "id",
+    "text": "Orang dewasa menyalakannya.",
+    "key": "Orang dewasa menyalakannya."
+  },
+  {
+    "language": "id",
+    "text": "Sekarang kami bisa melihat buku.",
+    "key": "Sekarang kami bisa melihat buku."
+  },
+  {
+    "language": "id",
+    "text": "Apa tempat membawa buku?",
+    "key": "Apa tempat membawa buku?"
+  },
+  {
+    "language": "id",
+    "text": "Aku membuka tas.",
+    "key": "Aku membuka tas."
+  },
+  {
+    "language": "id",
+    "text": "Aku memasukkan buku.",
+    "key": "Aku memasukkan buku."
+  },
+  {
+    "language": "id",
+    "text": "Sekarang aku bisa membawa buku.",
+    "key": "Sekarang aku bisa membawa buku."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang aku pakai?",
+    "key": "Apa yang aku pakai?"
+  },
+  {
+    "language": "id",
+    "text": "Ini bajuku.",
+    "key": "Ini bajuku."
+  },
+  {
+    "language": "id",
+    "text": "Aku memasukkan tangan.",
+    "key": "Aku memasukkan tangan."
+  },
+  {
+    "language": "id",
+    "text": "Orang dewasa membantuku berpakaian.",
+    "key": "Orang dewasa membantuku berpakaian."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dipakai sebelum sepatu?",
+    "key": "Apa yang dipakai sebelum sepatu?"
+  },
+  {
+    "language": "id",
+    "text": "Ini kaus kaki.",
+    "key": "Ini kaus kaki."
+  },
+  {
+    "language": "id",
+    "text": "Kaus kaki dipakai di kaki.",
+    "key": "Kaus kaki dipakai di kaki."
+  },
+  {
+    "language": "id",
+    "text": "Lalu aku memakai sepatu.",
+    "key": "Lalu aku memakai sepatu."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang kami taruh di tanah?",
+    "key": "Apa yang kami taruh di tanah?"
+  },
+  {
+    "language": "id",
+    "text": "Kami menaruhnya di tanah.",
+    "key": "Kami menaruhnya di tanah."
+  },
+  {
+    "language": "id",
+    "text": "Kami memberinya sedikit air.",
+    "key": "Kami memberinya sedikit air."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang ada di langit?",
+    "key": "Apa yang ada di langit?"
+  },
+  {
+    "language": "id",
+    "text": "Awan ada di langit.",
+    "key": "Awan ada di langit."
+  },
+  {
+    "language": "id",
+    "text": "Awan bergerak tertiup angin.",
+    "key": "Awan bergerak tertiup angin."
+  },
+  {
+    "language": "id",
+    "text": "Kami melihat ke atas bersama.",
+    "key": "Kami melihat ke atas bersama."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang kecil?",
+    "key": "Apa yang kecil?"
+  },
+  {
+    "language": "id",
+    "text": "Semut itu kecil.",
+    "key": "Semut itu kecil."
+  },
+  {
+    "language": "id",
+    "text": "Semut berjalan di tanah.",
+    "key": "Semut berjalan di tanah."
+  },
+  {
+    "language": "id",
+    "text": "Kami melihat tanpa menyentuh.",
+    "key": "Kami melihat tanpa menyentuh."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang berputar?",
+    "key": "Apa yang berputar?"
+  },
+  {
+    "language": "id",
+    "text": "Roda berbentuk bundar.",
+    "key": "Roda berbentuk bundar."
+  },
+  {
+    "language": "id",
+    "text": "Roda berputar.",
+    "key": "Roda berputar."
+  },
+  {
+    "language": "id",
+    "text": "Mobil mainan bergerak maju.",
+    "key": "Mobil mainan bergerak maju."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang menunjukkan jalur?",
+    "key": "Apa yang menunjukkan jalur?"
+  },
+  {
+    "language": "id",
+    "text": "Kami membuka peta.",
+    "key": "Kami membuka peta."
+  },
+  {
+    "language": "id",
+    "text": "Peta menunjukkan jalur.",
+    "key": "Peta menunjukkan jalur."
+  },
+  {
+    "language": "id",
+    "text": "Kami melihatnya bersama.",
+    "key": "Kami melihatnya bersama."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dipilih Wopi?",
+    "key": "Apa yang dipilih Wopi?"
+  },
+  {
+    "language": "id",
+    "text": "Wopi memasukkannya ke tas.",
+    "key": "Wopi memasukkannya ke tas."
+  },
+  {
+    "language": "id",
+    "text": "Apa tempat membawa apelnya?",
+    "key": "Apa tempat membawa apelnya?"
+  },
+  {
+    "language": "id",
+    "text": "kotak",
+    "key": "kotak"
+  },
+  {
+    "language": "id",
+    "text": "Di mana Wopi berbelanja?",
+    "key": "Di mana Wopi berbelanja?"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dibacakan guru?",
+    "key": "Apa yang dibacakan guru?"
+  },
+  {
+    "language": "id",
+    "text": "Bipi mendengarkan cerita.",
+    "key": "Bipi mendengarkan cerita."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang membacakan buku?",
+    "key": "Siapa yang membacakan buku?"
+  },
+  {
+    "language": "id",
+    "text": "sopir",
+    "key": "sopir"
+  },
+  {
+    "language": "id",
+    "text": "dokter",
+    "key": "dokter"
+  },
+  {
+    "language": "id",
+    "text": "Ke mana Bipi pergi?",
+    "key": "Ke mana Bipi pergi?"
+  },
+  {
+    "language": "id",
+    "text": "Hewan apa yang dilihat Mimo?",
+    "key": "Hewan apa yang dilihat Mimo?"
+  },
+  {
+    "language": "id",
+    "text": "Perawat satwa merawat hewan.",
+    "key": "Perawat satwa merawat hewan."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang merawat hewan?",
+    "key": "Siapa yang merawat hewan?"
+  },
+  {
+    "language": "id",
+    "text": "perawat satwa",
+    "key": "perawat satwa"
+  },
+  {
+    "language": "id",
+    "text": "juru masak",
+    "key": "juru masak"
+  },
+  {
+    "language": "id",
+    "text": "Ke mana Mimo pergi?",
+    "key": "Ke mana Mimo pergi?"
+  },
+  {
+    "language": "id",
+    "text": "kebun binatang",
+    "key": "kebun binatang"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang ditemukan Wopi?",
+    "key": "Apa yang ditemukan Wopi?"
+  },
+  {
+    "language": "id",
+    "text": "Wopi meletakkan gelas di meja.",
+    "key": "Wopi meletakkan gelas di meja."
+  },
+  {
+    "language": "id",
+    "text": "Di mana Wopi meletakkan gelas?",
+    "key": "Di mana Wopi meletakkan gelas?"
+  },
+  {
+    "language": "id",
+    "text": "lantai",
+    "key": "lantai"
+  },
+  {
+    "language": "id",
+    "text": "kursi",
+    "key": "kursi"
+  },
+  {
+    "language": "id",
+    "text": "Di mana Wopi berada?",
+    "key": "Di mana Wopi berada?"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang ditanam Bipi?",
+    "key": "Apa yang ditanam Bipi?"
+  },
+  {
+    "language": "id",
+    "text": "Bipi menyiram benih.",
+    "key": "Bipi menyiram benih."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang diberikan pada benih?",
+    "key": "Apa yang diberikan pada benih?"
+  },
+  {
+    "language": "id",
+    "text": "pasir",
+    "key": "pasir"
+  },
+  {
+    "language": "id",
+    "text": "susu",
+    "key": "susu"
+  },
+  {
+    "language": "id",
+    "text": "Peternak merawat sapi.",
+    "key": "Peternak merawat sapi."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang merawat sapi?",
+    "key": "Siapa yang merawat sapi?"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang diaduk Wopi?",
+    "key": "Apa yang diaduk Wopi?"
+  },
+  {
+    "language": "id",
+    "text": "Wopi membantu mengaduk makanan.",
+    "key": "Wopi membantu mengaduk makanan."
+  },
+  {
+    "language": "id",
+    "text": "Apa tempat makanannya?",
+    "key": "Apa tempat makanannya?"
+  },
+  {
+    "language": "id",
+    "text": "piring",
+    "key": "piring"
+  },
+  {
+    "language": "id",
+    "text": "Ke mana Wopi pergi?",
+    "key": "Ke mana Wopi pergi?"
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang ditemui Bipi?",
+    "key": "Siapa yang ditemui Bipi?"
+  },
+  {
+    "language": "id",
+    "text": "Mereka bergantian bermain perosotan.",
+    "key": "Mereka bergantian bermain perosotan."
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dimainkan bergantian?",
+    "key": "Apa yang dimainkan bergantian?"
+  },
+  {
+    "language": "id",
+    "text": "bangku",
+    "key": "bangku"
+  },
+  {
+    "language": "id",
+    "text": "perosotan",
+    "key": "perosotan"
+  },
+  {
+    "language": "id",
+    "text": "ayunan",
+    "key": "ayunan"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dibawa Wopi?",
+    "key": "Apa yang dibawa Wopi?"
+  },
+  {
+    "language": "id",
+    "text": "Wopi memeluk boneka.",
+    "key": "Wopi memeluk boneka."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang memeriksa boneka?",
+    "key": "Siapa yang memeriksa boneka?"
+  },
+  {
+    "language": "id",
+    "text": "Ke mana Wopi membawa boneka?",
+    "key": "Ke mana Wopi membawa boneka?"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang diperiksa pemadam?",
+    "key": "Apa yang diperiksa pemadam?"
+  },
+  {
+    "language": "id",
+    "text": "Tim bersiap untuk menolong.",
+    "key": "Tim bersiap untuk menolong."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang memeriksa selang?",
+    "key": "Siapa yang memeriksa selang?"
+  },
+  {
+    "language": "id",
+    "text": "pos pemadam",
+    "key": "pos pemadam"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang diperiksa montir?",
+    "key": "Apa yang diperiksa montir?"
+  },
+  {
+    "language": "id",
+    "text": "Mobil mainan siap berjalan.",
+    "key": "Mobil mainan siap berjalan."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang memeriksa roda?",
+    "key": "Siapa yang memeriksa roda?"
+  },
+  {
+    "language": "id",
+    "text": "Apa yang dinaiki Wopi?",
+    "key": "Apa yang dinaiki Wopi?"
+  },
+  {
+    "language": "id",
+    "text": "Wopi naik bersama pendamping.",
+    "key": "Wopi naik bersama pendamping."
+  },
+  {
+    "language": "id",
+    "text": "Siapa yang menghentikan bus?",
+    "key": "Siapa yang menghentikan bus?"
+  },
+  {
+    "language": "id",
+    "text": "Di mana Wopi menunggu?",
+    "key": "Di mana Wopi menunggu?"
+  },
+  {
+    "language": "id",
+    "text": "Buat buku kecilmu",
+    "key": "Buat buku kecilmu"
+  },
+  {
+    "language": "id",
+    "text": "kaus",
+    "key": "kaus"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar A.",
+    "key": "Cari huruf besar A."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil A.",
+    "key": "Cari huruf kecil A."
+  },
+  {
+    "language": "id",
+    "text": "Huruf A",
+    "key": "Huruf A"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar B.",
+    "key": "Cari huruf besar B."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil B.",
+    "key": "Cari huruf kecil B."
+  },
+  {
+    "language": "id",
+    "text": "Huruf B",
+    "key": "Huruf B"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar C.",
+    "key": "Cari huruf besar C."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil C.",
+    "key": "Cari huruf kecil C."
+  },
+  {
+    "language": "id",
+    "text": "Huruf C",
+    "key": "Huruf C"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar D.",
+    "key": "Cari huruf besar D."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil D.",
+    "key": "Cari huruf kecil D."
+  },
+  {
+    "language": "id",
+    "text": "Huruf D",
+    "key": "Huruf D"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar E.",
+    "key": "Cari huruf besar E."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil E.",
+    "key": "Cari huruf kecil E."
+  },
+  {
+    "language": "id",
+    "text": "Huruf E",
+    "key": "Huruf E"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar F.",
+    "key": "Cari huruf besar F."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil F.",
+    "key": "Cari huruf kecil F."
+  },
+  {
+    "language": "id",
+    "text": "Huruf F",
+    "key": "Huruf F"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar G.",
+    "key": "Cari huruf besar G."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil G.",
+    "key": "Cari huruf kecil G."
+  },
+  {
+    "language": "id",
+    "text": "Huruf G",
+    "key": "Huruf G"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar H.",
+    "key": "Cari huruf besar H."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil H.",
+    "key": "Cari huruf kecil H."
+  },
+  {
+    "language": "id",
+    "text": "Huruf H",
+    "key": "Huruf H"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar I.",
+    "key": "Cari huruf besar I."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil I.",
+    "key": "Cari huruf kecil I."
+  },
+  {
+    "language": "id",
+    "text": "Huruf I",
+    "key": "Huruf I"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar J.",
+    "key": "Cari huruf besar J."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil J.",
+    "key": "Cari huruf kecil J."
+  },
+  {
+    "language": "id",
+    "text": "Huruf J",
+    "key": "Huruf J"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar K.",
+    "key": "Cari huruf besar K."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil K.",
+    "key": "Cari huruf kecil K."
+  },
+  {
+    "language": "id",
+    "text": "Huruf K",
+    "key": "Huruf K"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar L.",
+    "key": "Cari huruf besar L."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil L.",
+    "key": "Cari huruf kecil L."
+  },
+  {
+    "language": "id",
+    "text": "Huruf L",
+    "key": "Huruf L"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar M.",
+    "key": "Cari huruf besar M."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil M.",
+    "key": "Cari huruf kecil M."
+  },
+  {
+    "language": "id",
+    "text": "Huruf M",
+    "key": "Huruf M"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar N.",
+    "key": "Cari huruf besar N."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil N.",
+    "key": "Cari huruf kecil N."
+  },
+  {
+    "language": "id",
+    "text": "Huruf N",
+    "key": "Huruf N"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar O.",
+    "key": "Cari huruf besar O."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil O.",
+    "key": "Cari huruf kecil O."
+  },
+  {
+    "language": "id",
+    "text": "Huruf O",
+    "key": "Huruf O"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar P.",
+    "key": "Cari huruf besar P."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil P.",
+    "key": "Cari huruf kecil P."
+  },
+  {
+    "language": "id",
+    "text": "Huruf P",
+    "key": "Huruf P"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar Q.",
+    "key": "Cari huruf besar Q."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil Q.",
+    "key": "Cari huruf kecil Q."
+  },
+  {
+    "language": "id",
+    "text": "Huruf Q",
+    "key": "Huruf Q"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar R.",
+    "key": "Cari huruf besar R."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil R.",
+    "key": "Cari huruf kecil R."
+  },
+  {
+    "language": "id",
+    "text": "Huruf R",
+    "key": "Huruf R"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar S.",
+    "key": "Cari huruf besar S."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil S.",
+    "key": "Cari huruf kecil S."
+  },
+  {
+    "language": "id",
+    "text": "Huruf S",
+    "key": "Huruf S"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar T.",
+    "key": "Cari huruf besar T."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil T.",
+    "key": "Cari huruf kecil T."
+  },
+  {
+    "language": "id",
+    "text": "Huruf T",
+    "key": "Huruf T"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar U.",
+    "key": "Cari huruf besar U."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil U.",
+    "key": "Cari huruf kecil U."
+  },
+  {
+    "language": "id",
+    "text": "Huruf U",
+    "key": "Huruf U"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar V.",
+    "key": "Cari huruf besar V."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil V.",
+    "key": "Cari huruf kecil V."
+  },
+  {
+    "language": "id",
+    "text": "Huruf V",
+    "key": "Huruf V"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar W.",
+    "key": "Cari huruf besar W."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil W.",
+    "key": "Cari huruf kecil W."
+  },
+  {
+    "language": "id",
+    "text": "Huruf W",
+    "key": "Huruf W"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar X.",
+    "key": "Cari huruf besar X."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil X.",
+    "key": "Cari huruf kecil X."
+  },
+  {
+    "language": "id",
+    "text": "Huruf X",
+    "key": "Huruf X"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar Y.",
+    "key": "Cari huruf besar Y."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil Y.",
+    "key": "Cari huruf kecil Y."
+  },
+  {
+    "language": "id",
+    "text": "Huruf Y",
+    "key": "Huruf Y"
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf besar Z.",
+    "key": "Cari huruf besar Z."
+  },
+  {
+    "language": "id",
+    "text": "Cari huruf kecil Z.",
+    "key": "Cari huruf kecil Z."
+  },
+  {
+    "language": "id",
+    "text": "Huruf Z",
+    "key": "Huruf Z"
+  },
+  {
+    "language": "id",
+    "text": "0",
+    "key": "0"
+  },
+  {
+    "language": "id",
+    "text": "1",
+    "key": "1"
+  },
+  {
+    "language": "id",
+    "text": "2",
+    "key": "2"
+  },
+  {
+    "language": "id",
+    "text": "3",
+    "key": "3"
+  },
+  {
+    "language": "id",
+    "text": "4",
+    "key": "4"
+  },
+  {
+    "language": "id",
+    "text": "5",
+    "key": "5"
+  },
+  {
+    "language": "id",
+    "text": "6",
+    "key": "6"
+  },
+  {
+    "language": "id",
+    "text": "7",
+    "key": "7"
+  },
+  {
+    "language": "id",
+    "text": "8",
+    "key": "8"
+  },
+  {
+    "language": "id",
+    "text": "9",
+    "key": "9"
+  },
+  {
+    "language": "id",
+    "text": "10",
+    "key": "10"
+  },
+  {
+    "language": "id",
+    "text": "11",
+    "key": "11"
+  },
+  {
+    "language": "id",
+    "text": "12",
+    "key": "12"
+  },
+  {
+    "language": "id",
+    "text": "13",
+    "key": "13"
+  },
+  {
+    "language": "id",
+    "text": "14",
+    "key": "14"
+  },
+  {
+    "language": "id",
+    "text": "15",
+    "key": "15"
+  },
+  {
+    "language": "id",
+    "text": "16",
+    "key": "16"
+  },
+  {
+    "language": "id",
+    "text": "17",
+    "key": "17"
+  },
+  {
+    "language": "id",
+    "text": "18",
+    "key": "18"
+  },
+  {
+    "language": "id",
+    "text": "19",
+    "key": "19"
+  },
+  {
+    "language": "id",
+    "text": "20",
+    "key": "20"
+  },
+  {
+    "language": "id",
+    "text": "21",
+    "key": "21"
+  },
+  {
+    "language": "id",
+    "text": "22",
+    "key": "22"
+  },
+  {
+    "language": "id",
+    "text": "23",
+    "key": "23"
+  },
+  {
+    "language": "id",
+    "text": "24",
+    "key": "24"
+  },
+  {
+    "language": "id",
+    "text": "25",
+    "key": "25"
+  },
+  {
+    "language": "id",
+    "text": "26",
+    "key": "26"
+  },
+  {
+    "language": "id",
+    "text": "27",
+    "key": "27"
+  },
+  {
+    "language": "id",
+    "text": "28",
+    "key": "28"
+  },
+  {
+    "language": "id",
+    "text": "29",
+    "key": "29"
+  },
+  {
+    "language": "id",
+    "text": "30",
+    "key": "30"
+  },
+  {
+    "language": "id",
+    "text": "Ketuk setiap suku kata. Lalu ucapkan kata utuhnya.",
+    "key": "Ketuk setiap suku kata. Lalu ucapkan kata utuhnya."
+  },
+  {
+    "language": "id",
+    "text": "Cari gambar untuk kata yang kamu dengar.",
+    "key": "Cari gambar untuk kata yang kamu dengar."
+  },
+  {
+    "language": "id",
+    "text": "Dengarkan kata utuhnya.",
+    "key": "Dengarkan kata utuhnya."
+  },
+  {
+    "language": "id",
+    "text": "Hebat, kamu sudah mencoba!",
+    "key": "Hebat, kamu sudah mencoba!"
+  },
+  {
+    "language": "id",
+    "text": "Coba gambar lainnya.",
+    "key": "Coba gambar lainnya."
+  },
+  {
+    "language": "id",
+    "text": "Kamu membacanya selangkah demi selangkah!",
+    "key": "Kamu membacanya selangkah demi selangkah!"
+  }
+]

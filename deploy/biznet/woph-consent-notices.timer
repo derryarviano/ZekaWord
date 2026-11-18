@@ -1,0 +1,8 @@
+[Unit]
+Description=Deliver due WOPH parent consent notices
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Unit=woph-consent-notices.service
+[Install]
+WantedBy=timers.target

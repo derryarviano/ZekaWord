@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const {selectVoice}=require('../audio-manager.js');
+test('narration prefers an installed voice in the chosen language and regional accent',()=>{const voices=[{lang:'en-GB',localService:true,default:true},{lang:'en-US',localService:true},{lang:'id-ID',localService:true}];assert.equal(selectVoice(voices,'en').lang,'en-US');assert.equal(selectVoice(voices,'id').lang,'id-ID');assert.equal(selectVoice(voices.filter(v=>v.lang==='en-US'),'id'),undefined)});

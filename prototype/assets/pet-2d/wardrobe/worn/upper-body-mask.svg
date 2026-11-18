@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 512 768"><defs><linearGradient id="fade" x1="0" y1="680" x2="0" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs><path fill="url(#fade)" d="M0 0H512V768H0Z"/></svg>

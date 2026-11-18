@@ -1,0 +1,96 @@
+plugins { id 'com.android.application' version '8.13.1' }
+def localTransferQa = System.getenv('WOPH_LOCAL_TRANSFER_QA') == '1'
+android {
+    namespace 'com.zeka.woph'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.zeka.woph'
+        minSdk 26
+        targetSdk 36
+        versionCode Integer.parseInt(System.getenv('WOPH_VERSION_CODE') ?: '3')
+        versionName (System.getenv('WOPH_VERSION_NAME') ?: '0.2.0')
+        buildConfigField 'String', 'SERVER_URL', '"' + (System.getenv('WOPH_SERVER_URL') ?: 'https://woph.invalid') + '"'
+        buildConfigField 'boolean', 'LOCAL_PREVIEW', 'false'
+        buildConfigField 'boolean', 'BILLING_ENABLED', 'false'
+        buildConfigField 'boolean', 'CLOSED_TESTING', 'false'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        upload {
+            if (System.getenv('WOPH_KEYSTORE')) {
+                storeFile file(System.getenv('WOPH_KEYSTORE'))
+                storePassword System.getenv('WOPH_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('WOPH_KEY_ALIAS')
+                keyPassword System.getenv('WOPH_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            versionNameSuffix '-preview'
+            buildConfigField 'boolean', 'LOCAL_PREVIEW', 'true'
+            applicationIdSuffix '.dev'
+            buildConfigField 'String', 'SERVER_URL', '"' + (System.getenv('WOPH_SERVER_URL') ?: 'http://127.0.0.1:4180') + '"'
+            manifestPlaceholders = [cleartext:'true']
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.upload
+            manifestPlaceholders = [cleartext:'false']
+        }
+        connectedPreview {
+            initWith debug
+            versionNameSuffix localTransferQa ? '-transfer-qa' : '-connected-preview'
+            if (localTransferQa) applicationIdSuffix '.transferqa'
+            matchingFallbacks = ['debug']
+            buildConfigField 'boolean', 'LOCAL_PREVIEW', 'false'
+            buildConfigField 'String', 'SERVER_URL', localTransferQa ? '"http://127.0.0.1:4187"' : '"https://woph.zeka.co.id"'
+            manifestPlaceholders = [cleartext:localTransferQa ? 'true' : 'false']
+        }
+        closedTesting {
+            initWith release
+            versionNameSuffix '-rc'
+            matchingFallbacks = ['release']
+            buildConfigField 'boolean', 'BILLING_ENABLED', 'false'
+            buildConfigField 'boolean', 'CLOSED_TESTING', 'true'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { debug { assets.srcDirs = ['build/preview-assets'] } }
+}
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild' || task.name == 'preClosedTestingBuild') {
+        doFirst {
+            def endpoint = new URI(System.getenv('WOPH_SERVER_URL') ?: 'https://woph.invalid')
+            if (endpoint.scheme != 'https' || !endpoint.host || endpoint.host.endsWith('.invalid') || endpoint.host == 'localhost' || endpoint.userInfo || endpoint.query || endpoint.fragment || !(endpoint.path in ['', '/'])) throw new GradleException('A real HTTPS origin is required in WOPH_SERVER_URL')
+            ['WOPH_KEYSTORE','WOPH_KEYSTORE_PASSWORD','WOPH_KEY_ALIAS','WOPH_KEY_PASSWORD','WOPH_VERSION_CODE'].each { name ->
+                if (!System.getenv(name)) throw new GradleException('Missing release configuration: ' + name)
+            }
+            if (!System.getenv('WOPH_PYTHON')) throw new GradleException('WOPH_PYTHON is required for the release gate')
+            def releaseTrack = task.name == 'preReleaseBuild' ? 'production' : 'closed-testing'
+            def gatePhase = releaseTrack == 'closed-testing' && System.getenv('WOPH_ARTIFACT_PURPOSE') == 'private-qa' ? 'candidate' : 'build'
+            def gate = new ProcessBuilder(System.getenv('WOPH_PYTHON'), file('../scripts/play-preflight.py').absolutePath, '--track', releaseTrack, '--phase', gatePhase).directory(rootDir.parentFile).inheritIO().start()
+            if (gate.waitFor() != 0) throw new GradleException('Unresolved ' + releaseTrack + ' release requirements; no release package created')
+        }
+    }
+}
+tasks.register('preparePreviewAssets', Sync) {
+    from('../prototype') {
+        caseSensitive = false
+        include '*.html', '*.js', '*.css', 'assets/**'
+        exclude '**/.env', '**/.env.*', '**/*.env'
+        exclude 'pet-player.js', 'pet-player.css', 'assets/engine-icons/pet-care.svg', 'assets/**/*-v2.png', 'assets/ornaments/neighborhood-park-concept-v1.png'
+        exclude 'pet-care-review.*', 'pet-fit-review.*', 'wardrobe-assets.html', 'wardrobe-3d.js', 'assets/wardrobe/models/**', 'assets/wardrobe/icons/**', 'assets/vendor/model-viewer*', 'assets/pet-2d/hamster-expressions-v1.png'
+    }
+    into 'build/preview-assets'
+}
+tasks.matching { it.name == 'mergeDebugAssets' }.configureEach { dependsOn 'preparePreviewAssets' }
+dependencies {
+    implementation 'com.android.billingclient:billing:8.0.0'
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    constraints {
+        implementation('androidx.fragment:fragment:1.7.1') {
+            because 'Play Console flagged the transitive Fragment 1.1.0 in Alpha 5'
+        }
+    }
+}

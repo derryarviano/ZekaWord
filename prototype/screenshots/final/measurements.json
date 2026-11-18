@@ -1,0 +1,204 @@
+[
+  {
+    "type": "woph-audit",
+    "screen": "home",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "content": {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "clientWidth": 390
+    },
+    "controls": [
+      {
+        "name": "Beranda WOPH",
+        "width": 142,
+        "height": 72
+      },
+      {
+        "name": "Area orang tua terkunci",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Ayo main",
+        "width": 342,
+        "height": 72
+      }
+    ],
+    "letters": [],
+    "fontsLoaded": true
+  },
+  {
+    "type": "woph-audit",
+    "screen": "letters",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "content": {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "clientWidth": 390
+    },
+    "controls": [
+      {
+        "name": "Kembali",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Huruf a",
+        "width": 163,
+        "height": 188
+      },
+      {
+        "name": "Huruf m",
+        "width": 163,
+        "height": 188
+      },
+      {
+        "name": "Dengarkan",
+        "width": 342,
+        "height": 72
+      }
+    ],
+    "letters": [
+      {
+        "text": "a",
+        "size": "96px",
+        "family": "Andika, sans-serif"
+      },
+      {
+        "text": "m",
+        "size": "96px",
+        "family": "Andika, sans-serif"
+      }
+    ],
+    "fontsLoaded": true
+  },
+  {
+    "type": "woph-audit",
+    "screen": "phonics",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "content": {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "clientWidth": 390
+    },
+    "controls": [
+      {
+        "name": "Kembali",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Dengarkan kata apel",
+        "width": 88,
+        "height": 88
+      },
+      {
+        "name": "Dengarkan apel",
+        "width": 342,
+        "height": 243
+      },
+      {
+        "name": "Ayo cocokkan",
+        "width": 342,
+        "height": 72
+      }
+    ],
+    "letters": [
+      {
+        "text": "a",
+        "size": "132px",
+        "family": "Andika, sans-serif"
+      }
+    ],
+    "fontsLoaded": true
+  },
+  {
+    "type": "woph-audit",
+    "screen": "match",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "content": {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "clientWidth": 390
+    },
+    "controls": [
+      {
+        "name": "Kembali",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Dengarkan kata apel",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Gambar ikan",
+        "width": 163,
+        "height": 188
+      },
+      {
+        "name": "Gambar apel",
+        "width": 163,
+        "height": 188
+      },
+      {
+        "name": "Lanjut",
+        "width": 342,
+        "height": 72
+      }
+    ],
+    "letters": [],
+    "fontsLoaded": true
+  },
+  {
+    "type": "woph-audit",
+    "screen": "reward",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "content": {
+      "width": 390,
+      "height": 844,
+      "scrollHeight": 844,
+      "clientWidth": 390
+    },
+    "controls": [
+      {
+        "name": "Beranda WOPH",
+        "width": 142,
+        "height": 72
+      },
+      {
+        "name": "Area orang tua terkunci",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "name": "Selesai",
+        "width": 342,
+        "height": 72
+      }
+    ],
+    "letters": [],
+    "fontsLoaded": true
+  }
+]

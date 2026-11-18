@@ -1,0 +1,152 @@
+{
+  "mode": "built-in imagegen",
+  "basePrompt": "Use case: stylized-concept. Asset type: a SINGLE separate wearable sprite layer for a 2D illustrated pet dress-up game for children age 2–5. Reference image shows ONLY the hamster's anatomy, fur rendering, pose, light direction and proportions. Draw ONLY the specified wearable item, on genuinely transparent alpha background. Do not include hamster, body parts, fur, mannequin, face, paws, ground, scene, labels, text, grid, other accessories or multiple views. Beautiful premium hand-painted digital 2D illustration with believable rounded volume, soft ambient occlusion, warm upper-left lighting, gentle fabric folds, detailed seams, clean silhouette. NOT flat vector, NOT crude primitive shapes, NOT photoreal human clothing, NOT an angular mesh render. Front view with very slight three-quarter turn matching reference. The item is shaped as if worn on this very round pear-shaped hamster, not laid flat. It must remain a detachable single asset. Leave at least 8% transparent padding around the entire item. Center the isolated item, large and readable. Preserve true alpha in empty regions, no baked checkerboard.",
+  "reference": "hamster-registration.png",
+  "styleReference": "masters/mint-shirt.png",
+  "items": [
+    {
+      "id": "mint-shirt",
+      "prompt": "A cozy mint-green short-sleeve cotton T-shirt. Rounded wide pear-shaped belly with a softly curved hem, small round neck, short pudgy sleeves angled inward for the hamster's folded forearms. Tiny cream stitched leaf emblem on chest. One shirt ONLY."
+    },
+    {
+      "id": "blue-shirt",
+      "prompt": "A sky-blue short-sleeve cotton T-shirt for a round chubby hamster. Wide rounded belly, soft curved hem, small round collar, short pudgy sleeves angled inward for folded forearms. Tiny cream embroidered cloud on chest. One shirt ONLY."
+    },
+    {
+      "id": "pink-shirt",
+      "prompt": "A rose-pink short-sleeve cotton T-shirt for a round chubby hamster. Wide rounded belly, soft curved hem, small round collar, short pudgy sleeves angled inward for folded forearms. Tiny cream stitched flower on chest. One shirt ONLY."
+    },
+    {
+      "id": "coral-shirt",
+      "prompt": "A warm coral short-sleeved round-belly hamster cotton T-shirt, cream neckline and sleeve piping, tiny embroidered sun on chest. Short chubby sleeves angled inward for folded forearms."
+    },
+    {
+      "id": "explorer-vest",
+      "prompt": "A teal explorer's sleeveless vest for the very round hamster, open front showing transparent empty interior, cream lining, two small utility pockets and round wooden buttons. Barrel-shaped curved sides."
+    },
+    {
+      "id": "sun-sweater",
+      "prompt": "A sunshine-yellow knitted sweater for a round chubby hamster, rounded belly, short chunky sleeves angled inward, cream ribbed neck and hem, tiny orange sun embroidery."
+    },
+    {
+      "id": "garden-blouse",
+      "prompt": "A sage-green garden blouse for a round chubby hamster, short puff sleeves, cream scalloped collar, small flower embroidery. Round wide belly, curved hem."
+    },
+    {
+      "id": "lavender-cardigan",
+      "prompt": "A lavender knitted cardigan for a very round chubby hamster, open front with transparent gap, soft cream ribbed edging, two round buttons and short folded-forearm sleeves."
+    },
+    {
+      "id": "tan-shorts",
+      "prompt": "One pair of soft sandy tan safari shorts, made to wrap around a very round hamster's broad lower belly. Wide curved waist, two very short rounded leg cuffs, little side pockets, subtle brown stitched seams. No legs or body."
+    },
+    {
+      "id": "navy-shorts",
+      "prompt": "One pair of soft navy blue shorts, made to wrap around a very round hamster's broad lower belly. Wide curved waist, two short rounded leg cuffs, tiny cream pocket stitching. No legs or body."
+    },
+    {
+      "id": "lavender-skirt",
+      "prompt": "One lavender softly pleated cotton skirt for a very round hamster. Wide curved waistband, flared rounded hem, a few broad gentle folds following a spherical belly, little cream waist button."
+    },
+    {
+      "id": "pink-shorts",
+      "prompt": "One pair of rose-pink soft cotton shorts for a very round chubby hamster, broad curved waist and two short rounded leg cuffs. Small cream buttons and stitched seams. No legs or body."
+    },
+    {
+      "id": "teal-trousers",
+      "prompt": "One pair of teal cuffed cotton trousers for a short, very round chubby hamster. Extremely wide hips and two short chunky legs with rolled cuffs, cream waistband stitching. Do not draw legs or paws."
+    },
+    {
+      "id": "coral-skirt",
+      "prompt": "One coral softly flared skirt for a very round hamster. Wide curved waistband, rounded hem, soft broad folds, subtle cream scalloped hem trim."
+    },
+    {
+      "id": "yellow-overalls",
+      "prompt": "One yellow cotton overall garment for a very round hamster. Small rounded chest bib with two straps and round wooden buttons, very wide pear-shaped belly, two short leg cuffs, one chest pocket. Transparent neck/arm openings; no hamster."
+    },
+    {
+      "id": "rose-dress",
+      "prompt": "One rose-pink short-sleeve dress shaped around the reference hamster's broad pear-shaped body. Small cream Peter Pan collar, very short puff sleeves angled inward, wide rounded belly skirt, soft pleats and cream scalloped hem. One dress only, no extra bow accessory."
+    },
+    {
+      "id": "blue-overalls",
+      "prompt": "One sky-blue denim overall garment for a very round hamster. Small rounded bib and two straps with cream buttons, very wide pear-shaped belly, two short leg cuffs, little stitched front pocket. No body."
+    },
+    {
+      "id": "lavender-dress",
+      "prompt": "One lavender short-sleeve dress shaped around the reference hamster's broad pear-shaped body. Small cream collar, short puff sleeves angled inward, soft wide rounded skirt with gentle folds and tiny embroidered daisies. One dress only."
+    },
+    {
+      "id": "yellow-bow",
+      "prompt": "One soft butter-yellow fabric bow tie for a hamster, rounded plump fabric loops, chunky center knot, gentle woven texture and shadows. Only the bow tie, no long neck strap."
+    },
+    {
+      "id": "coral-bandana",
+      "prompt": "One coral triangular fabric bandana fitted around the reference hamster's short wide neck, curved rolled upper edge and a soft small triangular front point. Tied ends visible at one side. No neck or fur."
+    },
+    {
+      "id": "pink-bow",
+      "prompt": "One soft rose-pink fabric bow tie for a hamster, two plump rounded fabric loops and a chunky central knot. Gentle woven texture and soft dimensional folds. No neck strap."
+    },
+    {
+      "id": "orange-bandana",
+      "prompt": "One orange triangular fabric bandana for the hamster's short wide neck, rolled curved upper edge, little soft triangular front point and tiny stitched cream dots. Tied ends at one side. No body."
+    },
+    {
+      "id": "straw-hat",
+      "prompt": "One adorable honey-colored woven straw sun hat to sit on top of the hamster head, softly rounded crown, broad curved brim seen slightly from above, teal fabric ribbon around crown. Slight three-quarter front view matching hamster. No body."
+    },
+    {
+      "id": "blue-cap",
+      "prompt": "One sky-blue soft cotton baseball cap for a hamster, rounded crown and small curved visor pointing toward viewer's right, cream stitched panels and tiny leaf patch. Slight three-quarter front view matching hamster. No head."
+    },
+    {
+      "id": "mint-glasses",
+      "prompt": "One pair of round mint-green glasses with clear transparent lens interiors, soft thick rounded frames, tiny bridge. Perspective matches hamster face looking slightly toward viewer's right: viewer-left lens subtly larger and lower than right lens. Do not paint skin, reflections that fill lenses, eyes, nose or head."
+    },
+    {
+      "id": "pink-head-bow",
+      "prompt": "One large soft rose-pink hair bow with plump rounded fabric loops and a central knot, small ribbon tails. Designed to sit beside the hamster's top ear. No head, no fur."
+    },
+    {
+      "id": "rose-glasses",
+      "prompt": "One pair of round rose-pink glasses with clear transparent lens interiors, soft thick rounded frames and small bridge, for hamster face looking slightly toward viewer's right. Viewer-left lens subtly larger and lower than right lens. No eyes or head."
+    },
+    {
+      "id": "flower-headband",
+      "prompt": "One delicate lavender fabric headband, gently arched to fit the top of the hamster's round head, with two soft cream daisies and tiny green leaves grouped toward viewer's left side. Empty transparent center. No head."
+    },
+    {
+      "id": "blue-glasses",
+      "prompt": "One pair of rounded sky-blue glasses for a hamster, softly rounded square frames with transparent clear empty lens interiors and short side arms. Slight three-quarter view matching hamster; viewer-left lens subtly larger and lower. No eyes or head."
+    },
+    {
+      "id": "amber-goggles",
+      "prompt": "One pair of cute amber explorer goggles for a hamster, two round transparent lens interiors, tan softly padded leather rims and small curved brown side straps. Very slight three-quarter front view matching hamster. No eyes, head or fur. Transparent lens openings."
+    },
+    {
+      "id": "pink-backpack",
+      "prompt": "One small rose-pink canvas backpack as a detachable pet accessory, soft round stuffed shape, cream front pocket with tiny flower embroidery, short top handle. Three-quarter view, to hang beside hamster's viewer-left hip. No body."
+    },
+    {
+      "id": "ochre-backpack",
+      "prompt": "One small ochre canvas adventure backpack as a detachable pet accessory, rounded stuffed volume, flap closure, cream straps and a tiny teal leaf patch. Three-quarter view, bag front visible, to hang beside the hamster's viewer-left hip. No hamster or torso."
+    },
+    {
+      "id": "leaf-satchel",
+      "prompt": "One little sage-green canvas leaf-themed satchel bag for a hamster. Plump rounded flap with subtle leaf veins, cream button clasp, short loop handle; no long diagonal strap. Three-quarter front view, to hang beside hamster's viewer-left hip."
+    },
+    {
+      "id": "coral-backpack",
+      "prompt": "One small coral canvas school backpack as a detachable pet accessory, softly rounded padded volume, small cream front pocket and zipper pull, a short top handle. Three-quarter view to hang beside hamster's viewer-left hip. No body."
+    },
+    {
+      "id": "star-bag",
+      "prompt": "One little lavender plump rounded crossbody-style pet handbag, cream embroidered star on front and a short rounded handle, no long diagonal strap. Warm soft volume and cloth folds. Three-quarter front view, to hang beside hamster's viewer-left hip."
+    },
+    {
+      "id": "apple-charm",
+      "prompt": "One tiny plump red apple-shaped fabric bag charm, soft stitched apple, one sage-green leaf and a little cream loop with a small brass ring. One charm only, no bag."
+    }
+  ]
+}

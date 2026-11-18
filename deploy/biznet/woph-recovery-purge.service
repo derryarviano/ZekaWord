@@ -1,0 +1,8 @@
+[Unit]
+Description=Purge expired or deletion-invalidated WOPH recovery copies
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec woph-api-1 python backend/infrastructure_recovery.py purge --state /data/recovery-epoch.json --directory /data/infrastructure-recovery
+TimeoutStartSec=120

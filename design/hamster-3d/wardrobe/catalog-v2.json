@@ -1,0 +1,492 @@
+{
+  "version": 2,
+  "status": "modular-geometry-draft",
+  "canonicalBody": "hamster-room-wide-v6",
+  "reward": {
+    "coinsPerCompletedSession": 5,
+    "wrongAnswerPenalty": 0,
+    "assistedPracticeEligible": true,
+    "realMoney": false
+  },
+  "items": [
+    {
+      "id": "mint-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Mint tee",
+        "id": "Kaos mint"
+      },
+      "coins": 0,
+      "color": "#79cbb3",
+      "model": "wardrobe/models/mint-shirt.glb",
+      "image": "wardrobe/icons/mint-shirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "blue-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Sky tee",
+        "id": "Kaos biru"
+      },
+      "coins": 5,
+      "color": "#70b9ee",
+      "model": "wardrobe/models/blue-shirt.glb",
+      "image": "wardrobe/icons/blue-shirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "pink-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Rose tee",
+        "id": "Kaos merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/pink-shirt.glb",
+      "image": "wardrobe/icons/pink-shirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "coral-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Coral tee",
+        "id": "Kaos koral"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "model": "wardrobe/models/coral-shirt.glb",
+      "image": "wardrobe/icons/coral-shirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "explorer-vest",
+      "slot": "top",
+      "name": {
+        "en": "Explorer vest",
+        "id": "Rompi penjelajah"
+      },
+      "coins": 15,
+      "color": "#318f87",
+      "model": "wardrobe/models/explorer-vest.glb",
+      "image": "wardrobe/icons/explorer-vest.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "lavender-cardigan",
+      "slot": "top",
+      "name": {
+        "en": "Lavender cardigan",
+        "id": "Kardigan ungu"
+      },
+      "coins": 15,
+      "color": "#bba1dc",
+      "model": "wardrobe/models/lavender-cardigan.glb",
+      "image": "wardrobe/icons/lavender-cardigan.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "sun-sweater",
+      "slot": "top",
+      "name": {
+        "en": "Sunshine sweater",
+        "id": "Sweter cerah"
+      },
+      "coins": 10,
+      "color": "#edc459",
+      "model": "wardrobe/models/sun-sweater.glb",
+      "image": "wardrobe/icons/sun-sweater.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "garden-blouse",
+      "slot": "top",
+      "name": {
+        "en": "Garden blouse",
+        "id": "Blus kebun"
+      },
+      "coins": 10,
+      "color": "#92bf8c",
+      "model": "wardrobe/models/garden-blouse.glb",
+      "image": "wardrobe/icons/garden-blouse.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "tan-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Safari shorts",
+        "id": "Celana krem"
+      },
+      "coins": 5,
+      "color": "#c4a174",
+      "model": "wardrobe/models/tan-shorts.glb",
+      "image": "wardrobe/icons/tan-shorts.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "navy-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Navy shorts",
+        "id": "Celana biru tua"
+      },
+      "coins": 5,
+      "color": "#465d89",
+      "model": "wardrobe/models/navy-shorts.glb",
+      "image": "wardrobe/icons/navy-shorts.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "pink-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Rose shorts",
+        "id": "Celana merah muda"
+      },
+      "coins": 5,
+      "color": "#da93aa",
+      "model": "wardrobe/models/pink-shorts.glb",
+      "image": "wardrobe/icons/pink-shorts.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "teal-trousers",
+      "slot": "bottom",
+      "name": {
+        "en": "Teal trousers",
+        "id": "Celana toska"
+      },
+      "coins": 10,
+      "color": "#479c91",
+      "model": "wardrobe/models/teal-trousers.glb",
+      "image": "wardrobe/icons/teal-trousers.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "lavender-skirt",
+      "slot": "bottom",
+      "name": {
+        "en": "Lavender skirt",
+        "id": "Rok ungu"
+      },
+      "coins": 10,
+      "color": "#bba1dc",
+      "model": "wardrobe/models/lavender-skirt.glb",
+      "image": "wardrobe/icons/lavender-skirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "coral-skirt",
+      "slot": "bottom",
+      "name": {
+        "en": "Coral skirt",
+        "id": "Rok koral"
+      },
+      "coins": 10,
+      "color": "#ed8672",
+      "model": "wardrobe/models/coral-skirt.glb",
+      "image": "wardrobe/icons/coral-skirt.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "yellow-overalls",
+      "slot": "outfit",
+      "name": {
+        "en": "Sunny overalls",
+        "id": "Overall kuning"
+      },
+      "coins": 15,
+      "color": "#edc459",
+      "model": "wardrobe/models/yellow-overalls.glb",
+      "image": "wardrobe/icons/yellow-overalls.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "blue-overalls",
+      "slot": "outfit",
+      "name": {
+        "en": "Blue overalls",
+        "id": "Overall biru"
+      },
+      "coins": 15,
+      "color": "#70b9ee",
+      "model": "wardrobe/models/blue-overalls.glb",
+      "image": "wardrobe/icons/blue-overalls.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "rose-dress",
+      "slot": "outfit",
+      "name": {
+        "en": "Rose dress",
+        "id": "Gaun merah muda"
+      },
+      "coins": 15,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/rose-dress.glb",
+      "image": "wardrobe/icons/rose-dress.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "lavender-dress",
+      "slot": "outfit",
+      "name": {
+        "en": "Lavender dress",
+        "id": "Gaun ungu"
+      },
+      "coins": 20,
+      "color": "#bba1dc",
+      "model": "wardrobe/models/lavender-dress.glb",
+      "image": "wardrobe/icons/lavender-dress.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "coral-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Coral bandana",
+        "id": "Bandana koral"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "model": "wardrobe/models/coral-bandana.glb",
+      "image": "wardrobe/icons/coral-bandana.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "orange-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Orange bandana",
+        "id": "Bandana jingga"
+      },
+      "coins": 5,
+      "color": "#ed9c50",
+      "model": "wardrobe/models/orange-bandana.glb",
+      "image": "wardrobe/icons/orange-bandana.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "yellow-bow",
+      "slot": "neck",
+      "name": {
+        "en": "Yellow bow tie",
+        "id": "Dasi kupu kuning"
+      },
+      "coins": 5,
+      "color": "#edc459",
+      "model": "wardrobe/models/yellow-bow.glb",
+      "image": "wardrobe/icons/yellow-bow.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "pink-bow",
+      "slot": "neck",
+      "name": {
+        "en": "Pink bow tie",
+        "id": "Dasi kupu merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/pink-bow.glb",
+      "image": "wardrobe/icons/pink-bow.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "straw-hat",
+      "slot": "head",
+      "name": {
+        "en": "Garden hat",
+        "id": "Topi kebun"
+      },
+      "coins": 5,
+      "color": "#d5b478",
+      "model": "wardrobe/models/straw-hat.glb",
+      "image": "wardrobe/icons/straw-hat.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "blue-cap",
+      "slot": "head",
+      "name": {
+        "en": "Blue cap",
+        "id": "Topi biru"
+      },
+      "coins": 5,
+      "color": "#70b9ee",
+      "model": "wardrobe/models/blue-cap.glb",
+      "image": "wardrobe/icons/blue-cap.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "pink-head-bow",
+      "slot": "head",
+      "name": {
+        "en": "Pink hair bow",
+        "id": "Pita merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/pink-head-bow.glb",
+      "image": "wardrobe/icons/pink-head-bow.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "flower-headband",
+      "slot": "head",
+      "name": {
+        "en": "Flower headband",
+        "id": "Bando bunga"
+      },
+      "coins": 5,
+      "color": "#bba1dc",
+      "model": "wardrobe/models/flower-headband.glb",
+      "image": "wardrobe/icons/flower-headband.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "mint-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Round mint glasses",
+        "id": "Kacamata mint"
+      },
+      "coins": 10,
+      "color": "#79cbb3",
+      "model": "wardrobe/models/mint-glasses.glb",
+      "image": "wardrobe/icons/mint-glasses.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "rose-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Rose glasses",
+        "id": "Kacamata merah muda"
+      },
+      "coins": 10,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/rose-glasses.glb",
+      "image": "wardrobe/icons/rose-glasses.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "amber-goggles",
+      "slot": "face",
+      "name": {
+        "en": "Explorer goggles",
+        "id": "Kacamata penjelajah"
+      },
+      "coins": 10,
+      "color": "#c4a174",
+      "model": "wardrobe/models/amber-goggles.glb",
+      "image": "wardrobe/icons/amber-goggles.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "blue-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Blue glasses",
+        "id": "Kacamata biru"
+      },
+      "coins": 10,
+      "color": "#70b9ee",
+      "model": "wardrobe/models/blue-glasses.glb",
+      "image": "wardrobe/icons/blue-glasses.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "ochre-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "Adventure backpack",
+        "id": "Ransel penjelajah"
+      },
+      "coins": 15,
+      "color": "#c4a174",
+      "model": "wardrobe/models/ochre-backpack.glb",
+      "image": "wardrobe/icons/ochre-backpack.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "coral-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "School backpack",
+        "id": "Ransel sekolah"
+      },
+      "coins": 10,
+      "color": "#ed8672",
+      "model": "wardrobe/models/coral-backpack.glb",
+      "image": "wardrobe/icons/coral-backpack.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "pink-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "Rose backpack",
+        "id": "Ransel merah muda"
+      },
+      "coins": 10,
+      "color": "#ef9eaf",
+      "model": "wardrobe/models/pink-backpack.glb",
+      "image": "wardrobe/icons/pink-backpack.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "leaf-satchel",
+      "slot": "bag",
+      "name": {
+        "en": "Leaf satchel",
+        "id": "Tas daun"
+      },
+      "coins": 15,
+      "color": "#92bf8c",
+      "model": "wardrobe/models/leaf-satchel.glb",
+      "image": "wardrobe/icons/leaf-satchel.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "star-bag",
+      "slot": "bag",
+      "name": {
+        "en": "Star bag",
+        "id": "Tas bintang"
+      },
+      "coins": 15,
+      "color": "#bba1dc",
+      "model": "wardrobe/models/star-bag.glb",
+      "image": "wardrobe/icons/star-bag.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    },
+    {
+      "id": "apple-charm",
+      "slot": "bag-charm",
+      "name": {
+        "en": "Apple charm",
+        "id": "Gantungan apel"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "model": "wardrobe/models/apple-charm.glb",
+      "image": "wardrobe/icons/apple-charm.png",
+      "assetStatus": "geometry-draft-not-animation-reviewed"
+    }
+  ],
+  "stylePresets": {
+    "boy": [
+      "mint-shirt",
+      "navy-shorts"
+    ],
+    "girl": [
+      "pink-shirt",
+      "lavender-skirt"
+    ]
+  },
+  "access": "Every item is selectable by every child; presets do not restrict purchases."
+}

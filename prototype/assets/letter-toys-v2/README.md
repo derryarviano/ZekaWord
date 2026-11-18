@@ -1,0 +1,1 @@
+Original WOPH rounded toy-letter paths, version 2: light ivory and yellow highlights, dark-blue depth, for strong coloured endpoint backgrounds. Uppercase/lowercase glyphs retain readable shapes. Single-storey lowercase a. Version 1 preserved in ../letter-toys.

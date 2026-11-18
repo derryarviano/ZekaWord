@@ -1,0 +1,3 @@
+// Import an explicit generated-image manifest; preserve originals and PNG masters.
+const fs=require('node:fs'),path=require('node:path'),sharp=require('C:/Users/asus/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+(async()=>{const entries=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));for(const entry of entries){if(!/^[a-z]+$/.test(entry.id))throw Error('Invalid asset ID');const out=path.resolve('prototype/assets/words',entry.id+'-3d-v2.png');fs.copyFileSync(entry.source,out);const info=await sharp(out).trim().resize(400,400,{fit:'inside'}).webp({quality:85}).toFile(out.replace(/\.png$/,'.webp'));console.log(entry.id,info.size)}})().catch(e=>{console.error(e);process.exit(1)});

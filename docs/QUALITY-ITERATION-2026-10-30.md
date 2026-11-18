@@ -1,0 +1,13 @@
+# WOPH — quality iteration toward9/10
+
+Implemented this iteration:
+- Spellingbanks6words/course ENcat,sun,bus,cup,fish,moon; IDapi,ubi,bus,apel,ikan,mata.3per session,unseen/least-recentwordpriority fromexistingquestionevidence. Replayingreplans,notstaticreset.
+- Firstwrongwordbuildingattemptandcompletedwordrecorded,helpexplicit; no phonemescoreormasteryclaim.
+-7newnativeSVGglyphs f,h,m,o,e,l,k followexistingtoyletterstyle. Allnewwords haveexistingcorrect3Dart andsupportedglyphs.
+- Fourletterwordslotsfit;small-screenbankwraps2x2preserving72pxtiletargets. Oncompletionusedletterbankremoved,andmainreturns to picture+word;undocanreopenbank.
+- Syllablecueincludespicturefromcuratedvocabulary.
+- FirstHomeidea beginswithlisten/say(Speech),thenShape/Tracing/Lettersbeforehigherliteracy. Suggestionsremainhistorybased,allgamesavailable;notclaimedadaptiveageplacement.
+
+Validation:77JS tests passed;12EN/IDwords completedthroughUIin4sessionsat320x640,includingrepeatedletteridentitiesandfreshreplaybank;imagesloaded,nohorizontaloverflow. Completionlayoutselfreviewfoundscrollhidingpicture/title;fixedandscreenshotverified. Deepregression55screenshotsall8literacyenginesbilingual/spelling/upperlowerpassed.
+
+Honest re-review: picture/wordrelationshipandshortsessionvarietyimproved. Yet6words/courseisstillapilotbank;otherSoundDetectivecuewordsstilllackillustrations;thematicworldsremainmissionlistsratherthaninteractiveenvironments;characterrecordingsarenotinstalled.9/10isnotestablished. Newpriorities:remainingcueartanddemonstrations,largerreviewedbanks,interactiveworldtask,fluentEN/IDaudio,physicalchild-parentobservations. NoAPKbuilt.

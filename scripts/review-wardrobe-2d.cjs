@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path');
+const sharp=require(process.env.WOPH_SHARP_PATH||'C:/Users/asus/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+const {items}=require('../prototype/wardrobe-core.js'),{layers}=require('../prototype/wardrobe-2d.js');
+const root=path.resolve(__dirname,'..'),assets=path.join(root,'prototype/assets'),out=path.join(root,'artifacts/wardrobe-2d');
+const examples=[['School',['blue-shirt','navy-shorts','blue-cap','mint-glasses','coral-backpack']],['Garden',['garden-blouse','lavender-skirt','straw-hat','rose-glasses','leaf-satchel']],['Explorer',['explorer-vest','tan-shorts','orange-bandana','amber-goggles','ochre-backpack','apple-charm']],['Party',['lavender-dress','pink-head-bow','pink-bow','blue-glasses','star-bag']]];
+(async()=>{fs.mkdirSync(out,{recursive:true});const sheet=[],combinations=[];
+ for(let n=0;n<items.length;n++){const i=items[n],x=(n%6)*200,y=Math.floor(n/6)*210;sheet.push({input:await sharp(path.join(assets,i.image)).resize(170,160,{fit:'contain',background:'#00000000'}).png().toBuffer(),left:x+15,top:y+5});const svg=Buffer.from(`<svg width="200" height="42"><text x="100" y="16" text-anchor="middle" font-family="Arial" font-size="13" fill="#453653">${i.name.en}</text><text x="100" y="35" text-anchor="middle" font-family="Arial" font-size="12" fill="#6c5a70">${i.coins} coins</text></svg>`);sheet.push({input:svg,left:x,top:y+166})}
+ await sharp({create:{width:1200,height:1260,channels:4,background:'#fff4dd'}}).composite(sheet).png().toFile(path.join(out,'36-items-contact-sheet.png'));
+ for(let n=0;n<examples.length;n++){const [name,ids]=examples[n],equipped=Object.fromEntries(ids.map(id=>{const i=items.find(i=>i.id===id);return[i.slot,id]})),parts=layers(equipped,null,items).map(i=>({input:path.join(assets,i.layer),left:0,top:0}));parts.push({input:path.join(assets,'pet-2d/wardrobe/paws-front.webp'),left:0,top:0});const pic=await sharp(path.join(root,'design/hamster-2d/wardrobe/hamster-registration.png')).composite(parts).png().toBuffer();await sharp(pic).toFile(path.join(out,name.toLowerCase()+'.png'));combinations.push({input:pic,left:(n%2)*512,top:Math.floor(n/2)*768})}
+ await sharp({create:{width:1024,height:1536,channels:4,background:'#fff0d0'}}).composite(combinations).png().toFile(path.join(out,'four-outfits-preview.png'));
+ console.log('Contact sheet and four combinations rendered.');
+})().catch(e=>{console.error(e);process.exitCode=1});

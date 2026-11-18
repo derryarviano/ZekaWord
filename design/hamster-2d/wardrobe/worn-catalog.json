@@ -1,0 +1,630 @@
+{
+  "version": 4,
+  "canvas": {
+    "width": 512,
+    "height": 768
+  },
+  "registration": "full-canvas",
+  "items": [
+    {
+      "id": "mint-shirt",
+      "storeImage": "pet-2d/wardrobe/icons/mint-shirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/mint-shirt-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/mint-shirt-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "blue-shirt",
+      "storeImage": "pet-2d/wardrobe/icons/blue-shirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/blue-shirt-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/blue-shirt-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "pink-shirt",
+      "storeImage": "pet-2d/wardrobe/icons/pink-shirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/pink-shirt-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/pink-shirt-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "coral-shirt",
+      "storeImage": "pet-2d/wardrobe/icons/coral-shirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/coral-shirt-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/coral-shirt-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "explorer-vest",
+      "storeImage": "pet-2d/wardrobe/icons/explorer-vest.png",
+      "wornFront": "pet-2d/wardrobe/worn/explorer-vest-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/explorer-vest-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "lavender-cardigan",
+      "storeImage": "pet-2d/wardrobe/icons/lavender-cardigan.png",
+      "wornFront": "pet-2d/wardrobe/worn/lavender-cardigan-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/lavender-cardigan-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "sun-sweater",
+      "storeImage": "pet-2d/wardrobe/icons/sun-sweater.png",
+      "wornFront": "pet-2d/wardrobe/worn/sun-sweater-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/sun-sweater-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "garden-blouse",
+      "storeImage": "pet-2d/wardrobe/icons/garden-blouse.png",
+      "wornFront": "pet-2d/wardrobe/worn/garden-blouse-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/garden-blouse-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "tan-shorts",
+      "storeImage": "pet-2d/wardrobe/icons/tan-shorts.png",
+      "wornFront": "pet-2d/wardrobe/worn/tan-shorts-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": true,
+      "bounds": {
+        "minX": 48,
+        "minY": 500,
+        "maxX": 479,
+        "maxY": 745
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "navy-shorts",
+      "storeImage": "pet-2d/wardrobe/icons/navy-shorts.png",
+      "wornFront": "pet-2d/wardrobe/worn/navy-shorts-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": true,
+      "bounds": {
+        "minX": 48,
+        "minY": 500,
+        "maxX": 479,
+        "maxY": 745
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "pink-shorts",
+      "storeImage": "pet-2d/wardrobe/icons/pink-shorts.png",
+      "wornFront": "pet-2d/wardrobe/worn/pink-shorts-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": true,
+      "bounds": {
+        "minX": 48,
+        "minY": 500,
+        "maxX": 479,
+        "maxY": 745
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "teal-trousers",
+      "storeImage": "pet-2d/wardrobe/icons/teal-trousers.png",
+      "wornFront": "pet-2d/wardrobe/worn/teal-trousers-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 48,
+        "minY": 522,
+        "maxX": 479,
+        "maxY": 711
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "lavender-skirt",
+      "storeImage": "pet-2d/wardrobe/icons/lavender-skirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/lavender-skirt-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": true,
+      "bounds": {
+        "minX": 48,
+        "minY": 500,
+        "maxX": 479,
+        "maxY": 745
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "coral-skirt",
+      "storeImage": "pet-2d/wardrobe/icons/coral-skirt.png",
+      "wornFront": "pet-2d/wardrobe/worn/coral-skirt-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 48,
+        "minY": 522,
+        "maxX": 479,
+        "maxY": 711
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "yellow-overalls",
+      "storeImage": "pet-2d/wardrobe/icons/yellow-overalls.png",
+      "wornFront": "pet-2d/wardrobe/worn/yellow-overalls-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/yellow-overalls-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 706
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "blue-overalls",
+      "storeImage": "pet-2d/wardrobe/icons/blue-overalls.png",
+      "wornFront": "pet-2d/wardrobe/worn/blue-overalls-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/blue-overalls-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 706
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "rose-dress",
+      "storeImage": "pet-2d/wardrobe/icons/rose-dress.png",
+      "wornFront": "pet-2d/wardrobe/worn/rose-dress-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/rose-dress-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 706
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "lavender-dress",
+      "storeImage": "pet-2d/wardrobe/icons/lavender-dress.png",
+      "wornFront": "pet-2d/wardrobe/worn/lavender-dress-front.webp",
+      "wornBack": null,
+      "wornArms": "pet-2d/wardrobe/worn/lavender-dress-arms.webp",
+      "integratedPaws": true,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 12,
+        "minY": 270,
+        "maxX": 499,
+        "maxY": 706
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "coral-bandana",
+      "storeImage": "pet-2d/wardrobe/icons/coral-bandana.png",
+      "wornFront": "pet-2d/wardrobe/worn/coral-bandana-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 198,
+        "minY": 326,
+        "maxX": 402,
+        "maxY": 425
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "orange-bandana",
+      "storeImage": "pet-2d/wardrobe/icons/orange-bandana.png",
+      "wornFront": "pet-2d/wardrobe/worn/orange-bandana-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 198,
+        "minY": 326,
+        "maxX": 402,
+        "maxY": 425
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "yellow-bow",
+      "storeImage": "pet-2d/wardrobe/icons/yellow-bow.png",
+      "wornFront": "pet-2d/wardrobe/worn/yellow-bow-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 243,
+        "minY": 332,
+        "maxX": 367,
+        "maxY": 391
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "pink-bow",
+      "storeImage": "pet-2d/wardrobe/icons/pink-bow.png",
+      "wornFront": "pet-2d/wardrobe/worn/pink-bow-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 243,
+        "minY": 332,
+        "maxX": 367,
+        "maxY": 391
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "straw-hat",
+      "storeImage": "pet-2d/wardrobe/icons/straw-hat.png",
+      "wornFront": "pet-2d/wardrobe/worn/straw-hat-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 120,
+        "minY": 1,
+        "maxX": 439,
+        "maxY": 149
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "blue-cap",
+      "storeImage": "pet-2d/wardrobe/icons/blue-cap.png",
+      "wornFront": "pet-2d/wardrobe/worn/blue-cap-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 155,
+        "minY": 2,
+        "maxX": 419,
+        "maxY": 144
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "pink-head-bow",
+      "storeImage": "pet-2d/wardrobe/icons/pink-head-bow.png",
+      "wornFront": "pet-2d/wardrobe/worn/pink-head-bow-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 116,
+        "minY": 12,
+        "maxX": 245,
+        "maxY": 119
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "flower-headband",
+      "storeImage": "pet-2d/wardrobe/icons/flower-headband.png",
+      "wornFront": "pet-2d/wardrobe/worn/flower-headband-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 130,
+        "minY": 12,
+        "maxX": 429,
+        "maxY": 149
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "mint-glasses",
+      "storeImage": "pet-2d/wardrobe/icons/mint-glasses.png",
+      "wornFront": "pet-2d/wardrobe/worn/mint-glasses-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 117,
+        "minY": 105,
+        "maxX": 405,
+        "maxY": 237
+      },
+      "lensAnchors": [
+        {
+          "x": 230.45696015740285,
+          "y": 178.98737497950484,
+          "area": 6099
+        },
+        {
+          "x": 353.72383545069573,
+          "y": 164.1687840290381,
+          "area": 3306
+        }
+      ]
+    },
+    {
+      "id": "rose-glasses",
+      "storeImage": "pet-2d/wardrobe/icons/rose-glasses.png",
+      "wornFront": "pet-2d/wardrobe/worn/rose-glasses-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 107,
+        "minY": 111,
+        "maxX": 409,
+        "maxY": 232
+      },
+      "lensAnchors": [
+        {
+          "x": 231.33011789924973,
+          "y": 179.46105752054305,
+          "area": 5598
+        },
+        {
+          "x": 354.51159725882974,
+          "y": 164.42778070637848,
+          "area": 3794
+        }
+      ]
+    },
+    {
+      "id": "amber-goggles",
+      "storeImage": "pet-2d/wardrobe/icons/amber-goggles.png",
+      "wornFront": "pet-2d/wardrobe/worn/amber-goggles-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 141,
+        "minY": 111,
+        "maxX": 407,
+        "maxY": 228
+      },
+      "lensAnchors": [
+        {
+          "x": 230.6828115770821,
+          "y": 179.83697578263437,
+          "area": 3386
+        },
+        {
+          "x": 353.8820224719101,
+          "y": 164.90028089887642,
+          "area": 2136
+        }
+      ]
+    },
+    {
+      "id": "blue-glasses",
+      "storeImage": "pet-2d/wardrobe/icons/blue-glasses.png",
+      "wornFront": "pet-2d/wardrobe/worn/blue-glasses-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 165,
+        "minY": 98,
+        "maxX": 432,
+        "maxY": 221
+      },
+      "lensAnchors": [
+        {
+          "x": 231.15282308657464,
+          "y": 179.15031367628606,
+          "area": 3985
+        },
+        {
+          "x": 354.26238252476503,
+          "y": 164.12242824485648,
+          "area": 3937
+        }
+      ]
+    },
+    {
+      "id": "ochre-backpack",
+      "storeImage": "pet-2d/wardrobe/icons/ochre-backpack.png",
+      "wornFront": "pet-2d/wardrobe/worn/ochre-backpack-front.webp",
+      "wornBack": "pet-2d/wardrobe/worn/ochre-backpack-back.webp",
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 20,
+        "minY": 330,
+        "maxX": 439,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "coral-backpack",
+      "storeImage": "pet-2d/wardrobe/icons/coral-backpack.png",
+      "wornFront": "pet-2d/wardrobe/worn/coral-backpack-front.webp",
+      "wornBack": "pet-2d/wardrobe/worn/coral-backpack-back.webp",
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 20,
+        "minY": 330,
+        "maxX": 439,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "pink-backpack",
+      "storeImage": "pet-2d/wardrobe/icons/pink-backpack.png",
+      "wornFront": "pet-2d/wardrobe/worn/pink-backpack-front.webp",
+      "wornBack": "pet-2d/wardrobe/worn/pink-backpack-back.webp",
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 20,
+        "minY": 330,
+        "maxX": 439,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "leaf-satchel",
+      "storeImage": "pet-2d/wardrobe/icons/leaf-satchel.png",
+      "wornFront": "pet-2d/wardrobe/worn/leaf-satchel-front.webp",
+      "wornBack": "pet-2d/wardrobe/worn/leaf-satchel-back.webp",
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 20,
+        "minY": 330,
+        "maxX": 439,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "star-bag",
+      "storeImage": "pet-2d/wardrobe/icons/star-bag.png",
+      "wornFront": "pet-2d/wardrobe/worn/star-bag-front.webp",
+      "wornBack": "pet-2d/wardrobe/worn/star-bag-back.webp",
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 20,
+        "minY": 330,
+        "maxX": 439,
+        "maxY": 659
+      },
+      "lensAnchors": null
+    },
+    {
+      "id": "apple-charm",
+      "storeImage": "pet-2d/wardrobe/icons/apple-charm.png",
+      "wornFront": "pet-2d/wardrobe/worn/apple-charm-front.webp",
+      "wornBack": null,
+      "wornArms": null,
+      "integratedPaws": false,
+      "integratedFeet": false,
+      "bounds": {
+        "minX": 77,
+        "minY": 530,
+        "maxX": 112,
+        "maxY": 583
+      },
+      "lensAnchors": null
+    }
+  ]
+}

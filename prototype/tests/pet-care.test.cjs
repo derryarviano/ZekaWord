@@ -1,0 +1,8 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {BrushSession,dirtLevel,mouthHit,REQUIRED_PASSES}=require('../pet-care-core.js');
+test('dust starts gently after six hours and caps without affecting wellbeing',()=>{assert.equal(dirtLevel(1000,1000),0);assert.equal(dirtLevel(1000,1000+6*3600000),1);assert.equal(dirtLevel(1000,1000+24*3600000),3);assert.equal(dirtLevel(99999,100),0)});
+test('one pass or holding a brush still cannot clean a spot',()=>{const s=new BrushSession(1),p=s.spots[0];s.move({x:p.x-20,y:p.y});s.move({x:p.x+20,y:p.y});assert.equal(p.passes,1);for(let i=0;i<50;i++)s.move({x:p.x+20,y:p.y});assert.equal(p.passes,1);assert.equal(s.complete,false)});
+test('four deliberate back-and-forth passes are needed for every spot',()=>{const s=new BrushSession(3);for(const p of s.spots){s.lift();for(const dx of [-20,20,-20,20,-20])s.move({x:p.x+dx,y:p.y});assert.equal(p.passes,REQUIRED_PASSES)}assert.equal(s.complete,true)});
+test('moving away or lifting does not discard earned brushing passes',()=>{const s=new BrushSession(1),p=s.spots[0];s.move({x:p.x-20,y:p.y});s.move({x:p.x+20,y:p.y});s.lift();assert.equal(p.passes,1);s.move({x:500,y:750});assert.equal(p.passes,1);assert(!s.complete)});
+test('hat-covered ear uses an uncovered cheek anchor',()=>{const plain=new BrushSession(3),hat=new BrushSession(3,{coveredEar:true});assert.equal(plain.spots[2].x,130);assert.equal(hat.spots[2].x,420);assert.equal(hat.spots[2].y,270)});
+test('food must reach the mouth, with the same target on phone and tablet',()=>{for(const width of [142,226,260]){const rect={left:30,top:60,width,height:width*1.5};assert(mouthHit(rect,30+312/512*width,60+256/768*rect.height));assert(!mouthHit(rect,30+width/2,60+rect.height*.8))}});

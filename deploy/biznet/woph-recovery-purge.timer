@@ -1,0 +1,8 @@
+[Unit]
+Description=Enforce WOPH recovery retention
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Unit=woph-recovery-purge.service
+[Install]
+WantedBy=timers.target

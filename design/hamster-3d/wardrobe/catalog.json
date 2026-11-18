@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "status": "design-proposal",
+  "currency": {
+    "name": "Learning Coins",
+    "coinsPerCompletedActivity": 5,
+    "assistedPracticeEligible": true,
+    "oncePerSession": true,
+    "wrongAnswerPenalty": 0,
+    "realMoneyPurchase": false
+  },
+  "starterItems": [
+    "mint-shirt"
+  ],
+  "rules": {
+    "onePerSlot": true,
+    "outfitHides": [
+      "top",
+      "bottom"
+    ],
+    "bagCharmRequiresBag": true,
+    "offlineNeedsDecay": false,
+    "basicCareFree": true
+  },
+  "items": [
+    {
+      "id": "mint-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Mint T-shirt",
+        "id": "Kaos mint"
+      },
+      "coins": 0,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "blue-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Sky T-shirt",
+        "id": "Kaos biru"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "explorer-vest",
+      "slot": "top",
+      "name": {
+        "en": "Explorer Vest",
+        "id": "Rompi penjelajah"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "tan-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Safari Shorts",
+        "id": "Celana krem"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "navy-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Navy Shorts",
+        "id": "Celana biru tua"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "yellow-overalls",
+      "slot": "outfit",
+      "name": {
+        "en": "Sunny Overalls",
+        "id": "Overall kuning"
+      },
+      "coins": 15,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "coral-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Coral Bandana",
+        "id": "Bandana koral"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "orange-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Orange Neckerchief",
+        "id": "Syal jingga"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "yellow-bow",
+      "slot": "neck",
+      "name": {
+        "en": "Yellow Bow Tie",
+        "id": "Dasi kupu kuning"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "straw-hat",
+      "slot": "head",
+      "name": {
+        "en": "Garden Hat",
+        "id": "Topi kebun"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "amber-goggles",
+      "slot": "head",
+      "name": {
+        "en": "Explorer Goggles",
+        "id": "Kacamata penjelajah"
+      },
+      "coins": 15,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "mint-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Round Glasses",
+        "id": "Kacamata bulat"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "ochre-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "Adventure Backpack",
+        "id": "Ransel penjelajah"
+      },
+      "coins": 15,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "coral-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "School Backpack",
+        "id": "Ransel sekolah"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "leaf-satchel",
+      "slot": "bag",
+      "name": {
+        "en": "Leaf Satchel",
+        "id": "Tas daun"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "apple-charm",
+      "slot": "bag-charm",
+      "name": {
+        "en": "Apple Charm",
+        "id": "Gantungan apel"
+      },
+      "coins": 5,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "sun-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Sunshine T-shirt",
+        "id": "Kaos matahari"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "striped-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Striped Shorts",
+        "id": "Celana garis"
+      },
+      "coins": 10,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "flower-hat",
+      "slot": "head",
+      "name": {
+        "en": "Flower Hat",
+        "id": "Topi bunga"
+      },
+      "coins": 15,
+      "assetStatus": "concept-only",
+      "model": null
+    },
+    {
+      "id": "star-bag",
+      "slot": "bag",
+      "name": {
+        "en": "Star Bag",
+        "id": "Tas bintang"
+      },
+      "coins": 15,
+      "assetStatus": "concept-only",
+      "model": null
+    }
+  ],
+  "outfits": [
+    {
+      "id": "explorer",
+      "image": "hamster-explorer-v1.png",
+      "items": [
+        "explorer-vest",
+        "tan-shorts",
+        "coral-bandana",
+        "amber-goggles",
+        "ochre-backpack"
+      ]
+    },
+    {
+      "id": "gardener",
+      "image": "hamster-gardener-v1.png",
+      "items": [
+        "mint-shirt",
+        "yellow-overalls",
+        "orange-bandana",
+        "straw-hat",
+        "leaf-satchel"
+      ]
+    },
+    {
+      "id": "school",
+      "image": "hamster-school-v1.png",
+      "items": [
+        "blue-shirt",
+        "navy-shorts",
+        "yellow-bow",
+        "mint-glasses",
+        "coral-backpack",
+        "apple-charm"
+      ]
+    }
+  ]
+}

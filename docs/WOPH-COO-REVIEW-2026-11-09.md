@@ -1,0 +1,27 @@
+# WOPH product and launch plan
+
+The 7/10 external review identifies the main product issue accurately. The games appeal to children, but repeated prompts and a weak next-step recommendation can make the app feel shallower than its catalog. Focus on the first week of play before adding more game modes.
+
+## Product and quality
+
+| Area | Decision | Acceptance check |
+| --- | --- | --- |
+| Curriculum | Ship A–Z in the letter journeys and tracing. Introduce a small set at a time and revisit the same learning objective through new examples. Keep letter names, sounds, and word examples separate. | Check all 26 targets in each letter case and both locales. Review letter formation, pronunciation, and example suitability with a bilingual early-literacy reviewer. |
+| Question selection | Prioritize new items, then the least recently seen. Vary order among equally suitable items and shuffle distractor positions. Preserve story and counting sequences where order is part of the task. | Replay five sessions by skill and level. Record immediate repeats and check that each variation still teaches the same objective. |
+| Guided play | Put one playable recommendation on Home. Continue an unfinished activity when appropriate, offer a fresh one, and return to older practice once the path is covered. | Verify recommendations for new and returning profiles, both languages, and free and premium access. |
+| Parent report | Show seven days of active practice, sessions finished, and a count of first answers correct without hints. Include the denominator and a brief suggestion parents can try. | Compare every displayed number against the local practice log. Use one first recorded answer per question for the period. |
+| Art and motion | Review letter silhouettes, trace start and direction, image-to-word matches, fallback icons, text wrapping, tap spacing, animation stability and reduced motion. | Review narrow phone, standard phone and landscape tablet in both languages. Treat a missing illustration, misleading cue or clipped interactive control as a release defect. |
+
+Khan Academy Kids provides a prominent learning path beside its library. Duolingo ABC publishes a sequenced literacy approach. Lingokids gives parents a compact view of completed activities and practiced skills. WOPH's differentiation is a short bilingual practice loop anchored in familiar places and objects. [Khan Kids](https://khankids.zendesk.com/hc/en-us/articles/360048828572-Learn-more-about-the-Learning-Path) · [Duolingo ABC](https://abc.duolingo.com/how-we-teach) · [Lingokids](https://lingokids.com/why-lingokids/parents-area/)
+
+## Launch target
+
+Count 5,000 Google Play listing visitors in the first 30 days of public availability. Keep listing visits, installs, and engagement separate. The working allocation is 3,000 visits from parent communities and PAUD partners, 1,500 from short demos by parent educators or creators, and 500 from family sharing. These are targets to test, not observed channel performance. Start with ten partner conversations and a small creator pilot, then increase effort on the channels that generate installs and useful feedback. Review listing conversion and Play quality signals weekly. Start with aggregate Play Console metrics and voluntary feedback from adults.
+
+The shareable event is Three Little Discoveries. A child completes one short activity on each of three different days in the most recent seven days. The parent can generate an image with an optional nickname. The default image contains no name, photo, score or child activity history. Families can complete the challenge together without rankings or a reward tied to sharing.
+
+## WOPH Family and Play Console
+
+Keep the approved Basic catalog available. Offer eligible adults a seven-day Google Play trial for WOPH Family. Before they approve checkout, show the first billing date, the localized recurring charge and period, automatic renewal, how to cancel, and the Basic option. Planned Indonesia prices are Rp49,000 per year and Rp30,000 per six months. The app must show the price and offer returned by Play for the selected plan and account. If the parent cancels in time, Basic remains available after trial access ends. Billing activation depends on explicit plan/offer selection, license-tester purchase and restore, cancellation, renewal, expiration, refund handling, and the publisher's payments profile. [Subscriptions policy](https://support.google.com/googleplay/android-developer/answer/18265346?hl=en-AU) · [Trial configuration](https://support.google.com/googleplay/android-developer/answer/12154973?hl=en) · [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)
+
+On 9 November, Play Console showed 12 testers opted in for one day and production access still disabled. Alpha 5 had a warning for AndroidX Fragment 1.1.0. Gradle resolves the revised closed-test source to 1.7.1 from the available cache, and Play will evaluate the warning again on a future uploaded build. Don Yaku Studio received a reminder for its account owner to review incomplete or updated payments information and a separate trader declaration notice due 1 February 2027. Check Policy Center and the release scan before every submission. [Closed-testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) · [Trader declaration](https://support.google.com/googleplay/android-developer/answer/17594752)

@@ -1,0 +1,3 @@
+ARG WOPH_BASE_IMAGE
+FROM ${WOPH_BASE_IMAGE}
+COPY app/privacy.html /srv/woph/app/privacy.html

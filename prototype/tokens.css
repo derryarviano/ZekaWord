@@ -1,0 +1,20 @@
+/* WOPH design tokens — the only source for colors, typography and dimensions. */
+@font-face{font-family:Fredoka;src:url('assets/fonts/fredoka-variable.ttf') format('truetype');font-weight:300 700;font-display:swap}
+@font-face{font-family:Andika;src:url('assets/fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url('assets/fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+ --color-primary:#7653c7;--color-primary-pressed:#6041a5;--color-primary-soft:#ede6fa;
+ --color-peach:#ffe3cc;--color-peach-strong:#f2a477;--color-peach-ink:#81513d;
+ --color-mint:#ddefdf;--color-mint-strong:#9dc5a6;--color-mint-ink:#396346;
+ --color-sky:#dfedf8;--color-sky-strong:#9ec4e0;--color-sky-ink:#3e627f;
+ --color-bg:#fff9ed;--color-surface:#fffefa;--color-ink:#352b49;--color-muted:#75667d;--color-border:#e4d9eb;
+ --color-outline:#4a3b5e;--color-white:#ffffff;--color-overlay:#352b4966;
+ --font-title:Fredoka,ui-rounded,sans-serif;--font-learning:Andika,sans-serif;--font-ui:Fredoka,ui-rounded,sans-serif;
+ --text-note:14px;--text-body:18px;--text-button:22px;--text-title:34px;--text-word:38px;--text-letter:132px;--text-letter-choice:96px;
+ --text-hero:38px;--text-compact:32px;--text-dialog:26px;--text-helper:16px;--text-word-prompt:52px;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:28px;--space-8:32px;--space-10:40px;--space-12:48px;
+ --radius-control:24px;--radius-card:28px;--radius-stage:32px;--radius-round:999px;
+ --touch-min:72px;--icon-size:48px;--outline-width:3px;--screen-width:440px;--screen-height:844px;
+ --shadow-button:0 5px 0 var(--color-primary-pressed);--shadow-card:0 5px 0 var(--color-border);
+ --duration-press:160ms;--duration-feedback:300ms;--ease-bounce:cubic-bezier(.3,1.5,.5,1);
+}

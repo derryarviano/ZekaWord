@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily WOPH recovery snapshot
+[Timer]
+OnCalendar=*-*-* 02:00:00 UTC
+Persistent=true
+Unit=woph-recovery.service
+[Install]
+WantedBy=timers.target

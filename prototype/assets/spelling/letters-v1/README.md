@@ -1,0 +1,1 @@
+Original WOPH lowercase paths for spelling. Rounded strokes, single-storey a; p descender retained. Purple toy finish, dark outline and shallow depth. No generated letter text. Asset images are decorative; buttons retain accessible letter labels.

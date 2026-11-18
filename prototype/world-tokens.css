@@ -1,0 +1,13 @@
+/* Shared foundations for the everyday-world home, mission sheets and parent report. */
+:root{
+ --space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:32px;--lesson-row-gap:20px;--lesson-page-gutter:20px;
+ --world-bg:#fff8ee;--world-surface:#fffefa;--world-ink:#302344;--world-muted:#6c6178;
+ --world-primary:#7050c4;--world-primary-deep:#513595;--world-primary-soft:#eee5ff;
+ --world-coral:#ff826d;--world-coral-soft:#ffe8df;--world-blue:#87cef2;--world-blue-soft:#e2f3ff;
+ --world-mint:#8bd9b4;--world-mint-soft:#e0f6e9;--world-yellow:#ffdb70;--world-yellow-soft:#fff1bf;
+ --world-pink:#e8add5;--world-pink-soft:#fbe5f4;--world-border:#e8dded;--world-white:#fff;
+ --world-title:Fredoka,ui-rounded,sans-serif;--world-copy:Andika,sans-serif;
+ --world-radius:28px;--world-radius-lg:32px;--world-space:16px;--world-touch:72px;
+ --world-shadow:0 5px 0 #e1d5e9,0 10px 22px #44305d0a;
+ --world-press:160ms cubic-bezier(.3,1.4,.5,1);
+}

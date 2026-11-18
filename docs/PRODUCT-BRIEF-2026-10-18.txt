@@ -1,0 +1,291 @@
+Bangun WOPH (Word & Phonic), aplikasi edukasi Android untuk anak usia 2–5 tahun, sebagai produk baru dalam keluarga ZEKA.
+
+Berperanlah sebagai developer utama yang mengerjakan aplikasi anak, backend, dan dashboard admin sampai dapat dijalankan dan diuji. Jangan berhenti pada rencana, mockup, atau halaman dengan tombol tanpa fungsi.
+
+1. Langkah awal dan arsitektur
+
+Periksa folder proyek, instruksi repository, aset, dan lingkungan pengembangan sebelum menentukan implementasi. Proyek dimulai dari nol. Gambar karakter Wopi, Bipi, Mimo, dan Lumi tersedia di folder; temukan dan pelajari terlebih dahulu. Jangan mengklaim telah melihat aset yang belum ditemukan.
+
+Pilih teknologi yang sesuai untuk permainan interaktif Android, audio, mikrofon, backend, dan dashboard web. Jelaskan pilihan serta keterbatasan penting secara singkat, lalu mulai implementasi. Jangan menanam API key atau kredensial di aplikasi.
+
+Gunakan Lingokids, ABC Kids, dan Giggle Academy sebagai referensi kualitas pengalaman bermain dan kemudahan navigasi. Buat identitas, aset, dan susunan antarmuka WOPH sendiri.
+
+2. Pengalaman anak
+
+Anak menjelajahi peta dunia bergambar dan bebas memilih aktivitas tanpa pembagian level usia atau tes penempatan.
+
+Sediakan empat dunia awal:
+
+- Rumah: keluarga, anggota tubuh, dan benda sehari-hari.
+- Peternakan: hewan, bunyi, dan gerakan.
+- Kebun: warna, buah, dan sayuran.
+- Kota: kendaraan, profesi, dan tempat umum.
+
+Keempat karakter hadir bersama dengan peran berbeda dalam misi. Pertahankan identitas visual aset yang tersedia. Usulkan peran karakter sebagai konfigurasi yang dapat diubah, karena kepribadian resminya belum ditentukan.
+
+Gunakan karakter berpenampilan 3D dengan interaksi permainan 2D. Aset awal berupa gambar, sehingga animasi perlu dibangun sesuai kemampuan aset; jangan mengasumsikan model 3D tersedia.
+
+Antarmuka harus mendukung portrait dan landscape secara responsif pada HP serta tablet. Pertahankan progres ketika orientasi berubah.
+
+Anak belum diharapkan bisa membaca. Gunakan instruksi suara, contoh gerakan, tombol besar, ikon jelas, dan sedikit teks.
+
+3. Materi dan mesin permainan
+
+Tujuan belajar:
+
+- Mengenali bunyi huruf dan contoh katanya.
+- Memperkaya kosakata.
+- Memahami instruksi sederhana yang didengar.
+- Menirukan pengucapan kata.
+
+Sediakan bahasa Indonesia dan Inggris. Orang tua memilih satu bahasa untuk setiap sesi. Semua instruksi, materi, dan respons mengikuti bahasa sesi tersebut.
+
+Bangun tiga mesin permainan yang dapat digunakan ulang:
+
+- Menelusuri huruf dengan jari, dilengkapi titik awal, arah, contoh, dan toleransi gerak untuk anak kecil.
+- Menyeret dan mencocokkan benda, bentuk, atau huruf.
+- Berbicara untuk membantu karakter menyelesaikan misi.
+
+Sediakan materi A–Z serta kosakata dari keempat dunia. Pisahkan bunyi huruf dari nama huruf. Materi fonik Indonesia dan Inggris harus disusun sesuai bahasanya, bukan diterjemahkan otomatis satu banding satu.
+
+Hubungkan aktivitas melalui misi singkat dengan tujuan yang konkret. Hindari rangkaian soal yang hanya berganti gambar.
+
+Anak perlu menyelesaikan aktivitas sebelum melanjutkan rangkaian misi tersebut. Jika kesulitan, berikan contoh dan bantuan bertahap tanpa hukuman atau pengurangan hadiah.
+
+4. Suara dan pengucapan
+
+Gunakan suara AI untuk contoh kata, instruksi, dan respons karakter. Buat alur produksi audio melalui admin, dengan pratinjau dan pemeriksaan sebelum terbit. Jangan bergantung pada pembuatan audio baru setiap kali anak menekan objek.
+
+Aktivitas berbicara memakai mikrofon untuk memberikan respons terhadap kata target. Pisahkan pengenalan kata dari penilaian ketepatan fonetik; jangan menyebut hasil transkripsi sebagai penilaian pelafalan yang akurat.
+
+Jika ucapan tidak terbaca, karakter mencontohkan kembali dengan ramah. Setelah kegagalan berulang, tawarkan pilihan gambar untuk menyelesaikan aktivitas. Tangani izin mikrofon ditolak, lingkungan bising, layanan gagal, dan koneksi putus.
+
+Rekaman suara anak hanya diproses untuk memberi respons, lalu dibuang. Jangan menyimpannya di akun, log, analytics, atau penyimpanan aplikasi. Evaluasi kebijakan retensi penyedia suara sebelum memakai layanan tersebut.
+
+5. Hadiah dan dunia personal
+
+Setelah berhasil, karakter merayakan pencapaian dan menawarkan aktivitas berikutnya.
+
+Anak memperoleh benda dekorasi untuk menghias rumah atau dunia karakter. Buat inventaris, penempatan dekorasi sederhana, dan penyimpanan hasil dekorasi per profil anak.
+
+Hindari hadiah acak berbayar dan tekanan untuk terus bermain.
+
+6. Akun dan area orang tua
+
+Orang tua wajib membuat akun sebelum anak bermain. Satu akun dapat memiliki beberapa profil anak dengan progres, inventaris, dan dekorasi terpisah.
+
+Sediakan area orang tua dengan pengaman akses untuk:
+
+- Mengelola profil anak.
+- Memilih bahasa sesi.
+- Melihat aktivitas dan kosakata yang sudah dimainkan.
+- Mengatur durasi bermain dan pengingat istirahat.
+- Mengelola izin mikrofon.
+- Mengelola langganan dan penghapusan akun.
+
+Laporan harus menggambarkan aktivitas dan hasil permainan secara jujur; jangan otomatis menyatakan anak telah menguasai suatu kemampuan hanya karena menyelesaikan satu permainan.
+
+7. Gratis dan langganan
+
+Sebagian aktivitas gratis; langganan membuka seluruh konten. Batas konten gratis dan paket harga harus dapat dikonfigurasi karena belum ditentukan.
+
+Pembelian hanya melalui area orang tua. Siapkan integrasi langganan Android, verifikasi hak akses melalui backend, pemulihan pembelian, serta penanganan kedaluwarsa dan pembatalan.
+
+Jika akses layanan belum tersedia, gunakan adapter pengembangan yang jelas terpisah dari produksi. Jangan mengklaim pembayaran produksi telah berfungsi tanpa pengujian.
+
+8. Backend dan dashboard admin
+
+Pisahkan mesin permainan dari data materi.
+
+Dashboard admin harus memungkinkan tim mengelola dunia, misi, kata, bahasa, gambar, audio, instruksi, jawaban, konfigurasi aktivitas, hadiah, dan akses gratis/premium tanpa mengubah kode untuk materi yang memakai mesin permainan tersedia.
+
+Sediakan status draft, preview, publish, validasi kelengkapan, serta versi materi agar perubahan tidak merusak progres yang sudah tersimpan.
+
+Jenis permainan baru tetap membutuhkan pengembangan kode.
+
+Lindungi akses admin dan pastikan akun keluarga hanya dapat mengakses datanya sendiri.
+
+9. Cara pengerjaan dan verifikasi
+
+Kerjakan secara bertahap:
+
+1. Fondasi aplikasi, backend, admin, serta satu misi lengkap yang berjalan dari awal sampai hadiah tersimpan.
+2. Ketiga mesin permainan, fitur suara, profil, dan dekorasi.
+3. Empat dunia, materi A–Z, serta perluasan kosakata.
+4. Langganan, pengujian perangkat, dan persiapan rilis.
+
+Tahapan tersebut adalah urutan implementasi; target akhirnya tetap seluruh ruang lingkup di atas.
+
+Uji alur utama, pemisahan data profil, penyimpanan progres, pergantian orientasi, gangguan jaringan, mikrofon, penerbitan materi, serta hak akses langganan.
+
+Verifikasi persyaratan Google Play yang berlaku ketika menyiapkan rilis, termasuk ketentuan aplikasi anak, privasi, data, dan pembayaran.
+
+Sediakan kode sumber, migrasi database, data awal, konfigurasi contoh tanpa rahasia, petunjuk menjalankan aplikasi/backend/admin, dan hasil pengujian.
+
+Hasilkan APK uji serta AAB rilis jika lingkungan mendukung. Jika ada hambatan, sebutkan tepat apa yang belum tersedia dan lanjutkan bagian lain yang bisa dikerjakan.
+
+Laporkan secara jujur fitur yang berjalan, integrasi yang masih simulasi, materi yang belum diperiksa, dan pekerjaan tersisa. Jangan menyebut aplikasi siap produksi sebelum bukti pengujiannya tersedia.
+
+10. Rujukan desain dan pengalaman pengguna WOPH
+
+Gunakan Lingokids, ABC Kids, dan Giggle Academy sebagai referensi yang harus dipelajari sebelum merancang antarmuka. Jangan hanya mencantumkan namanya lalu membuat aplikasi edukasi generik.
+
+Jika ada beberapa aplikasi bernama ABC Kids, pastikan produk yang dimaksud melalui tautan atau screenshot. Jika referensi tidak dapat diakses, minta screenshot yang relevan dan jelaskan bagian yang belum dapat diverifikasi.
+
+Pelajari referensi resmi yang tersedia, lalu buat ringkasan singkat tentang pola yang relevan untuk WOPH. Jangan menyalin logo, karakter, ilustrasi, audio, atau komposisi layar secara persis.
+
+Peran masing-masing referensi dalam desain yang diinginkan:
+
+- Lingokids: acuan suasana bermain yang ceria, karakter ekspresif, dan presentasi aktivitas yang menarik bagi anak.
+- ABC Kids: acuan kesederhanaan interaksi pengenalan huruf dan tracing, dengan sasaran tindakan yang jelas.
+- Giggle Academy: acuan cara aktivitas belajar dikemas menjadi pengalaman yang mengundang anak untuk melanjutkan eksplorasi.
+
+Verifikasi contoh aktual sebelum menyimpulkan detail desain masing-masing produk.
+
+Identitas visual WOPH
+
+WOPH harus terasa seperti dunia bermain anak, dengan karakter sebagai teman petualangan.
+
+Gunakan:
+
+- Bentuk membulat, ilustrasi lembut, dan objek yang mudah dikenali.
+- Warna ceria dengan hierarki jelas; hindari semua elemen sama-sama mencolok.
+- Karakter berpenampilan 3D yang konsisten dengan gambar Wopi, Bipi, Mimo, dan Lumi.
+- Latar yang mendukung cerita tanpa mengganggu objek yang perlu disentuh.
+- Tipografi bulat dan mudah dibaca. Huruf untuk materi belajar harus memiliki bentuk yang jelas dan konsisten.
+- Animasi pendek yang menjelaskan tindakan atau merayakan keberhasilan.
+
+Tentukan palet berdasarkan aset karakter setelah diperiksa. Jangan otomatis menggunakan palet ZEKA apabila tidak cocok dengan identitas WOPH.
+
+Layar utama anak: peta dunia
+
+Setelah orang tua masuk dan memilih profil, anak diarahkan ke peta dunia.
+
+Peta menampilkan Rumah, Peternakan, Kebun, dan Kota sebagai lokasi bergambar yang bisa disentuh. Keempat lokasi harus mudah ditemukan tanpa anak perlu membaca.
+
+Setiap lokasi memiliki penanda aktivitas dan karakter yang relevan. Gunakan gerakan kecil untuk memberi kesan hidup, tetapi batasi gerakan serentak agar perhatian anak tetap terarah.
+
+Sediakan akses jelas ke rumah/dekorasi anak. Pengaturan, pembelian, dan akun ditempatkan di area orang tua.
+
+Layar permainan
+
+Satu layar memiliki satu tujuan utama dan satu instruksi singkat.
+
+Susunan prioritas visual:
+
+1. Objek atau area yang sedang dimainkan.
+2. Karakter yang memberi contoh atau respons.
+3. Kontrol bantuan, ulangi audio, dan kembali.
+
+Sediakan contoh otomatis pada percobaan pertama. Jika anak diam atau kesulitan, berikan petunjuk bertahap yang dapat diatur, misalnya objek berdenyut lembut atau demonstrasi gerakan.
+
+Jangan memenuhi layar dengan skor, teks panjang, banyak tombol, atau dekorasi yang tampak bisa disentuh tetapi tidak bereaksi.
+
+Perilaku interaksi
+
+- Sentuhan objek langsung mendapat respons visual atau audio.
+- Area sentuh cukup besar dan memiliki jarak yang sesuai untuk jari anak.
+- Drag-and-drop memakai toleransi penempatan yang ramah.
+- Tracing membantu anak memahami arah gerak tanpa menuntut ketepatan seperti orang dewasa.
+- Aktivitas bicara menampilkan contoh kata, tanda sedang mendengarkan, dan tanda pemrosesan yang jelas.
+- Audio instruksi tidak bertumpuk dengan dialog karakter.
+- Musik mengecil ketika instruksi atau contoh pengucapan diputar.
+- Anak dapat mengulang instruksi melalui tombol speaker yang mudah ditemukan.
+
+Layar hadiah dan dekorasi
+
+Rayakan keberhasilan dengan animasi singkat, lalu perlihatkan benda dekorasi yang diperoleh.
+
+Anak dapat memasang dekorasi melalui interaksi sederhana. Tawarkan melanjutkan petualangan atau kembali ke peta, tanpa hitung mundur dan tanpa perpindahan otomatis yang terlalu cepat.
+
+Portrait dan landscape
+
+Buat komposisi khusus untuk kedua orientasi, bukan sekadar mengecilkan satu desain.
+
+Pada portrait, susun karakter dan area aktivitas secara vertikal jika diperlukan. Pada landscape, manfaatkan ruang samping untuk karakter dan objek pendukung.
+
+Pertahankan ukuran sasaran sentuh, keterbacaan, serta posisi relatif elemen penting. Pastikan elemen aman dari kamera perangkat, bilah navigasi, dan tepi layar.
+
+Area orang tua dan admin
+
+Area orang tua menggunakan tampilan yang lebih tenang, ringkasan yang mudah dipahami, dan navigasi jelas.
+
+Dashboard admin mengutamakan efisiensi mengelola materi, pratinjau permainan, pemeriksaan audio, dan penerbitan konten.
+
+Validasi desain sebelum memperluas implementasi
+
+Bangun satu alur nyata yang dapat dijalankan:
+pilih profil → peta → pilih lokasi → mainkan satu misi → perayaan → pasang dekorasi → kembali ke peta.
+
+Tunjukkan hasil alur tersebut dalam portrait dan landscape sebelum menggandakan pola ke seluruh dunia.
+
+Gunakan aset karakter asli untuk menilai kecocokan desain. Tandai aset sementara dengan jelas dan jangan menyajikannya sebagai aset final.
+
+Nilai hasil desain berdasarkan apakah anak dapat memahami tindakan melalui gambar, contoh, dan suara; apakah karakter konsisten; serta apakah permainan nyaman digunakan di HP dan tablet.
+
+RUJUKAN DESAIN DAN PENGALAMAN PENGGUNA
+Gunakan screenshot Lingokids terlampir sebagai acuan struktur navigasi, hierarki visual, ukuran kartu, dan kemudahan penggunaan oleh anak. Bangun identitas visual orisinal WOPH melalui warna, ilustrasi, ikon, serta karakter resmi Wopi, Bipi, Mimo, dan Lumi.
+Tampilan harus terasa seperti dunia bermain interaktif: ceria, hangat, ekspresif, dan mudah dipahami anak yang belum lancar membaca. Gunakan kartu aktivitas besar bersudut membulat, ilustrasi dominan, tipografi membulat yang terbaca jelas, teks singkat, serta tombol dengan area sentuh luas.
+Beranda menggunakan beberapa baris kategori yang dapat digeser horizontal, misalnya “Lanjutkan Petualangan”, “Bunyi Huruf”, “Kata Pertamaku”, dan “Main Bersama”. Sisakan sebagian kartu berikutnya terlihat sebagai petunjuk bahwa baris dapat digeser. Pergeseran vertikal digunakan untuk berpindah kategori.
+Gunakan empat menu utama: Main, Huruf & Kata, Lagu & Cerita, dan Main Bersama. Setiap menu memiliki ikon ilustratif, label pendek, warna pengenal, dan penanda aktif yang jelas. Susun katalog agar tetap mudah digunakan ketika jumlah materi bertambah.
+Setiap kartu menampilkan ilustrasi kegiatan, judul singkat, serta status yang relevan: tersedia, terkunci, sedang dimainkan, atau selesai. Saat memasuki permainan, gunakan layar penuh dengan satu aktivitas utama, instruksi suara, tombol ulangi suara, dan tombol kembali yang konsisten.
+Untuk latihan berbicara, tampilkan urutan yang mudah dipahami: dengarkan → tirukan → respons karakter. Berikan indikator jelas ketika mikrofon aktif dan ketika suara sedang diproses. Respons harus suportif serta menyediakan kesempatan mencoba lagi.
+Wopi, Bipi, Mimo, dan Lumi hadir bersama dalam dunia yang sama. Setiap misi menetapkan karakter pemandu, pemberi contoh, teman berlatih, dan pemberi apresiasi. Gunakan aset karakter yang tersedia secara konsisten.
+Optimalkan area bermain untuk ponsel dan tablet landscape, dengan tata letak responsif dan jarak aman dari tepi layar. Pastikan navigasi tidak menutupi kartu atau objek permainan.
+Sediakan area orang tua melalui parental gate untuk mengatur profil anak, bahasa, progres, izin mikrofon, dan langganan. Pembelian serta tautan eksternal ditempatkan di area orang tua.
+Sebelum memperluas seluruh konten, buat satu alur yang dapat ditinjau dan dimainkan: beranda → kategori bunyi huruf → pilih misi → dengarkan bunyi dan contoh kata → tirukan → respons karakter → hasil → kembali ke beranda.
+
+PENYATUAN REFERENSI DESAIN WOPH
+Gunakan seluruh screenshot terlampir sebagai referensi untuk menyusun satu sistem desain WOPH yang konsisten. Terapkan katalog kartu bergambar untuk eksplorasi aktivitas, jalur misi untuk pembelajaran terarah, dan adegan interaktif bersama karakter untuk latihan mendengar serta berbicara.
+1. Dua cara memulai belajar
+Beranda menyediakan tombol utama “Lanjutkan Petualangan” yang membawa anak ke misi berikutnya pada jalur belajar. Di bawahnya, tampilkan katalog “Pilih Permainan” untuk mengulang aktivitas yang sudah terbuka. Progres keduanya terhubung sehingga latihan ulang tetap tercatat.
+2. Jalur petualangan
+Buat peta bertema dunia WOPH dengan titik-titik misi besar. Bedakan status misi melalui bentuk, ikon, dan warna: selesai, sedang aktif, serta belum terbuka. Peta otomatis menampilkan posisi terakhir anak. Anak dapat mengulang misi yang sudah selesai.
+Adaptasikan jalur ke layar landscape dengan komposisi yang nyaman disentuh. Hindari mengecilkan peta portrait agar muat.
+3. Adegan latihan berbicara
+Gunakan urutan: karakter memberi contoh → anak mendengarkan → anak mendapat giliran → suara diproses → karakter merespons.
+Tampilkan gambar dan kata sasaran dengan jelas di tengah layar. Saat karakter memberi contoh, mikrofon belum merekam. Saat giliran anak dimulai, tampilkan indikator mikrofon aktif. Sediakan tombol dengarkan kembali dan coba lagi.
+Pisahkan kondisi suara belum terdengar, lingkungan terlalu bising, dan ucapan yang perlu diulang. Jika sistem belum yakin, berikan respons netral seperti “Aku belum mendengar dengan jelas. Coba lagi, yuk.” Jangan mencatat kegagalan teknis sebagai jawaban salah.
+4. Onboarding orang tua
+Gunakan satu pertanyaan per layar untuk memilih rentang usia, bahasa tampilan, bahasa yang dipelajari, dan kemampuan awal. Bedakan bahasa antarmuka dari bahasa materi. Pilihan kemampuan awal menyediakan opsi “Belum tahu, mulai dari pengenalan”.
+5. Progres dan penghargaan
+Tampilkan pencapaian konkret: bunyi yang sudah dikenalkan, kata yang sudah dilatih, dan misi yang selesai. Berikan medali untuk mencoba, menyelesaikan latihan, serta perkembangan keterampilan. Jumlah percobaan berbicara tidak otomatis dianggap sebagai penguasaan pelafalan.
+6. Identitas visual
+Gunakan Wopi, Bipi, Mimo, dan Lumi sebagai pemeran utama. Tetapkan palet, bentuk tombol, gaya ikon, tipografi, bayangan, serta animasi yang sama di seluruh layar. Area permainan tampil ekspresif; area orang tua menggunakan warna lebih lembut dan informasi yang mudah dibaca.
+Aset karakter yang tersedia masih berupa gambar. Siapkan kebutuhan pose dan ekspresi tambahan secara terdaftar, dengan animasi sederhana dari aset yang ada untuk implementasi awal.
+7. Alur pertama yang harus berfungsi
+Bangun alur onboarding → beranda → jalur misi → pengenalan bunyi dan contoh kata → latihan menirukan → respons karakter → penghargaan → progres tersimpan. Hubungkan konten misi dengan backend dan admin agar kata, gambar, audio, serta urutan aktivitas dapat dikelola.
+
+Bagian WOPH
+Arah desain dari referensi
+Awal penggunaan
+Satu pertanyaan per layar, ilustrasi ramah, pilihan besar, dan tombol lanjut yang jelas.
+Beranda
+Kartu aktivitas bergambar seperti referensi Lingokids sebelumnya.
+Perjalanan belajar
+Jalur misi dengan titik aktif, tanda selesai, dan materi berikutnya yang terkunci seperti screenshot Duolingo ABC.
+Latihan berbicara
+Karakter memberi contoh, kartu kata muncul di tengah, lalu anak mendapat giliran menirukan.
+Progres
+Ringkasan misi selesai, keterampilan yang dilatih, bintang, serta koleksi medali.
+Area orang tua
+Tampilan lebih tenang, kartu putih, pengaturan bahasa, laporan, dan pengelolaan akun.
+
+Elemen rujukan
+Penerapan untuk WOPH
+Kartu aktivitas besar dengan sudut membulat
+Setiap misi memiliki ilustrasi Wopi, Bipi, Mimo, atau Lumi, judul singkat, dan area sentuh luas.
+Deretan kartu yang digeser horizontal
+Aktivitas dikelompokkan berdasarkan tahap belajar dan tema, seperti bunyi huruf, keluarga, hewan, dan makanan.
+Warna latar berbeda pada setiap menu
+Membantu anak mengenali lokasi menu, dengan palet khas WOPH yang konsisten.
+Navigasi bawah dengan ikon ilustratif
+Anak mengenali menu melalui gambar, dibantu label pendek dan suara.
+Karakter hadir dalam ilustrasi kegiatan
+Keempat karakter menjadi bagian dari cerita dan praktik belajar, dengan peran berbeda dalam setiap misi.
+Tanda terkunci dan status aktivitas
+Status tersedia, selesai, dan premium mudah dibedakan.
+Halaman khusus orang tua
+Pengaturan profil, bahasa, perjalanan belajar, dan progres dipisahkan dari area bermain.
+Tampilan utama landscape
+Katalog dan permainan dioptimalkan untuk ponsel landscape; halaman orang tua dapat menyesuaikan orientasi.

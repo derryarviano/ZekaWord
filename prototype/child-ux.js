@@ -1,0 +1,1 @@
+(function(){const params=new URLSearchParams(location.search),layout=params.get('ux-layout');document.body.dataset.uxLayout=['a','b','c'].includes(layout)?layout:'b';if(params.get('ux-review')==='1')document.body.dataset.uxReview='1'})();

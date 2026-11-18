@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {course}=require('../shapes-journey.js');const {Stroke}=require('../trace-core.js');const {shapes}=require('../play-core.js');
+test('all five traced shapes have matching reinforcement questions',()=>assert.deepEqual(course.map(x=>x.id),shapes.map(x=>x.id)));
+test('each shape completes with ordered tracing of all its sides',()=>{for(const shape of course)for(const path of shape.strokes){const stroke=new Stroke(path);assert.equal(stroke.start(path[0]),true);for(const point of stroke.points.slice(1)){if(stroke.done)break;assert.equal(stroke.move(point),true)}assert.equal(stroke.done,true)}});
+test('circle does not finish by tapping the shared start/end point',()=>{const stroke=new Stroke(course[0].strokes[0]);stroke.start(stroke.cursor);stroke.move(stroke.cursor);assert.equal(stroke.done,false)});
+test('polygon sides meet exactly and each closed outline ends at its start',()=>{for(const shape of course.slice(1)){for(let i=1;i<shape.strokes.length;i++)assert.deepEqual(shape.strokes[i][0],shape.strokes[i-1].at(-1));assert.deepEqual(shape.strokes[0][0],shape.strokes.at(-1).at(-1))}});

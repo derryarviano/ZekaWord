@@ -1,0 +1,313 @@
+{
+  "app": "WOPH",
+  "package": "com.zeka.woph",
+  "publisher": "Don Yaku Studio",
+  "developer": "Zeka Edu Studio",
+  "dataController": "Zeka Edu Studio",
+  "supportEmail": "admin@zeka.co.id",
+  "requiredDataRegion": "ID",
+  "targetAudience": "5-and-under",
+  "targetSdk": 36,
+  "ads": false,
+  "billingEnabled": false,
+  "backupConsentVersion": "full-history-v1",
+  "backupExclusions": [
+    "photos",
+    "recordings",
+    "microphone-transcripts",
+    "parent-pin",
+    "credentials",
+    "login-sessions"
+  ],
+  "readiness": {
+    "hostingVerifiedIndonesia": true,
+    "smtpVerified": true,
+    "publicPrivacyAndDeletionVerified": true,
+    "commercialAudioRightsCleared": false,
+    "reviewAccessPrepared": true,
+    "physicalTwoDeviceRestorePassed": false,
+    "publisherAccountVerified": true,
+    "dataSafetyAndIarcCompleted": true,
+    "finalArtifactPrelaunchPassed": false
+  },
+  "premium": {
+    "productId": "woph_family",
+    "plans": [
+      {
+        "basePlanId": "monthly",
+        "period": "P1M",
+        "priceIDR": 10000,
+        "trialDays": 7
+      },
+      {
+        "basePlanId": "six-months",
+        "period": "P6M",
+        "priceIDR": 30000
+      },
+      {
+        "basePlanId": "annual",
+        "period": "P1Y",
+        "priceIDR": 49000
+      }
+    ],
+    "freeEngines": [
+      "uppercase",
+      "lowercase",
+      "twins",
+      "syllable-read",
+      "spelling",
+      "reader",
+      "tracing",
+      "speech",
+      "shapes"
+    ],
+    "premiumIncludes": [
+      "remaining-engines",
+      "remaining-worlds",
+      "pet-brush",
+      "pet-clothing-purchase"
+    ],
+    "scope": "all-child-profiles-in-parent-account",
+    "purchasesLive": false,
+    "freeWorlds": [
+      "home",
+      "market",
+      "school"
+    ],
+    "freeFeatures": [
+      "my-pet-feeding",
+      "my-pet-sleep",
+      "speaking-path"
+    ]
+  },
+  "productionReadiness": {
+    "billingPurchaseRestoreRefundPassed": false,
+    "closedTrackAccepted": true,
+    "productionAccessGranted": false,
+    "storeAssetsReviewed": false
+  },
+  "playConsoleManagerEmail": "zekaeduplay@gmail.com",
+  "playConsole": {
+    "developerAccountId": "7595453870721816346",
+    "appId": "4975460938045232629",
+    "closedTrackId": "4699913104822799236",
+    "closedTrackName": "Alpha",
+    "completedSetupTasks": 11,
+    "totalSetupTasks": 11,
+    "closedTrackCountryCodes": [
+      "ZA",
+      "US",
+      "AU",
+      "PH",
+      "ID",
+      "GB",
+      "IE",
+      "CA",
+      "NZ",
+      "SG"
+    ],
+    "productionCountryCodesPlanned": [
+      "ZA",
+      "US",
+      "AU",
+      "PH",
+      "ID",
+      "GB",
+      "IE",
+      "CA",
+      "NZ",
+      "SG"
+    ],
+    "productionCountriesApplied": false,
+    "iarcSaved": true,
+    "iarcReflectsBillingDisabledCandidate": true,
+    "subscriptionCreationAwaitingFirstUpload": true,
+    "listingDraftLocales": [
+      "id",
+      "en-US"
+    ],
+    "listingDefaultLocale": "en-US",
+    "desiredListingDefaultLocale": "en-US",
+    "featureGraphicDraftAttached": true,
+    "finalCandidateScreenshotsAttached": true,
+    "privacyPolicyUrl": "https://woph.zeka.co.id/privacy.html",
+    "privacyPolicySaved": true,
+    "reviewerCredentialsSaved": true,
+    "trustedPartnerCredentialTestingEnabled": false,
+    "targetAudienceSaved": true,
+    "dataSafetySaved": true,
+    "screenshotsSource": "actual live connected client, synthetic Demo, portrait crop; not native-device acceptance",
+    "listingReadyForReview": true,
+    "advertisingIdDeclarationSaved": true,
+    "usesAdvertisingId": false,
+    "alphaReleaseId": "2",
+    "aabVersionCodeUploaded": 5,
+    "alphaReleaseSaved": true,
+    "alphaSubmittedForReview": true,
+    "testersSelected": true,
+    "testFeedbackEmail": "admin@zeka.co.id",
+    "testerListName": "Zeka123 Closed Testing",
+    "testerListMembersObserved": 37,
+    "testerReuseExplicitlyApproved": "2026-11-05",
+    "alphaSubmissionDate": "2026-11-05",
+    "alphaSubmissionState": "automatic quick checks queued before review dispatch",
+    "closedTestingAvailableToTesters": false,
+    "activeApprovedVersionObserved": 4,
+    "newVersionApproved": false,
+    "listingAccessDescriptionUpdated": true
+  },
+  "infrastructure": {
+    "provider": "Biznet GIO",
+    "reuseExistingZekaInfrastructureApproved": true,
+    "dataIsolation": "separate WOPH service, database, volume and encryption key",
+    "recordedRegion": "West Java, Indonesia (verified through authenticated Biznet portal)",
+    "proposedHostname": "woph.zeka.co.id",
+    "sshAudit": "SSH recovery agent authentication verified; separate host pin matched authenticated Biznet console; no server authorization keys changed",
+    "primaryComputeVerifiedIndonesia": true,
+    "primaryComputeRegion": "West Java, Indonesia",
+    "email": {
+      "provider": "Resend",
+      "approvedForParentTransactionalEmail": true,
+      "approvalDate": "2026-11-04",
+      "scope": [
+        "parent-email-address",
+        "verification-and-reset-message",
+        "expiring-action-link",
+        "consent-notice-and-confirmation-message"
+      ],
+      "excluded": [
+        "account-passwords",
+        "child-profiles",
+        "answer-history",
+        "photos",
+        "recordings"
+      ],
+      "storedDataCountry": "US",
+      "standardEmailLogRetentionDays": 30,
+      "credentialsConfigured": true,
+      "deliveryVerified": true,
+      "accountAndChildBackupCountry": "ID",
+      "resendAccountEmail": "zekaeduplay@gmail.com",
+      "sendingDomain": "notify.woph.zeka.co.id",
+      "resendDomainId": "92489568-6480-443c-aa88-66905c249da4",
+      "domainVerified": true,
+      "smtpAuthenticationVerified": true,
+      "keyId": "6507a5be-fece-4716-9f85-2223d4b3cdd1",
+      "keyPermission": "sending_access",
+      "keyScope": "notify.woph.zeka.co.id",
+      "secretFile": "/home/zekaadmin/woph-secrets/smtp-password",
+      "fromAddress": "no-reply@notify.woph.zeka.co.id",
+      "testMessageAccepted": true,
+      "testMessageEvidence": "artifacts/closed-testing/smtp-send-20261104.json",
+      "inboxConfirmedByUser": true,
+      "consentNoticeScopeApprovedDate": "2026-11-04"
+    },
+    "privateDeployment": {
+      "container": "woph-api-1",
+      "image": "woph-account:preview2-20261105",
+      "imageId": "sha256:a2473f9f0887107eb3a3405d60cc39ed23ba798877f07bedd626fa830b64f86c",
+      "bind": "127.0.0.1:4480",
+      "healthVerified": true,
+      "publiclyEnabled": true,
+      "billing": "disabled",
+      "volume": "woph_family-data",
+      "network": "woph_private",
+      "note": "Approved public test service with verified-email and explicit parent-consent gates. HTTPS account/withdrawal tests and bilingual notice UI passed; physical devices, legal attestation and audio distribution evidence remain pending."
+    },
+    "recoveryPolicy": {
+      "approvedDate": "2026-11-04",
+      "maximumRetentionDays": 7,
+      "allowedCountry": "ID",
+      "deletedDataMustBeExcludedOnRestore": true,
+      "enabled": true,
+      "locationVerificationRequired": true,
+      "locationVerified": true,
+      "location": "local woph_family-data volume on verified Biznet GIO West Java VPS",
+      "offsite": false,
+      "encrypted": true,
+      "dailyUTC": "02:00",
+      "purgeIntervalMinutes": 15,
+      "expiresAfterHours": 167,
+      "deletionInvalidatesEarlierSnapshots": true,
+      "syntheticLinuxRestorePassed": true,
+      "evidence": "artifacts/closed-testing/server-security-20261104.json"
+    },
+    "reviewerPreparation": {
+      "synthetic": true,
+      "email": "play-review@woph.zeka.co.id",
+      "profileLanguages": [
+        "en",
+        "id"
+      ],
+      "provisioned": true,
+      "privateLoginAndBackupAcceptance": true,
+      "publicHTTPSAcceptance": true,
+      "credentialsInRepository": false,
+      "emailSent": false,
+      "evidence": "artifacts/closed-testing/private-account-flow-20261104.json",
+      "browserLoginAndProfileSelectionPassed": true,
+      "credentialsSavedInPrivatePlayConsole": true,
+      "userApprovedCredentialDisclosureToGoogle": true,
+      "trustedPartnerTestingEnabled": false
+    },
+    "publicActivation": {
+      "enabled": true,
+      "blockedByAutomaticApprovalReview": false,
+      "specificUserApprovalRequested": true,
+      "reason": "Opening public family account and email-capable routes changes privacy/data-processing boundary.",
+      "specificUserApprovalReceived": true,
+      "approvalDate": "2026-11-04",
+      "evidence": "artifacts/closed-testing/public-account-routes-20261104.json"
+    },
+    "externalDeletionUrl": "https://woph.zeka.co.id/delete-account.html",
+    "parentConsent": {
+      "approvedDate": "2026-11-04",
+      "noticeVersion": "child-data-2026-11-v1",
+      "requiredBeforeNewChildCloudData": true,
+      "verifiedEmailRequired": true,
+      "storedFields": [
+        "notice-version",
+        "consent-time",
+        "withdrawal-time",
+        "follow-up-notice-operational-status"
+      ],
+      "dataCountry": "ID",
+      "identityDocumentsCollected": false,
+      "followUpAfterHours": 24,
+      "workerTimerActive": true,
+      "withdrawalDeletesChildCloudProfilesAndBackup": true,
+      "legalCertification": false,
+      "httpsEvidence": "artifacts/closed-testing/https-parent-consent-flow-20261104.json",
+      "fullBackendTestsPassed": 88,
+      "passwordReentryRequiredForAcceptance": false,
+      "verifiedEmailStillRequired": true,
+      "passwordRequiredForWithdrawal": true
+    }
+  },
+  "audioProduction": {
+    "releaseRoute": "original-human-narration",
+    "qualityReference": "Zeka123",
+    "recordingsAvailable": false,
+    "rightsReferenceProvided": false,
+    "bulkRecordingStatus": "not-recorded",
+    "sourceScriptCounts": {
+      "en": 854,
+      "id": 841
+    },
+    "phonicsReviewRequiredPerLanguage": 69,
+    "handoff": "release/closed-testing/human-narrator",
+    "edgeSamples": "Active local preview: 1576 validated Ana/Gadis clips; 138 IPA keys retain previous recordings. Commercial rights and listening approval remain pending.",
+    "previewRoute": "edge-tts-zeka123-reference",
+    "previewReplacement": {
+      "date": "2026-11-04",
+      "en": 795,
+      "id": 781,
+      "retainedIPAKeys": 138,
+      "applied": true,
+      "report": "artifacts/edge-audio-replacement-20261104/report.json",
+      "humanListeningApproved": false,
+      "commercialDistributionApproved": false
+    }
+  },
+  "maxChildProfiles": 3
+}

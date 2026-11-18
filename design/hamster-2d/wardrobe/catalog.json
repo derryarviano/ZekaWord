@@ -1,0 +1,693 @@
+{
+  "version": 3,
+  "canvas": {
+    "width": 512,
+    "height": 768
+  },
+  "items": [
+    {
+      "id": "mint-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Mint tee",
+        "id": "Kaos mint"
+      },
+      "coins": 0,
+      "color": "#79cbb3",
+      "image": "pet-2d/wardrobe/icons/mint-shirt.png",
+      "layer": "pet-2d/wardrobe/mint-shirt.webp",
+      "box": {
+        "left": 109,
+        "top": 327,
+        "width": 322,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "blue-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Sky tee",
+        "id": "Kaos biru"
+      },
+      "coins": 5,
+      "color": "#70b9ee",
+      "image": "pet-2d/wardrobe/icons/blue-shirt.png",
+      "layer": "pet-2d/wardrobe/blue-shirt.webp",
+      "box": {
+        "left": 105,
+        "top": 327,
+        "width": 330,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "pink-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Rose tee",
+        "id": "Kaos merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/pink-shirt.png",
+      "layer": "pet-2d/wardrobe/pink-shirt.webp",
+      "box": {
+        "left": 108,
+        "top": 327,
+        "width": 324,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "coral-shirt",
+      "slot": "top",
+      "name": {
+        "en": "Coral tee",
+        "id": "Kaos koral"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "image": "pet-2d/wardrobe/icons/coral-shirt.png",
+      "layer": "pet-2d/wardrobe/coral-shirt.webp",
+      "box": {
+        "left": 107,
+        "top": 327,
+        "width": 327,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "explorer-vest",
+      "slot": "top",
+      "name": {
+        "en": "Explorer vest",
+        "id": "Rompi penjelajah"
+      },
+      "coins": 15,
+      "color": "#318f87",
+      "image": "pet-2d/wardrobe/icons/explorer-vest.png",
+      "layer": "pet-2d/wardrobe/explorer-vest.webp",
+      "box": {
+        "left": 100,
+        "top": 327,
+        "width": 341,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "lavender-cardigan",
+      "slot": "top",
+      "name": {
+        "en": "Lavender cardigan",
+        "id": "Kardigan ungu"
+      },
+      "coins": 15,
+      "color": "#bba1dc",
+      "image": "pet-2d/wardrobe/icons/lavender-cardigan.png",
+      "layer": "pet-2d/wardrobe/lavender-cardigan.webp",
+      "box": {
+        "left": 112,
+        "top": 327,
+        "width": 317,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "sun-sweater",
+      "slot": "top",
+      "name": {
+        "en": "Sunshine sweater",
+        "id": "Sweter cerah"
+      },
+      "coins": 10,
+      "color": "#edc459",
+      "image": "pet-2d/wardrobe/icons/sun-sweater.png",
+      "layer": "pet-2d/wardrobe/sun-sweater.webp",
+      "box": {
+        "left": 110,
+        "top": 327,
+        "width": 321,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "garden-blouse",
+      "slot": "top",
+      "name": {
+        "en": "Garden blouse",
+        "id": "Blus kebun"
+      },
+      "coins": 10,
+      "color": "#92bf8c",
+      "image": "pet-2d/wardrobe/icons/garden-blouse.png",
+      "layer": "pet-2d/wardrobe/garden-blouse.webp",
+      "box": {
+        "left": 99,
+        "top": 327,
+        "width": 342,
+        "height": 300
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "tan-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Safari shorts",
+        "id": "Celana krem"
+      },
+      "coins": 5,
+      "color": "#c4a174",
+      "image": "pet-2d/wardrobe/icons/tan-shorts.png",
+      "layer": "pet-2d/wardrobe/tan-shorts.webp",
+      "box": {
+        "left": 165,
+        "top": 548,
+        "width": 220,
+        "height": 155
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "navy-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Navy shorts",
+        "id": "Celana biru tua"
+      },
+      "coins": 5,
+      "color": "#465d89",
+      "image": "pet-2d/wardrobe/icons/navy-shorts.png",
+      "layer": "pet-2d/wardrobe/navy-shorts.webp",
+      "box": {
+        "left": 170,
+        "top": 548,
+        "width": 211,
+        "height": 155
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "pink-shorts",
+      "slot": "bottom",
+      "name": {
+        "en": "Rose shorts",
+        "id": "Celana merah muda"
+      },
+      "coins": 5,
+      "color": "#da93aa",
+      "image": "pet-2d/wardrobe/icons/pink-shorts.png",
+      "layer": "pet-2d/wardrobe/pink-shorts.webp",
+      "box": {
+        "left": 175,
+        "top": 548,
+        "width": 201,
+        "height": 155
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "teal-trousers",
+      "slot": "bottom",
+      "name": {
+        "en": "Teal trousers",
+        "id": "Celana toska"
+      },
+      "coins": 10,
+      "color": "#479c91",
+      "image": "pet-2d/wardrobe/icons/teal-trousers.png",
+      "layer": "pet-2d/wardrobe/teal-trousers.webp",
+      "box": {
+        "left": 172,
+        "top": 528,
+        "width": 207,
+        "height": 178
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "lavender-skirt",
+      "slot": "bottom",
+      "name": {
+        "en": "Lavender skirt",
+        "id": "Rok ungu"
+      },
+      "coins": 10,
+      "color": "#bba1dc",
+      "image": "pet-2d/wardrobe/icons/lavender-skirt.png",
+      "layer": "pet-2d/wardrobe/lavender-skirt.webp",
+      "box": {
+        "left": 164,
+        "top": 548,
+        "width": 222,
+        "height": 155
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "coral-skirt",
+      "slot": "bottom",
+      "name": {
+        "en": "Coral skirt",
+        "id": "Rok koral"
+      },
+      "coins": 10,
+      "color": "#ed8672",
+      "image": "pet-2d/wardrobe/icons/coral-skirt.png",
+      "layer": "pet-2d/wardrobe/coral-skirt.webp",
+      "box": {
+        "left": 154,
+        "top": 548,
+        "width": 242,
+        "height": 155
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "yellow-overalls",
+      "slot": "outfit",
+      "name": {
+        "en": "Sunny overalls",
+        "id": "Overall kuning"
+      },
+      "coins": 15,
+      "color": "#edc459",
+      "image": "pet-2d/wardrobe/icons/yellow-overalls.png",
+      "layer": "pet-2d/wardrobe/yellow-overalls.webp",
+      "box": {
+        "left": 91,
+        "top": 326,
+        "width": 362,
+        "height": 380
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "blue-overalls",
+      "slot": "outfit",
+      "name": {
+        "en": "Blue overalls",
+        "id": "Overall biru"
+      },
+      "coins": 15,
+      "color": "#70b9ee",
+      "image": "pet-2d/wardrobe/icons/blue-overalls.png",
+      "layer": "pet-2d/wardrobe/blue-overalls.webp",
+      "box": {
+        "left": 82,
+        "top": 326,
+        "width": 380,
+        "height": 380
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "rose-dress",
+      "slot": "outfit",
+      "name": {
+        "en": "Rose dress",
+        "id": "Gaun merah muda"
+      },
+      "coins": 15,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/rose-dress.png",
+      "layer": "pet-2d/wardrobe/rose-dress.webp",
+      "box": {
+        "left": 76,
+        "top": 339,
+        "width": 392,
+        "height": 354
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "lavender-dress",
+      "slot": "outfit",
+      "name": {
+        "en": "Lavender dress",
+        "id": "Gaun ungu"
+      },
+      "coins": 20,
+      "color": "#bba1dc",
+      "image": "pet-2d/wardrobe/icons/lavender-dress.png",
+      "layer": "pet-2d/wardrobe/lavender-dress.webp",
+      "box": {
+        "left": 76,
+        "top": 346,
+        "width": 392,
+        "height": 341
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "coral-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Coral bandana",
+        "id": "Bandana koral"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "image": "pet-2d/wardrobe/icons/coral-bandana.png",
+      "layer": "pet-2d/wardrobe/coral-bandana.webp",
+      "box": {
+        "left": 248,
+        "top": 314,
+        "width": 104,
+        "height": 92
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "orange-bandana",
+      "slot": "neck",
+      "name": {
+        "en": "Orange bandana",
+        "id": "Bandana jingga"
+      },
+      "coins": 5,
+      "color": "#ed9c50",
+      "image": "pet-2d/wardrobe/icons/orange-bandana.png",
+      "layer": "pet-2d/wardrobe/orange-bandana.webp",
+      "box": {
+        "left": 245,
+        "top": 314,
+        "width": 110,
+        "height": 92
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "yellow-bow",
+      "slot": "neck",
+      "name": {
+        "en": "Yellow bow tie",
+        "id": "Dasi kupu kuning"
+      },
+      "coins": 5,
+      "color": "#edc459",
+      "image": "pet-2d/wardrobe/icons/yellow-bow.png",
+      "layer": "pet-2d/wardrobe/yellow-bow.webp",
+      "box": {
+        "left": 259,
+        "top": 322,
+        "width": 93,
+        "height": 57
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "pink-bow",
+      "slot": "neck",
+      "name": {
+        "en": "Pink bow tie",
+        "id": "Dasi kupu merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/pink-bow.png",
+      "layer": "pet-2d/wardrobe/pink-bow.webp",
+      "box": {
+        "left": 260,
+        "top": 322,
+        "width": 90,
+        "height": 57
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "straw-hat",
+      "slot": "head",
+      "name": {
+        "en": "Garden hat",
+        "id": "Topi kebun"
+      },
+      "coins": 5,
+      "color": "#d5b478",
+      "image": "pet-2d/wardrobe/icons/straw-hat.png",
+      "layer": "pet-2d/wardrobe/straw-hat.webp",
+      "box": {
+        "left": 160,
+        "top": 4,
+        "width": 235,
+        "height": 140
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "blue-cap",
+      "slot": "head",
+      "name": {
+        "en": "Blue cap",
+        "id": "Topi biru"
+      },
+      "coins": 5,
+      "color": "#70b9ee",
+      "image": "pet-2d/wardrobe/icons/blue-cap.png",
+      "layer": "pet-2d/wardrobe/blue-cap.webp",
+      "box": {
+        "left": 179,
+        "top": 4,
+        "width": 209,
+        "height": 143
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "pink-head-bow",
+      "slot": "head",
+      "name": {
+        "en": "Pink hair bow",
+        "id": "Pita merah muda"
+      },
+      "coins": 5,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/pink-head-bow.png",
+      "layer": "pet-2d/wardrobe/pink-head-bow.webp",
+      "box": {
+        "left": 139,
+        "top": 27,
+        "width": 88,
+        "height": 86
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "flower-headband",
+      "slot": "head",
+      "name": {
+        "en": "Flower headband",
+        "id": "Bando bunga"
+      },
+      "coins": 5,
+      "color": "#bba1dc",
+      "image": "pet-2d/wardrobe/icons/flower-headband.png",
+      "layer": "pet-2d/wardrobe/flower-headband.webp",
+      "box": {
+        "left": 193,
+        "top": 22,
+        "width": 160,
+        "height": 112
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "mint-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Round mint glasses",
+        "id": "Kacamata mint"
+      },
+      "coins": 10,
+      "color": "#79cbb3",
+      "image": "pet-2d/wardrobe/icons/mint-glasses.png",
+      "layer": "pet-2d/wardrobe/mint-glasses.webp",
+      "box": {
+        "left": 130,
+        "top": 116,
+        "width": 270,
+        "height": 115
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "rose-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Rose glasses",
+        "id": "Kacamata merah muda"
+      },
+      "coins": 10,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/rose-glasses.png",
+      "layer": "pet-2d/wardrobe/rose-glasses.webp",
+      "box": {
+        "left": 124,
+        "top": 113,
+        "width": 278,
+        "height": 122
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "amber-goggles",
+      "slot": "face",
+      "name": {
+        "en": "Explorer goggles",
+        "id": "Kacamata penjelajah"
+      },
+      "coins": 10,
+      "color": "#c4a174",
+      "image": "pet-2d/wardrobe/icons/amber-goggles.png",
+      "layer": "pet-2d/wardrobe/amber-goggles.webp",
+      "box": {
+        "left": 180,
+        "top": 129,
+        "width": 228,
+        "height": 93
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "blue-glasses",
+      "slot": "face",
+      "name": {
+        "en": "Blue glasses",
+        "id": "Kacamata biru"
+      },
+      "coins": 10,
+      "color": "#70b9ee",
+      "image": "pet-2d/wardrobe/icons/blue-glasses.png",
+      "layer": "pet-2d/wardrobe/blue-glasses.webp",
+      "box": {
+        "left": 170,
+        "top": 76,
+        "width": 266,
+        "height": 174
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "ochre-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "Adventure backpack",
+        "id": "Ransel penjelajah"
+      },
+      "coins": 15,
+      "color": "#c4a174",
+      "image": "pet-2d/wardrobe/icons/ochre-backpack.png",
+      "layer": "pet-2d/wardrobe/ochre-backpack.webp",
+      "box": {
+        "left": 50,
+        "top": 460,
+        "width": 142,
+        "height": 146
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "coral-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "School backpack",
+        "id": "Ransel sekolah"
+      },
+      "coins": 10,
+      "color": "#ed8672",
+      "image": "pet-2d/wardrobe/icons/coral-backpack.png",
+      "layer": "pet-2d/wardrobe/coral-backpack.webp",
+      "box": {
+        "left": 50,
+        "top": 459,
+        "width": 142,
+        "height": 148
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "pink-backpack",
+      "slot": "bag",
+      "name": {
+        "en": "Rose backpack",
+        "id": "Ransel merah muda"
+      },
+      "coins": 10,
+      "color": "#ef9eaf",
+      "image": "pet-2d/wardrobe/icons/pink-backpack.png",
+      "layer": "pet-2d/wardrobe/pink-backpack.webp",
+      "box": {
+        "left": 50,
+        "top": 453,
+        "width": 142,
+        "height": 159
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "leaf-satchel",
+      "slot": "bag",
+      "name": {
+        "en": "Leaf satchel",
+        "id": "Tas daun"
+      },
+      "coins": 15,
+      "color": "#92bf8c",
+      "image": "pet-2d/wardrobe/icons/leaf-satchel.png",
+      "layer": "pet-2d/wardrobe/leaf-satchel.webp",
+      "box": {
+        "left": 50,
+        "top": 456,
+        "width": 142,
+        "height": 154
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "star-bag",
+      "slot": "bag",
+      "name": {
+        "en": "Star bag",
+        "id": "Tas bintang"
+      },
+      "coins": 15,
+      "color": "#bba1dc",
+      "image": "pet-2d/wardrobe/icons/star-bag.png",
+      "layer": "pet-2d/wardrobe/star-bag.webp",
+      "box": {
+        "left": 50,
+        "top": 455,
+        "width": 142,
+        "height": 156
+      },
+      "assetStatus": "illustrated-2d"
+    },
+    {
+      "id": "apple-charm",
+      "slot": "bag-charm",
+      "name": {
+        "en": "Apple charm",
+        "id": "Gantungan apel"
+      },
+      "coins": 5,
+      "color": "#ed8672",
+      "image": "pet-2d/wardrobe/icons/apple-charm.png",
+      "layer": "pet-2d/wardrobe/apple-charm.webp",
+      "box": {
+        "left": 88,
+        "top": 531,
+        "width": 42,
+        "height": 47
+      },
+      "assetStatus": "illustrated-2d"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# World and content expansion —30October2026
+
+## Implemented
+
+Seven contextual picture-vocabulary activities now available: Market(existingextended),School(book/drink/snack),Garden(sprout/watering/sunlight),Home(drink/sharedbook/night),Kitchen(washapple/cup/fishwithadultcooking),Park(picnic),Clinic(comfortteddy/watercup/quietstory). Eachhas3orderedrequests,hear/help/retry/completion/replay/exit,andper-profile/per-languagepracticeevidence. Thesearecontextualactivitiesusingasharedmatchingmechanic,notsevenuniquesimulationengines. Zoo,Farm,FireStation,Workshop,Transportretainexistingmissionswithoutnewquest.
+
+Fourgeneratedillustrations:book,sprout(seedassetname),leaf,teddy. Exactprompts design/WORLD-ACTIVITY-ART-PROMPTS.md;PNGmastersandWebPruntime prototype/assets/words. TotalnewWebPs118820bytes. Nochildphotosorvoiceuploads.
+
+Literacystarterdefinitions82→143 across8enginesand2languages:
+-Transform6→12perlanguage,eachpairverifiedchangesexactlyonegrapheme.
+-Sentencebuilding12→36perlanguage,3contextualsentences/world (drawnfromexistingoriginalstories,not72newstories).
+-Englishsupportedblending3→4shortwords;Indonesian3unchangedbecauseotherexistingwordsarelonger. Adultphonememodelingstillrequired.
+-Otherbanksunchanged.3independentrounds/sessionretained. Stabletext-basedsentenceIDsavoidoldordinalIDsmappingtodifferentworldsafterinsertion.
+
+## Review corrections
+
+-Variedcorrectanswerpositionsacross3steps;oldrotationaccidentallykepttargetfirst.
+-Cuprequestslanguagesaycupforwater/watering,notclaimemptycupimageiswater.
+-Nonmarketquestsusecontextualtitle/action/replaylabel;parentrecentlistusesworldtitle.
+-Plantandteddycompletionrewardbounded150px;dialogcontentscrollssoactionsremainreachable.
+
+## Verification
+
+79JS tests passed,includingallbankroundcompletionrules,new12transformpairs/languageand36sentences/language.
+14worldplaythroughs(7×2languages),42steps,wrong/help/listen/complete/replay/earlyexit,validimagesandvaryinganswerpositions;56screenshotsat320x640 inartifacts/world-expansion.
+Deep55screenregression:8bilingualpilotengines,spelling,upper/lowerandcorehome/collectionpassed. Thisdoesnotmeanall143definitionswereplayedthroughbrowser;modeltestscoverallroundrules.
+
+## Remaining
+
+NeedfluentEN/IDaudio,educatorreview,physicalAndroid/toddlerQA;remaining5worldsneedmoreinteractiveactivities;someSoundDetectivecueslackpictures. Contenthasmorevariationbutdoesnotconstitutevalidatedadaptivecurriculumor9/10usability. NoAPKbuilt,nocloudprogressadded.

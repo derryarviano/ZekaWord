@@ -1,0 +1,53 @@
+name: woph
+services:
+  api:
+    image: woph-account:${WOPH_IMAGE_TAG:?Set an immutable source version or commit tag}
+    build:
+      context: ../..
+      dockerfile: deploy/biznet/Dockerfile
+      args:
+        WOPH_AUDIO_PROFILE: ${WOPH_AUDIO_PROFILE:-full}
+    restart: unless-stopped
+    env_file: ./runtime.env
+    environment:
+      WOPH_ENV: production
+      WOPH_DATA_REGION: ID
+      WOPH_BILLING: disabled
+      WOPH_DB: /data/woph.sqlite3
+      WOPH_MEDIA: /data/audio
+      WOPH_BACKUP_KEY_FILE: /run/secrets/backup_key
+      WOPH_SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+      WOPH_TRUSTED_PROXIES: 172.31.240.1
+    ports: ["127.0.0.1:4480:4180"]
+    volumes: ["family-data:/data"]
+    networks: [private]
+    secrets: [backup_key, smtp_password]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4180/api/health', timeout=4)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+secrets:
+  backup_key:
+    file: ${WOPH_BACKUP_SECRET_FILE:?Set separate WOPH backup key file}
+  smtp_password:
+    file: ${WOPH_SMTP_SECRET_FILE:?Set WOPH SMTP secret file}
+volumes:
+  family-data:
+networks:
+  private:
+    ipam:
+      config:
+        - subnet: 172.31.240.0/28
+          gateway: 172.31.240.1

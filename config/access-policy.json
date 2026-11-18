@@ -1,0 +1,40 @@
+{
+  "freeGroups": {
+    "sounds": [
+      "uppercase",
+      "lowercase",
+      "twins"
+    ],
+    "words": [
+      "syllable-read",
+      "spelling",
+      "reader"
+    ],
+    "hands": [
+      "tracing",
+      "speech",
+      "shapes"
+    ]
+  },
+  "freeWorlds": [
+    "home",
+    "market",
+    "school"
+  ],
+  "freeFeatures": [
+    "my-pet",
+    "speaking-path",
+    "all-worlds",
+    "store",
+    "wardrobe",
+    "collection",
+    "letters"
+  ],
+  "premiumPetFeatures": [
+    "pet-brush",
+    "store-buy",
+    "pet-equip"
+  ],
+  "maxProfiles": 3,
+  "minimumPasswordLength": 8
+}

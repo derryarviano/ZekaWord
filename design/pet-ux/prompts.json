@@ -1,0 +1,40 @@
+{
+  "tool": "built-in imagegen",
+  "items": [
+    {
+      "id": "carrot",
+      "prompt": "A single cheerful fresh orange carrot with lush green leafy top, gently rounded plump form, resting diagonally on a small cream plate. Preschool pet-feeding app action icon. Premium soft hand-painted 2D illustration with convincing rounded volume, warm upper-left lighting, gentle shadows, bright orange and green, very clear silhouette. No text, no numbers, no character, no background, no frame. Genuine transparent alpha, 12% empty padding and no cropped leaves.",
+      "transparent": true
+    },
+    {
+      "id": "greens",
+      "prompt": "A single appetizing little shallow cream ceramic bowl of fresh bright green lettuce leaves, clearly recognizable food for a pet hamster. Preschool app action icon, premium soft hand-painted 2D illustration with rounded believable volume, warm upper-left lighting and gentle contact shadows, colorful inviting mint and lime greens. Front three-quarter view, large simple silhouette, no text, no numbers, no character, no scene, no decorative sparkles or border. Truly transparent alpha background, entire item visible with generous 12% padding.",
+      "transparent": true
+    },
+    {
+      "id": "wake",
+      "prompt": "A cheerful warm golden rising sun with a simple friendly smiling face and soft rounded rays peeking above a mint-green plush pet cushion. Clearly communicates waking up for a preschool pet-care action button. Premium softly shaded hand-painted 2D illustration with believable rounded volume, bright inviting warm yellow and mint palette. One clear icon composition, no text or letters, no clock or scene or border. Genuine transparent alpha background and 12% padding.",
+      "transparent": true
+    },
+    {
+      "id": "cozy-room",
+      "prompt": "Background plate ONLY for a preschool hamster pet-care game. Warm cozy small pet playroom with cream softly curved walls, a low round window and soft morning light from upper left, peach wooden floor. A tiny lavender floor cushion at far left and a small low bookshelf far right, rounded safe shapes. Large uncluttered OPEN CENTER, no furniture behind the central pet, no characters, no hamster, no animals, no text or UI. Floor begins halfway down image and extends to bottom; a very subtle soft contact shadow at center bottom 88% height where a hamster will stand. Premium warm hand-painted 2D illustration with believable soft depth and material texture, not vector flat, not harsh photorealism, calm readable saturated pastels. Landscape 3:2, composed safely for center crops to square/portrait, all essential area central, decorations peripheral.",
+      "transparent": false
+    },
+    {
+      "id": "sunny-garden",
+      "prompt": "Background plate ONLY for a preschool pet-care game: inviting sunny little garden viewed from low pet eye level. Soft green lawn foreground, blue sky, warm upper-left morning light, softly blurred round bushes and tiny pastel flowers confined to outer left/right corners. A small cream stepping-stone clearing is OPEN in the center, ground spans bottom half, stable soft central contact shadow at 88% image height. No hamster, no animals, no people, no text, no UI, no large foreground plants. Premium soft hand-painted 2D illustration with rounded volume and believable gentle depth, colorful but calm, same warm storybook rendering as an adorable realistic illustrated pet. Landscape 3:2, safe center crop for portrait card. Clear uncluttered center.",
+      "transparent": false
+    },
+    {
+      "id": "sleep",
+      "prompt": "A cozy little lavender pet cushion nest with a soft cream blanket gently folded on it, a small warm gold crescent moon resting visually above the cushion. Clearly communicates going to sleep in a preschool pet-care app. Premium softly shaded hand-painted 2D illustration, plush rounded volume, warm lighting, appealing purple cream and golden palette. ONE icon composition, no hamster, no words, no letters including Z, no scenery, no border. Genuine transparent background with 12% padding.",
+      "transparent": true
+    },
+    {
+      "id": "picnic-park",
+      "prompt": "Background plate ONLY for a preschool hamster game: peaceful park nook under a broad soft leafy tree canopy. Warm sun from upper left, light aqua sky through leaves, cream-and-peach small picnic mat at ground center extending to bottom, green grass around edges. A small basket with an apple at far right and a few tiny flowers far left. OPEN uncluttered center ready to place a full-body hamster, no animal or person or character, no text, no UI. Ground occupies lower half with soft central contact shadow at 88% height. Premium warm hand-painted 2D illustration with believable soft volume and textile texture, appealing saturated pastel accents, calm simple background. Landscape 3:2, safe center crop to square/portrait. No busy patterns behind the pet.",
+      "transparent": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+**
+!backend/
+!backend/**
+!app/
+!app/**
+!prototype/
+!prototype/**
+!scripts/
+!scripts/release_audio.py
+!design/
+!design/characters/
+!design/characters/**
+backend/data/**
+backend/tests/**
+**/__pycache__/**
+**/*.pyc
+prototype/tests/**
+prototype/*review*.html
+prototype/research/**
+prototype/assets/wardrobe/models/**
+prototype/assets/vendor/model-viewer*
+
+
+# Environment configuration is supplied at runtime, never in the image.
+**/.[eE][nN][vV]
+**/.[eE][nN][vV].*
+**/*.[eE][nN][vV]

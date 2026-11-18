@@ -1,0 +1,9 @@
+[Unit]
+Description=WOPH parent-only consent follow-up notices
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec woph-api-1 python backend/send_consent_notices.py
+TimeoutStartSec=600
+Nice=10

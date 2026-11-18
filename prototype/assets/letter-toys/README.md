@@ -1,0 +1,1 @@
+Original WOPH vector toy letters. Hand-drawn rounded paths with coloured depth and highlights; no font or raster dependency. Lowercase a is single-storey. Unicode filenames avoid Windows case collisions.
