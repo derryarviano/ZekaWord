@@ -55,3 +55,6 @@ tmp/
 *.tar
 *.tar.gz
 *.7z
+
+/release/
+/prompt.txt

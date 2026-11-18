@@ -250,6 +250,10 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public void purchase(String productId,String obfuscatedAccountId){runOnUiThread(()->{if(billing!=null)billing.purchase(productId,obfuscatedAccountId);else billingDisabled();});}
 
+        @JavascriptInterface public void subscriptionCatalog(String productId){runOnUiThread(()->{if(billing!=null)billing.catalog(productId);else billingDisabled();});}
+
+        @JavascriptInterface public void purchasePlan(String productId,String basePlanId,String offerToken,String accountHash){runOnUiThread(()->{if(billing!=null)billing.purchasePlan(productId,basePlanId,offerToken,accountHash);else billingDisabled();});}
+
         @JavascriptInterface public void restorePurchases(){runOnUiThread(()->{if(billing!=null)billing.restore();else billingDisabled();});}
 
         @JavascriptInterface public void acknowledgePurchase(String token){runOnUiThread(()->{if(billing!=null)billing.acknowledge(token);});}

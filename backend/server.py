@@ -823,7 +823,16 @@ class Handler(SimpleHTTPRequestHandler):
 
             if owner and owner['account_id']!=a['id']:raise APIError(403,'Purchase already linked')
 
-            db.execute('INSERT OR REPLACE INTO entitlements VALUES(?,?,?,?,?)',(a['id'],'google',state,expires,token_hash));return self.json({'premium':entitled(db,a['id'])})
+            db.execute('''INSERT INTO entitlements VALUES(?,?,?,?,?)
+                ON CONFLICT(account_id) DO UPDATE SET
+                    provider=excluded.provider,state=excluded.state,expires=excluded.expires,token_hash=excluded.token_hash
+                WHERE entitlements.token_hash=excluded.token_hash
+                    OR entitlements.provider!='google'
+                    OR entitlements.state NOT IN ('active','canceled','grace')
+                    OR entitlements.expires<=?
+                    OR excluded.expires>=entitlements.expires''',
+                (a['id'],'google',state,expires,token_hash,time.time()))
+            return self.json({'premium':entitled(db,a['id'])})
 
         if path.startswith('/api/admin/'):
 

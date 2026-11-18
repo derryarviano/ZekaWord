@@ -75,6 +75,7 @@ function continueFromFamilyOffer(){
 }
 
 function familyOffer(){
+ if(billingSupported())return `<section class="family-entry-offer" aria-labelledby="family-entry-title"><header class="family-entry-header"><img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48"><span>${ui('Untuk orang tua','For parents')}</span></header><h1 id="family-entry-title" tabindex="-1">${ui('Jelajahi WOPH Family','Explore WOPH Family')}</h1><p>${ui('Lihat paket keluarga, harga lokal dan penawaran trial yang tersedia melalui Google Play di area orang tua.','Review family plans, local prices and eligible Google Play trial offers in the parent area.')}</p>${button('family-offer-plans',ui('Lihat paket keluarga','View family plans'))}${button('family-offer-continue',ui('Lanjut dengan Gratis','Continue with Free'),'secondary')}</section>`;
  const [monthly,...otherPlans]=window.WophPremiumAccess.plans;
  const price=plan=>'Rp'+new Intl.NumberFormat('id-ID').format(plan.priceIDR);
  return `<section class="family-entry-offer" aria-labelledby="family-entry-title">
@@ -229,11 +230,46 @@ function testerAccessPanel(){
  if(!state.me.testerAccessEnabled||state.me.premium)return '';
  return `<section class="panel"><h2>${ui('Akses penguji','Tester access')}</h2><p>${ui('Gunakan kode undangan untuk membuka Premium selama pengujian.','Use an invitation code to unlock Premium during the test.')}</p><form id="tester-access-form"><label>${ui('Kode undangan','Invitation code')}<input name="code" type="text" autocapitalize="none" spellcheck="false" autocomplete="off" required maxlength="24"></label><button class="primary" type="submit">${ui('Aktifkan akses','Activate access')}</button><p role="status"></p></form></section>`;
 }
-function parents(){const p=state.profile;const runs=state.progress?.runs||[];const completedRuns=runs.filter(r=>r.status==='completed');return `<section class="parent-shell"><div class="section-heading"><h1>${ui('Untuk orang tua','For Parents')}</h1>${button('home',ui('Kembali','Back'),'secondary','arrow-left')}</div><p>${esc(state.me.email)}</p>${testerAccessPanel()}<div class="panel"><h2>${ui('Profil keluarga','Family Profiles')}</h2><div class="profiles">${state.me.profiles.map(x=>`<button class="profile-chip" data-parent-profile="${x.id}" aria-pressed="${p?.id===x.id}">${esc(x.nickname)}</button>`).join('')}</div>${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'secondary'):`<p>${ui('Maksimal 3 profil anak per akun.','Up to 3 child profiles per account.')}</p>`}</div>${p?`${button('review-child-setup',ui('Tinjau persiapan anak','Review child setup'),'secondary')}<div class="parent-child-heading"><small>${ui('CATATAN UNTUK','NOTEBOOK FOR')}</small><h2>${esc(p.nickname)}</h2></div>`:''}${p?WophDiscovery.reportMarkup({profileId:'profile:'+p.id,language:p.settings.language}):''}<details class="panel parent-details"><summary>${ui('Backup & pindah perangkat','Backup & change devices')}</summary><div id="account-backup-panel"></div></details>${window.WophAudio?.piperMarkup((p?.settings.uiLanguage||'en')==='en')||''}${p?`<div class="parent-grid"><details class="panel parent-details"><summary>${ui('Pengaturan anak','Child settings')}</summary><h2>${esc(p.nickname)}</h2><form id="settings-form"><label>${ui('Nama panggilan anak','Child nickname')}<input name="nickname" value="${esc(p.nickname)}" maxlength="30" required autocomplete="off"></label><label>${ui('Bahasa sesi bermain','Session language')}<select name="language"><option value="id" ${p.settings.language==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.language==='en'?'selected':''}>English</option></select></label><label>${ui('Bahasa antarmuka','Interface language')}<select name="uiLanguage"><option value="id" ${p.settings.uiLanguage==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.uiLanguage==='en'?'selected':''}>English</option></select></label><label>${ui('Pengingat istirahat (menit)','Break reminder (minutes)')}<input type="number" name="minutes" min="5" max="60" value="${p.settings.minutes}"></label><label><span>${ui('Aktivitas mikrofon','Microphone activities')}</span><select name="microphone"><option value="false" ${!p.settings.microphone?'selected':''}>${ui('Nonaktif — gunakan gambar','Off — use pictures')}</option><option value="true" ${p.settings.microphone?'selected':''}>${ui('Izinkan pengenalan di perangkat','Allow on-device recognition')}</option></select></label><button class="primary" type="submit">${ui('Simpan','Save')}</button></form><p class="dev-note">${ui('Izin Android diminta saat mikrofon pertama dipakai. Suara anak tidak dikirim ke backend.','Android permission is requested when the microphone is first used. Child audio is not sent to the backend.')}</p></details><details class="panel parent-details"><summary>${ui('Riwayat misi lama','Earlier mission history')}</summary><div class="stats"><div class="stat"><strong>${completedRuns.length}</strong>${ui('misi selesai','missions completed')}</div><div class="stat"><strong>${new Set(completedRuns.map(r=>r.mission_id)).size}</strong>${ui('misi berbeda dicoba','different missions tried')}</div></div><p>${ui('Penyelesaian aktivitas bukan bukti penguasaan kemampuan atau ketepatan pelafalan.','Completing activities is not proof of skill mastery or accurate pronunciation.')}</p><ul class="report-list">${runs.slice(0,15).map(r=>`<li>${esc(r.mission_id)} · ${r.status==='completed'?ui('selesai','completed'):ui('dilanjutkan nanti','in progress')} · ${r.step} ${ui('aktivitas','activities')}</li>`).join('')}</ul></details></div>`:''}${window.WophPremiumAccess?.markup({premium:state.me.premium,expires:state.me.premiumUntil||0,language:state.profile?.settings.uiLanguage||'en'})||''}<section class="panel"><h2>${ui('Privasi & akun','Privacy & Account')}</h2>${button('parent-privacy',ui('Persetujuan & data anak','Child-data consent'),'secondary')}<p>${ui('Dikembangkan dan data dikelola oleh Zeka Edu Studio. Diterbitkan oleh Don Yaku Studio.','Developed and data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p><a href="mailto:admin@zeka.co.id">admin@zeka.co.id</a><br><a href="/privacy.html">${ui('Kebijakan privasi','Privacy policy')}</a><div class="game-actions">${p?button('delete-profile',ui('Hapus profil ini','Delete this profile'),'quiet'):''}${button('delete-account',ui('Hapus akun keluarga','Delete family account'),'quiet')}${button('logout',ui('Keluar akun','Sign out'),'secondary')}</div></section></section>`}
+function billingState(){
+ if(state.billing?.accountId!==state.me.id)state.billing={accountId:state.me.id,offers:[],loaded:false,loading:false,busy:false,message:'',selectedToken:''};
+ return state.billing;
+}
+
+function billingSupported(){
+ return state.me?.billingMode==='google'&&typeof window.AndroidWoph?.subscriptionCatalog==='function'&&typeof window.AndroidWoph?.purchasePlan==='function';
+}
+
+function refreshBillingPanel(){
+ const host=document.querySelector('#google-billing-panel');
+ if(!host||!billingSupported())return;
+ host.innerHTML=WophPremiumAccess.checkoutMarkup({...billingState(),premium:state.me.premium,expires:state.me.premiumUntil||0,language:state.profile?.settings.uiLanguage||state.onboard.uiLanguage});
+}
+
+function requestBillingCatalog(){
+ if(!billingSupported())return;
+ const billing=billingState();
+ if(billing.loading||billing.busy)return;
+ billing.loading=true;
+ billing.message='';
+ refreshBillingPanel();
+ clearTimeout(state.billingCatalogTimer);
+ state.billingCatalogTimer=setTimeout(()=>{
+  billing.loading=false;
+  billing.message=ui('Google Play belum merespons. Muat ulang penawaran.','Google Play has not responded. Reload the offers.');
+  refreshBillingPanel();
+ },15000);
+ window.AndroidWoph.subscriptionCatalog(WophPremiumAccess.productId);
+}
+
+root.addEventListener('change',event=>{
+ if(event.target.name==='billing-offer')billingState().selectedToken=event.target.value;
+});
+
+function parents(){const p=state.profile;const runs=state.progress?.runs||[];const completedRuns=runs.filter(r=>r.status==='completed');return `<section class="parent-shell"><div class="section-heading"><h1>${ui('Untuk orang tua','For Parents')}</h1>${button('home',ui('Kembali','Back'),'secondary','arrow-left')}</div><p>${esc(state.me.email)}</p>${testerAccessPanel()}<div class="panel"><h2>${ui('Profil keluarga','Family Profiles')}</h2><div class="profiles">${state.me.profiles.map(x=>`<button class="profile-chip" data-parent-profile="${x.id}" aria-pressed="${p?.id===x.id}">${esc(x.nickname)}</button>`).join('')}</div>${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'secondary'):`<p>${ui('Maksimal 3 profil anak per akun.','Up to 3 child profiles per account.')}</p>`}</div>${p?`${button('review-child-setup',ui('Tinjau persiapan anak','Review child setup'),'secondary')}<div class="parent-child-heading"><small>${ui('CATATAN UNTUK','NOTEBOOK FOR')}</small><h2>${esc(p.nickname)}</h2></div>`:''}${p?WophDiscovery.reportMarkup({profileId:'profile:'+p.id,language:p.settings.language}):''}<details class="panel parent-details"><summary>${ui('Backup & pindah perangkat','Backup & change devices')}</summary><div id="account-backup-panel"></div></details>${window.WophAudio?.piperMarkup((p?.settings.uiLanguage||'en')==='en')||''}${p?`<div class="parent-grid"><details class="panel parent-details"><summary>${ui('Pengaturan anak','Child settings')}</summary><h2>${esc(p.nickname)}</h2><form id="settings-form"><label>${ui('Nama panggilan anak','Child nickname')}<input name="nickname" value="${esc(p.nickname)}" maxlength="30" required autocomplete="off"></label><label>${ui('Bahasa sesi bermain','Session language')}<select name="language"><option value="id" ${p.settings.language==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.language==='en'?'selected':''}>English</option></select></label><label>${ui('Bahasa antarmuka','Interface language')}<select name="uiLanguage"><option value="id" ${p.settings.uiLanguage==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${p.settings.uiLanguage==='en'?'selected':''}>English</option></select></label><label>${ui('Pengingat istirahat (menit)','Break reminder (minutes)')}<input type="number" name="minutes" min="5" max="60" value="${p.settings.minutes}"></label><label><span>${ui('Aktivitas mikrofon','Microphone activities')}</span><select name="microphone"><option value="false" ${!p.settings.microphone?'selected':''}>${ui('Nonaktif — gunakan gambar','Off — use pictures')}</option><option value="true" ${p.settings.microphone?'selected':''}>${ui('Izinkan pengenalan di perangkat','Allow on-device recognition')}</option></select></label><button class="primary" type="submit">${ui('Simpan','Save')}</button></form><p class="dev-note">${ui('Izin Android diminta saat mikrofon pertama dipakai. Suara anak tidak dikirim ke backend.','Android permission is requested when the microphone is first used. Child audio is not sent to the backend.')}</p></details><details class="panel parent-details"><summary>${ui('Riwayat misi lama','Earlier mission history')}</summary><div class="stats"><div class="stat"><strong>${completedRuns.length}</strong>${ui('misi selesai','missions completed')}</div><div class="stat"><strong>${new Set(completedRuns.map(r=>r.mission_id)).size}</strong>${ui('misi berbeda dicoba','different missions tried')}</div></div><p>${ui('Penyelesaian aktivitas bukan bukti penguasaan kemampuan atau ketepatan pelafalan.','Completing activities is not proof of skill mastery or accurate pronunciation.')}</p><ul class="report-list">${runs.slice(0,15).map(r=>`<li>${esc(r.mission_id)} · ${r.status==='completed'?ui('selesai','completed'):ui('dilanjutkan nanti','in progress')} · ${r.step} ${ui('aktivitas','activities')}</li>`).join('')}</ul></details></div>`:''}${billingSupported()?'<section class="panel" id="google-billing-panel"></section>':window.WophPremiumAccess?.markup({premium:state.me.premium,expires:state.me.premiumUntil||0,language:state.profile?.settings.uiLanguage||'en'})||''}<section class="panel"><h2>${ui('Privasi & akun','Privacy & Account')}</h2>${button('parent-privacy',ui('Persetujuan & data anak','Child-data consent'),'secondary')}<p>${ui('Dikembangkan dan data dikelola oleh Zeka Edu Studio. Diterbitkan oleh Don Yaku Studio.','Developed and data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p><a href="mailto:admin@zeka.co.id">admin@zeka.co.id</a><br><a href="/privacy.html">${ui('Kebijakan privasi','Privacy policy')}</a><div class="game-actions">${p?button('delete-profile',ui('Hapus profil ini','Delete this profile'),'quiet'):''}${button('delete-account',ui('Hapus akun keluarga','Delete family account'),'quiet')}${button('logout',ui('Keluar akun','Sign out'),'secondary')}</div></section></section>`}
 
 function breakScreen(){return `<section class="break-screen"><div>${char('lumi')}<h1>${t('Saatnya istirahat kecil','Time for a little break')}</h1><p>${t('Berdiri, regangkan badan, dan sapa orang di dekatmu. Progresmu tersimpan.','Stand up, stretch, and say hello to someone nearby. Your progress is saved.')}</p>${button('parents',t('Untuk orang tua','For parents'),'primary','lock-key')}</div></section>`}
 
-function render(){if(state.screen==='welcome'){WophWelcome.mount(root,{assetBase:'/assets/',uiLanguage:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,initial:state.setupProfileId?{...state.profile.settings,nickname:state.profile.nickname,age:state.profile.settings.ageBand==='2-3'?'3':state.profile.settings.ageBand==='3-4'?'4':state.profile.settings.ageBand==='4-5'?'5':'7+'}:null,skipAccount:Boolean(state.me),onComplete:async preferences=>{if(state.setupProfileId){try{await api('settings',{profileId:state.setupProfileId,...preferences});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.setupProfileId);state.setupProfileId=null;setScreen('parents')}catch(e){toast(e.message)}return}Object.assign(state.onboard,preferences);state.pendingWelcome=true;sessionStorage.setItem('woph-pending-welcome',JSON.stringify(preferences));state.authMode=preferences.authMode||'register';state.authStep=0;setScreen(state.me?'confirmProfile':'auth')},onSignIn:()=>{if(state.me){state.setupProfileId=null;setScreen('profiles');return}state.authMode='login';state.authStep=0;setScreen('auth')}});return}root.onclick=null;root.innerHTML=({auth,verifyEmail,parentConsent,confirmProfile,onboard,profiles,familyOffer,home,map,path:pathScreen,intro,game,reward,decorate:decoration,parents,break:breakScreen})[state.screen]();if(state.screen==='parents')window.WophBackupPanel?.mount(document.querySelector('#account-backup-panel'),{api,account:state.me,language:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,refresh:()=>{state.me.backupAvailable=true}});document.documentElement.lang=state.screen==='parentConsent'?(state.consentLanguage||state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en'):['home','map','path','game','intro','reward','decorate','break'].includes(state.screen)?language():(state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en');if(state.screen==='familyOffer'){document.documentElement.lang=ui('id','en');root.querySelector('#family-entry-title').focus({preventScroll:true})}if(state.screen==='game')initializeGame();if(state.screen==='intro')playText(currentWord().word,currentWord().audioWord);if(state.screen==='decorate')initializeDecoration();}
+function render(){if(state.screen==='welcome'){WophWelcome.mount(root,{assetBase:'/assets/',uiLanguage:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,initial:state.setupProfileId?{...state.profile.settings,nickname:state.profile.nickname,age:state.profile.settings.ageBand==='2-3'?'3':state.profile.settings.ageBand==='3-4'?'4':state.profile.settings.ageBand==='4-5'?'5':'7+'}:null,skipAccount:Boolean(state.me),onComplete:async preferences=>{if(state.setupProfileId){try{await api('settings',{profileId:state.setupProfileId,...preferences});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.setupProfileId);state.setupProfileId=null;setScreen('parents')}catch(e){toast(e.message)}return}Object.assign(state.onboard,preferences);state.pendingWelcome=true;sessionStorage.setItem('woph-pending-welcome',JSON.stringify(preferences));state.authMode=preferences.authMode||'register';state.authStep=0;setScreen(state.me?'confirmProfile':'auth')},onSignIn:()=>{if(state.me){state.setupProfileId=null;setScreen('profiles');return}state.authMode='login';state.authStep=0;setScreen('auth')}});return}root.onclick=null;root.innerHTML=({auth,verifyEmail,parentConsent,confirmProfile,onboard,profiles,familyOffer,home,map,path:pathScreen,intro,game,reward,decorate:decoration,parents,break:breakScreen})[state.screen]();if(state.screen==='parents')window.WophBackupPanel?.mount(document.querySelector('#account-backup-panel'),{api,account:state.me,language:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,refresh:()=>{state.me.backupAvailable=true}});document.documentElement.lang=state.screen==='parentConsent'?(state.consentLanguage||state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en'):['home','map','path','game','intro','reward','decorate','break'].includes(state.screen)?language():(state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en');if(state.screen==='familyOffer'){document.documentElement.lang=ui('id','en');root.querySelector('#family-entry-title').focus({preventScroll:true})}if(state.screen==='parents'&&billingSupported()){refreshBillingPanel();if(!state.me.premium&&!billingState().loaded)requestBillingCatalog()}if(state.screen==='game')initializeGame();if(state.screen==='intro')playText(currentWord().word,currentWord().audioWord);if(state.screen==='decorate')initializeDecoration();}
 
 function enterChildHome(){state.sessionStarted=Date.now();setScreen('home')}
 
@@ -630,15 +666,34 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
  case'decorate':await refreshProgress();setScreen('decorate');break;
 
+ case'family-offer-plans':await parentGate();break;
+
  case'family-offer-continue':continueFromFamilyOffer();break;
 
  case'close-dialog':dialog.close();break;
+
+ case'billing-refresh':requestBillingCatalog();break;
+
+ case'subscribe-plan':{
+  if(!billingSupported())break;
+  const billing=billingState();
+  if(billing.busy)break;
+  const offer=billing.offers.find(item=>item.offerToken===billing.selectedToken);
+  if(!offer){billing.message=ui('Pilih paket yang ingin digunakan.','Choose the plan you want.');refreshBillingPanel();break}
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.me.id));
+  const binding=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  billing.busy=true;
+  billing.message=ui('Lanjutkan konfirmasi di Google Play.','Continue confirmation in Google Play.');
+  refreshBillingPanel();
+  window.AndroidWoph.purchasePlan(WophPremiumAccess.productId,offer.basePlanId,offer.offerToken,binding);
+  break;
+ }
 
  case'subscribe':{if(!window.AndroidWoph||state.me.billingMode!=='google'){toast('Google Play is not configured.');break}const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.me.id));const binding=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');window.AndroidWoph.purchase(state.content.config.productId,binding);break}
 
  case'manage-subscription':if(window.AndroidWoph)window.AndroidWoph.manageSubscription();else toast(ui('Kelola melalui Google Play di perangkat Android.','Manage through Google Play on Android.'));break;
 
- case'restore':if(window.AndroidWoph&&state.me.billingMode==='google')window.AndroidWoph.restorePurchases();else toast(ui('Pemulihan Google Play belum dikonfigurasi pada build ini.','Google Play restore is not configured in this build.'));break;
+ case'restore':if(window.AndroidWoph&&state.me.billingMode==='google'){if(billingSupported()){const billing=billingState();if(billing.busy)break;billing.busy=true;billing.message=ui('Memeriksa pembelian Google Play…','Checking Google Play purchases…');refreshBillingPanel()}window.AndroidWoph.restorePurchases();}else toast(ui('Pemulihan Google Play belum dikonfigurasi pada build ini.','Google Play restore is not configured in this build.'));break;
 
  case'delete-profile':await deleteData(false);break;case'delete-account':await deleteData(true);break;
 
@@ -654,7 +709,59 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio(
 
 addEventListener('pagehide',closeActivity);
 
-window.wophNativeBilling=async result=>{if(result.error){toast(result.error);return}try{await api('billing/verify',{purchaseToken:result.purchaseToken});state.me=await api('me');if(state.me.premium)window.AndroidWoph?.acknowledgePurchase(result.purchaseToken);render()}catch(e){toast(e.message)}};
+const billingMessages={
+ 'store-unavailable':['Google Play belum tersambung. Coba muat ulang.','Google Play is not connected. Try reloading.'],
+ 'offers-unavailable':['Penawaran belum tersedia. Coba muat ulang.','Offers are unavailable. Try reloading.'],
+ 'product-unavailable':['Paket WOPH belum tersedia di Google Play.','The WOPH plan is not available in Google Play.'],
+ 'choose-offer':['Pilih paket sebelum melanjutkan.','Choose a plan before continuing.'],
+ 'offer-changed':['Penawaran berubah. Muat ulang dan pilih kembali.','The offer changed. Reload and choose again.'],
+ 'purchase-canceled':['Pembelian dibatalkan.','Purchase canceled.'],
+ 'purchase-pending':['Pembayaran masih diproses Google Play. Premium tersedia setelah pembayaran dikonfirmasi.','Google Play is processing the payment. Premium becomes available after payment is confirmed.'],
+ 'purchase-unavailable':['Pembelian belum selesai. Periksa Google Play dan coba kembali.','The purchase did not finish. Check Google Play and try again.'],
+ 'restore-unavailable':['Pemulihan belum berhasil. Coba kembali.','Restore did not finish. Please try again.'],
+ 'restore-empty':['Tidak ada langganan pada akun Google Play ini.','No subscriptions were found on this Google Play account.'],
+ 'acknowledgement-unavailable':['Konfirmasi pembelian belum selesai. Pulihkan pembelian untuk mencoba kembali.','Purchase confirmation did not finish. Restore purchases to retry.']
+};
+
+async function verifyNativePurchase(result,retryParent=true){
+ const billing=billingState();
+ try{
+  await api('billing/verify',{purchaseToken:result.purchaseToken});
+  state.me=await api('me');
+  if(state.me.premium)window.AndroidWoph?.acknowledgePurchase(result.purchaseToken);
+  billing.busy=false;
+  billing.message=state.me.premium?ui('Premium aktif untuk keluarga ini.','Premium is active for this family.'):ui('Status langganan diperbarui.','Subscription status updated.');
+  refreshBillingPanel();
+ }catch(error){
+  billing.busy=false;
+  billing.message=error.message;
+  refreshBillingPanel();
+  if(error.status===403&&retryParent)parentGate(()=>verifyNativePurchase(result,false),ui('Konfirmasi akun untuk menyelesaikan pembelian.','Confirm your account to finish the purchase.'));
+ }
+}
+
+window.wophNativeBilling=async result=>{
+ if(!state.me||!result)return;
+ const billing=billingState();
+ if(result.type==='catalog'){
+  clearTimeout(state.billingCatalogTimer);
+  billing.loading=false;
+  billing.loaded=true;
+  billing.offers=(result.productId===WophPremiumAccess.productId&&Array.isArray(result.offers)?result.offers:[])
+   .filter(offer=>['monthly','six-months','annual'].includes(offer.basePlanId)&&typeof offer.offerToken==='string'&&offer.offerToken&&Array.isArray(offer.phases)&&offer.phases.length);
+  billing.message=billing.offers.length?'':ui('Belum ada penawaran yang tersedia untuk akun ini.','No offers are available for this account yet.');
+  refreshBillingPanel();
+  return;
+ }
+ if(result.purchaseToken){await verifyNativePurchase(result);return}
+ clearTimeout(state.billingCatalogTimer);
+ billing.loading=false;
+ billing.busy=false;
+ const message=billingMessages[result.code];
+ billing.message=message?ui(...message):result.error||ui('Google Play belum dapat menyelesaikan permintaan. Coba kembali.','Google Play could not complete the request. Try again.');
+ if(document.querySelector('#google-billing-panel'))refreshBillingPanel();else toast(billing.message);
+};
+
 
 async function initialize(){
 

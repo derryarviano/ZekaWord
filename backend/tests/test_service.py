@@ -417,6 +417,22 @@ class ServiceTests(unittest.TestCase):
 
         finally:path.unlink(missing_ok=True)
 
+    def test_restore_of_older_token_keeps_newer_active_subscription(self):
+        c,pid=self.family()
+        with server.connect() as db:
+            account=db.execute('SELECT account_id FROM profiles WHERE id=?',(pid,)).fetchone()[0]
+            db.execute('INSERT INTO entitlements VALUES(?,?,?,?,?)',(account,'google','active',time.time()+86400,server.digest('new-token')))
+        with unittest.mock.patch.dict(os.environ,{'WOPH_BILLING':'google'}):
+            with unittest.mock.patch.object(server,'verify_google_subscription',return_value=('expired',time.time()-60)):
+                self.assertEqual(c.request('billing/verify',{'purchaseToken':'old-token'})[0],200)
+                with server.connect() as db:
+                    row=db.execute('SELECT state,token_hash FROM entitlements WHERE account_id=?',(account,)).fetchone()
+                self.assertEqual(row['state'],'active')
+                self.assertEqual(row['token_hash'],server.digest('new-token'))
+                self.assertEqual(c.request('billing/verify',{'purchaseToken':'new-token'})[0],200)
+                with server.connect() as db:
+                    self.assertEqual(db.execute('SELECT state FROM entitlements WHERE account_id=?',(account,)).fetchone()[0],'expired')
+
     def test_environment_files_are_never_public(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

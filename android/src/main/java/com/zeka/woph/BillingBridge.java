@@ -1,35 +1,197 @@
 package com.zeka.woph;
+
 import android.app.Activity;
 import com.android.billingclient.api.*;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.Collections;
+import java.util.List;
 import java.util.function.Consumer;
 
-/** Real BillingClient adapter. Development entitlement simulation lives on the server. */
+/** Google supplies eligible offers and prices. The backend grants account access. */
 public final class BillingBridge implements PurchasesUpdatedListener {
-    private final Activity activity;private final Consumer<JSONObject> callback;private final BillingClient client;private boolean ready=false;
-    public BillingBridge(Activity a,Consumer<JSONObject> c){activity=a;callback=c;client=BillingClient.newBuilder(a).setListener(this).enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()).build();client.startConnection(new BillingClientStateListener(){public void onBillingSetupFinished(BillingResult r){ready=r.getResponseCode()==BillingClient.BillingResponseCode.OK;}public void onBillingServiceDisconnected(){ready=false;}});}
-    private void error(String message){try{JSONObject o=new JSONObject();o.put("error",message);callback.accept(o);}catch(Exception ignored){}}
-    public void purchase(String product,String accountHash){
-        if(!ready){error("Google Play Billing is unavailable. No payment was made.");return;}
-        if(product==null||product.isEmpty()){error("Subscription product is not configured.");return;}
-        QueryProductDetailsParams.Product p=QueryProductDetailsParams.Product.newBuilder().setProductId(product).setProductType(BillingClient.ProductType.SUBS).build();
-        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(Collections.singletonList(p)).build(),(result,details)->{
-            if(result.getResponseCode()!=BillingClient.BillingResponseCode.OK||details.getProductDetailsList().isEmpty()){error("Subscription details are unavailable.");return;}
-            ProductDetails detail=details.getProductDetailsList().get(0);
-            if(detail.getSubscriptionOfferDetails()==null||detail.getSubscriptionOfferDetails().isEmpty()){error("No eligible subscription offer.");return;}
-            BillingFlowParams.ProductDetailsParams item=BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(detail).setOfferToken(detail.getSubscriptionOfferDetails().get(0).getOfferToken()).build();
-            BillingFlowParams params=BillingFlowParams.newBuilder().setProductDetailsParamsList(Collections.singletonList(item)).setObfuscatedAccountId(accountHash).build();
-            activity.runOnUiThread(()->client.launchBillingFlow(activity,params));
+    private static final String PRODUCT = "woph_family";
+    private final Activity activity;
+    private final Consumer<JSONObject> callback;
+    private final BillingClient client;
+    private boolean ready = false;
+
+    public BillingBridge(Activity activity, Consumer<JSONObject> callback) {
+        this.activity = activity;
+        this.callback = callback;
+        client = BillingClient.newBuilder(activity)
+                .setListener(this)
+                .enablePendingPurchases(PendingPurchasesParams.newBuilder()
+                        .enableOneTimeProducts().build())
+                .build();
+        client.startConnection(new BillingClientStateListener() {
+            public void onBillingSetupFinished(BillingResult result) {
+                ready = result.getResponseCode() == BillingClient.BillingResponseCode.OK;
+            }
+            public void onBillingServiceDisconnected() { ready = false; }
         });
     }
-    public void restore(){if(!ready){error("Google Play Billing is unavailable.");return;}client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build(),(r,purchases)->{if(r.getResponseCode()!=BillingClient.BillingResponseCode.OK){error("Restore failed. Try again later.");return;}if(purchases.isEmpty()){error("No subscriptions found for this Google Play account.");return;}onPurchasesUpdated(r,purchases);});}
-    @Override public void onPurchasesUpdated(BillingResult result,java.util.List<Purchase> purchases){
-        if(result.getResponseCode()==BillingClient.BillingResponseCode.USER_CANCELED){error("Purchase canceled. No access was changed.");return;}
-        if(result.getResponseCode()!=BillingClient.BillingResponseCode.OK){error("Purchase failed. No access was changed.");return;}
-        if(purchases!=null)for(Purchase purchase:purchases){if(purchase.getPurchaseState()!=Purchase.PurchaseState.PURCHASED){error("Purchase pending. Access has not been granted.");continue;}try{JSONObject data=new JSONObject();data.put("purchaseToken",purchase.getPurchaseToken());callback.accept(data);}catch(Exception ignored){}}
+
+    private void status(String type, String code) {
+        try {
+            JSONObject event = new JSONObject();
+            event.put("type", type);
+            event.put("code", code);
+            callback.accept(event);
+        } catch (Exception ignored) { }
     }
+
+    private boolean approvedPlan(String plan) {
+        return "monthly".equals(plan) || "six-months".equals(plan) || "annual".equals(plan);
+    }
+
+    private void query(String product, Consumer<ProductDetails> action) {
+        if (!ready) { status("error", "store-unavailable"); return; }
+        if (!PRODUCT.equals(product)) { status("error", "product-unavailable"); return; }
+        QueryProductDetailsParams.Product item = QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(product).setProductType(BillingClient.ProductType.SUBS).build();
+        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder()
+                .setProductList(Collections.singletonList(item)).build(), (result, response) -> {
+            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK
+                    || response.getProductDetailsList().isEmpty()) {
+                status("error", "offers-unavailable");
+                return;
+            }
+            action.accept(response.getProductDetailsList().get(0));
+        });
+    }
+
+    public void catalog(String product) {
+        query(product, detail -> {
+            try {
+                JSONArray offers = new JSONArray();
+                List<ProductDetails.SubscriptionOfferDetails> available = detail.getSubscriptionOfferDetails();
+                if (available != null) for (ProductDetails.SubscriptionOfferDetails offer : available) {
+                    if (!approvedPlan(offer.getBasePlanId())) continue;
+                    JSONObject row = new JSONObject();
+                    row.put("basePlanId", offer.getBasePlanId());
+                    row.put("offerToken", offer.getOfferToken());
+                    JSONArray phases = new JSONArray();
+                    for (ProductDetails.PricingPhase phase : offer.getPricingPhases().getPricingPhaseList()) {
+                        JSONObject price = new JSONObject();
+                        price.put("formattedPrice", phase.getFormattedPrice());
+                        price.put("billingPeriod", phase.getBillingPeriod());
+                        price.put("billingCycleCount", phase.getBillingCycleCount());
+                        price.put("recurrenceMode", phase.getRecurrenceMode());
+                        phases.put(price);
+                    }
+                    row.put("phases", phases);
+                    offers.put(row);
+                }
+                JSONObject event = new JSONObject();
+                event.put("type", "catalog");
+                event.put("productId", PRODUCT);
+                event.put("offers", offers);
+                callback.accept(event);
+            } catch (Exception ignored) { status("error", "offers-unavailable"); }
+        });
+    }
+
+    public void purchasePlan(String product, String basePlan, String offerToken, String accountHash) {
+        if (!approvedPlan(basePlan) || offerToken == null || offerToken.isEmpty()
+                || accountHash == null || !accountHash.matches("[a-f0-9]{64}")) {
+            status("error", "choose-offer");
+            return;
+        }
+        query(product, detail -> {
+            List<ProductDetails.SubscriptionOfferDetails> offers = detail.getSubscriptionOfferDetails();
+            if (offers != null) for (ProductDetails.SubscriptionOfferDetails offer : offers) {
+                if (basePlan.equals(offer.getBasePlanId()) && offerToken.equals(offer.getOfferToken())) {
+                    launch(detail, offerToken, accountHash);
+                    return;
+                }
+            }
+            status("error", "offer-changed");
+        });
+    }
+
+    /** Older web callers may buy only an unambiguous single offer. */
+    public void purchase(String product, String accountHash) {
+        query(product, detail -> {
+            List<ProductDetails.SubscriptionOfferDetails> offers = detail.getSubscriptionOfferDetails();
+            if (offers == null || offers.size() != 1) {
+                status("error", "choose-offer");
+                return;
+            }
+            ProductDetails.SubscriptionOfferDetails offer = offers.get(0);
+            if (!approvedPlan(offer.getBasePlanId())) {
+                status("error", "choose-offer");
+                return;
+            }
+            purchasePlan(product, offer.getBasePlanId(), offer.getOfferToken(), accountHash);
+        });
+    }
+
+    private void launch(ProductDetails detail, String token, String accountHash) {
+        BillingFlowParams.ProductDetailsParams item = BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(detail).setOfferToken(token).build();
+        BillingFlowParams params = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(Collections.singletonList(item))
+                .setObfuscatedAccountId(accountHash).build();
+        activity.runOnUiThread(() -> {
+            BillingResult result = client.launchBillingFlow(activity, params);
+            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                status("error", "purchase-unavailable");
+            }
+        });
+    }
+
+    public void restore() {
+        if (!ready) { status("error", "store-unavailable"); return; }
+        client.queryPurchasesAsync(QueryPurchasesParams.newBuilder()
+                .setProductType(BillingClient.ProductType.SUBS).build(), (result, purchases) -> {
+            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                status("error", "restore-unavailable");
+            } else if (purchases.isEmpty()) {
+                status("restore-empty", "restore-empty");
+            } else {
+                onPurchasesUpdated(result, purchases);
+            }
+        });
+    }
+
+    @Override public void onPurchasesUpdated(BillingResult result, List<Purchase> purchases) {
+        if (result.getResponseCode() == BillingClient.BillingResponseCode.USER_CANCELED) {
+            status("canceled", "purchase-canceled");
+            return;
+        }
+        if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+            status("error", "purchase-unavailable");
+            return;
+        }
+        if (purchases == null || purchases.isEmpty()) { status("restore-empty", "restore-empty"); return; }
+        boolean matchedProduct = false;
+        for (Purchase purchase : purchases) {
+            if (!purchase.getProducts().contains(PRODUCT)) continue;
+            matchedProduct = true;
+            if (purchase.getPurchaseState() != Purchase.PurchaseState.PURCHASED) {
+                status("pending", "purchase-pending");
+                continue;
+            }
+            try {
+                JSONObject event = new JSONObject();
+                event.put("type", "purchase");
+                event.put("purchaseToken", purchase.getPurchaseToken());
+                callback.accept(event);
+            } catch (Exception ignored) { }
+        }
+        if (!matchedProduct) status("restore-empty", "restore-empty");
+    }
+
     // Called only after the authenticated backend verifies entitlement.
-    public void acknowledge(String token){client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build(),r->{});}
-    public void close(){client.endConnection();}
+    public void acknowledge(String token) {
+        client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(token).build(), result -> {
+            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                status("error", "acknowledgement-unavailable");
+            }
+        });
+    }
+
+    public void close() { client.endConnection(); }
 }

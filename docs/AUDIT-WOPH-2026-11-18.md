@@ -196,3 +196,37 @@ Pengaman baru belum dideploy atau dimasukkan ke paket Android baru pada sesi ini
 Pengalaman aplikasi secara keseluruhan berada sekitar 7,5/10 pada sampel audit. Kesiapan operasional komersial diperkirakan sekitar 6/10 karena pembayaran, pengelolaan versi dan penerimaan perangkat fisik masih menjadi celah. Skor merupakan penilaian auditor, bukan hasil metrik kepuasan yang dikumpulkan dari pengguna.
 
 Prioritas menuju operasi produksi adalah memasukkan sumber yang sudah disaring dari rahasia ke version control, menuntaskan pemilihan paket dan transaksi sandbox, menguji pemulihan akun/progres pada APK, serta mengukur kinerja dan pemulihan koneksi. Audio mengikuti prioritas terakhir yang ditetapkan pengguna.
+
+
+## Perbaikan dari dua skor terendah
+
+### Pengelolaan versi
+
+Snapshot Git pertama b8b66af mencatat 4.910 berkas sumber dan aset. .gitignore diperluas agar folder bukti audit, keluaran, runtime sementara, data SQLite, arsip distribusi serta berkas kredensial tetap lokal. README diperbarui untuk arsitektur dan jalur preview saat ini.
+
+Pemindaian kandidat sumber tidak menemukan pola private key atau token penyedia yang diperiksa. Ini pemeriksaan pola, bukan jaminan bahwa seluruh bentuk rahasia telah terdeteksi. Snapshot belum dikirim ke remote, sehingga backup di luar perangkat belum diselesaikan.
+
+### Alur pembayaran
+
+- Android menyediakan katalog penawaran serta fase harga yang dikembalikan Google Play.
+- Orang tua memilih base plan dan offer token secara eksplisit. Tidak ada pilihan default.
+- Native bridge menanyakan ulang produk dan memvalidasi base plan serta token yang dipilih sebelum membuka konfirmasi Play.
+- Harga, periode gratis yang memenuhi syarat, periode tagihan dan sifat perpanjangan berasal dari fase harga penawaran.
+- Onboarding pada bridge baru mengarahkan peninjauan paket ke area orang tua.
+- Status pending, batal, penawaran berubah, restore kosong dan kegagalan pemulihan memiliki pesan yang dapat ditindaklanjuti.
+- Akun Premium aktif menampilkan pengelolaan dan pemulihan, tanpa formulir pembelian tambahan.
+- Token tetap diverifikasi backend dengan pengikatan akun sebelum pengakuan pembelian.
+- Upsert entitlement dibuat atomik agar pemulihan token Google lama yang kedaluwarsa tidak menimpa token berbeda yang masih aktif dan lebih baru. Pembaruan terhadap token yang sama tetap dapat mencabut status yang sudah tidak aktif.
+- Build Closed Testing tetap mengikuti konfigurasi billing-disabled. Aktivasi layanan Google dan transaksi sungguhan belum dilakukan.
+
+### Verifikasi
+
+- Kompilasi compileDebugJavaWithJavac lulus menggunakan Billing Library lokal.
+- 29 tes layanan, 6 tes kebijakan langganan dan 9 tes akses Premium lulus.
+- Simulasi browser membuktikan pemilihan bulanan benar meski katalog dimulai dengan tahunan, pending tidak memberikan akses, pembatalan dapat dicoba ulang, restore kosong dijelaskan dan pengakuan dipanggil setelah verifikasi server.
+- Panel pembayaran tidak menghasilkan violation pada aturan axe yang diuji; ini bukan sertifikasi seluruh alur.
+- Simulasi menggunakan akun sintetis, bridge tiruan serta respons verifikasi lokal. Belum merupakan transaksi Google Play sandbox.
+
+Bukti lokal berada pada billing-workflow.json, billing-a11y.json dan billing-plans.png dalam artifacts/audit-20261118.
+
+Estimasi penilaian setelah perubahan lokal adalah 6,5/10 untuk pengelolaan versi/rilis dan 6,5/10 untuk implementasi alur pembayaran. Syarat menuju 8/10 tetap memerlukan backup remote yang diperiksa, uji ketiga paket Google Play dengan akun penguji berlisensi, serta uji pemulihan pada APK.
