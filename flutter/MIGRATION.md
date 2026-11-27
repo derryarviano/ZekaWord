@@ -16,3 +16,12 @@ This is an isolated native Dart implementation. The production web/Java release 
 Native parity across every engine; account/verification/consent/reset; cloud restore; local-data import with idempotency; Google purchase/restore/expiry/cancel; accessibility and mobile/tablet screenshots; Android audio and microphone; screen-time limits; full final physical-device run. Flutter migration is not production-ready until these are verified.
 
 Content is exported by `node scripts/export-flutter-content.cjs`. No `.env`, signing key, server credential or JavaScript runtime is part of its asset allowlist.
+
+## Refinement checkpoint — 27 November 2026
+
+- Source and runtime assets live on F:; the original workspace's Flutter directory is a junction to that source.
+- 78 automated checks passed: domain/trace rules, engine opening in both languages, backup, auth focus, responsive layout and visual captures. Engine-opening checks do not prove every end-to-end answer flow.
+- Fourteen widget renders cover seven screens at 412×915 and 1024×768. Eight responsive checks exercise English/Indonesian at text scales 1.0 and 1.6 on 360×780.
+- Fixed language-selector overflow, enlarged text layout on activity cards, undersized spelling glyphs and overly long hamster blinks.
+- Asset export retains 3,613 approved runtime files (~93 MB). Canonical source assets remain intact.
+- No physical Android device is currently attached. Device billing, real audio/microphone, restore/import and upgrade validation remain required before switching the public package to Flutter.

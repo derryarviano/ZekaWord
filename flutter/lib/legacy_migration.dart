@@ -33,8 +33,9 @@ class LegacyMigration {
       store.audio.volume = (music['level'] as num).toDouble().clamp(0.0, 1.0);
       await store.preferences.setDouble('music-volume', store.audio.volume);
     }
-    if (limit['enabled'] is bool)
+    if (limit['enabled'] is bool) {
       await store.preferences.setBool('screen-time-enabled', limit['enabled']);
+    }
     if (limit['elapsed'] is num) {
       for (final p in store.account!['profiles']) {
         await store.preferences.setString(

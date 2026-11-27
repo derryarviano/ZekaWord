@@ -123,10 +123,12 @@ class _LessonState extends State<LessonScreen> {
   String get instruction {
     if ((['letterjourney', 'shapejourney'].contains(q['type']) &&
             letterPhase == 0) ||
-        (q['type'] == 'count' && countTracing))
+        (q['type'] == 'count' && countTracing)) {
       return s.t('Follow the path', 'Ikuti jejak');
-    if (q['type'] == 'letterjourney' && letterPhase == 1)
+    }
+    if (q['type'] == 'letterjourney' && letterPhase == 1) {
       return s.t('Listen to the word', 'Dengarkan katanya');
+    }
     return '${q['question'] ?? ''}';
   }
 
@@ -736,6 +738,12 @@ class _LessonState extends State<LessonScreen> {
                 width: 76,
                 height: 88,
                 child: FilledButton.tonal(
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.all(6),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                  ),
                   onPressed: placed.contains(i) || solved
                       ? null
                       : () {

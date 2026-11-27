@@ -62,3 +62,4 @@ tmp/
 # Local Flutter review output; source and runtime assets remain versioned.
 /flutter/qa/
 /flutter/test/failures/
+/flutter-before-f-*/

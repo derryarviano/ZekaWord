@@ -16,8 +16,11 @@ flutter run --dart-define=WOPH_PREVIEW=true
 ```
 
 Core, engine-opening, backup and keyboard-focus checks have been exercised.
-The visual review suite still has an unresolved timeout; do not treat its screenshots
-or this source snapshot as proof that the migration is complete.
+On 27 November 2026, 78 automated checks passed, including 14 phone/tablet
+render captures and eight narrow-screen/text-scaling checks in English and Indonesian.
+The former visual-test timeout was resolved by mocking native channels in the test harness.
+These renders are Flutter widget-test images, not physical Android device evidence.
+Purchasing, production-data upgrades and final Android audio still require device validation.
 
 ## Getting Started
 

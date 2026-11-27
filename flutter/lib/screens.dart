@@ -356,10 +356,16 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                     sliver: SliverLayoutBuilder(
                       builder: (context, c) => SliverGrid(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: c.crossAxisExtent > 700 ? 5 : 3,
+                          crossAxisCount:
+                              MediaQuery.textScalerOf(context).scale(17) > 22
+                              ? (c.crossAxisExtent > 700 ? 4 : 2)
+                              : (c.crossAxisExtent > 700 ? 5 : 3),
                           mainAxisSpacing: 16,
                           crossAxisSpacing: 12,
-                          childAspectRatio: .76,
+                          childAspectRatio:
+                              MediaQuery.textScalerOf(context).scale(17) > 22
+                              ? .65
+                              : .76,
                         ),
                         delegate: SliverChildBuilderDelegate((context, i) {
                           final id = groups[g][i];

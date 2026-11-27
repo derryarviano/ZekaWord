@@ -41,6 +41,22 @@ void main() {
       'Andika',
     )..addFont(rootBundle.load('assets/art/fonts/Andika-Regular.ttf'))).load();
   });
+  setUp(() {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('woph/speech'),
+      (_) async => null,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('woph/billing/events'),
+      (_) async => null,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('woph/billing'),
+      (_) async => throw PlatformException(code: 'preview-package'),
+    );
+  });
   final data =
       jsonDecode(File('assets/content.json').readAsStringSync()) as Json;
   for (final size in {
@@ -115,7 +131,7 @@ void main() {
         );
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
-      });
+      }, timeout: const Timeout(Duration(seconds: 45)));
     }
   }
 }

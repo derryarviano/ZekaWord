@@ -142,13 +142,14 @@ Future<Json?> parentSecretRequest(
                       });
                       if (context.mounted) Navigator.pop(context, response);
                     } catch (_) {
-                      if (context.mounted)
+                      if (context.mounted) {
                         update(
                           () => message = s.t(
                             'Check your password and connection, then retry.',
                             'Periksa kata sandi dan koneksi, lalu coba lagi.',
                           ),
                         );
+                      }
                     } finally {
                       if (context.mounted) update(() => busy = false);
                     }
@@ -247,6 +248,7 @@ class _SettingsState extends State<ParentSettings> {
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: language,
           decoration: InputDecoration(
             labelText: s.t('Learning language', 'Bahasa belajar'),
@@ -558,8 +560,9 @@ class PrivacyScreen extends StatelessWidget {
             store.profile = null;
             store.pendingPreferences = null;
             store.account = await store.api.call('me');
-            if (context.mounted)
+            if (context.mounted) {
               Navigator.popUntil(context, (route) => route.isFirst);
+            }
           },
         ),
         BigAction(store.t('Delete my account', 'Hapus akun saya'), () async {

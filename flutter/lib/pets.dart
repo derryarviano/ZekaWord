@@ -19,7 +19,7 @@ class PetScreen extends StatefulWidget {
 class _PetScreenState extends State<PetScreen> {
   FamilyStore get s => widget.store;
   late final String scene;
-  Timer? timer;
+  Timer? timer, blinkEnd;
   bool blink = false, eating = false;
   final stage = GlobalKey();
   final brush = _BrushTracker();
@@ -42,8 +42,12 @@ class _PetScreenState extends State<PetScreen> {
     timer = Timer.periodic(const Duration(seconds: 2), (_) {
       if (!mounted) return;
       setState(() {
-        blink = !blink;
+        blink = true;
         if (s.pet.sleeping) s.pet.stamina = min(100, s.pet.stamina + 4);
+      });
+      blinkEnd?.cancel();
+      blinkEnd = Timer(const Duration(milliseconds: 160), () {
+        if (mounted) setState(() => blink = false);
       });
       if (s.pet.sleeping) s.save();
     });
@@ -52,6 +56,7 @@ class _PetScreenState extends State<PetScreen> {
   @override
   void dispose() {
     timer?.cancel();
+    blinkEnd?.cancel();
     super.dispose();
   }
 
