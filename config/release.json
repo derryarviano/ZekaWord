@@ -9,7 +9,7 @@
   "targetAudience": "5-and-under",
   "targetSdk": 36,
   "ads": false,
-  "billingEnabled": false,
+  "billingEnabled": true,
   "backupConsentVersion": "full-history-v1",
   "backupExclusions": [
     "photos",
@@ -28,7 +28,7 @@
     "physicalTwoDeviceRestorePassed": false,
     "publisherAccountVerified": true,
     "dataSafetyAndIarcCompleted": true,
-    "finalArtifactPrelaunchPassed": false
+    "finalArtifactPrelaunchPassed": true
   },
   "premium": {
     "productId": "woph_family",
@@ -68,7 +68,7 @@
       "pet-clothing-purchase"
     ],
     "scope": "all-child-profiles-in-parent-account",
-    "purchasesLive": false,
+    "purchasesLive": true,
     "freeWorlds": [
       "home",
       "market",
@@ -83,8 +83,8 @@
   "productionReadiness": {
     "billingPurchaseRestoreRefundPassed": false,
     "closedTrackAccepted": true,
-    "productionAccessGranted": false,
-    "storeAssetsReviewed": false
+    "productionAccessGranted": true,
+    "storeAssetsReviewed": true
   },
   "playConsoleManagerEmail": "zekaeduplay@gmail.com",
   "playConsole": {
@@ -118,10 +118,10 @@
       "NZ",
       "SG"
     ],
-    "productionCountriesApplied": false,
+    "productionCountriesApplied": true,
     "iarcSaved": true,
     "iarcReflectsBillingDisabledCandidate": true,
-    "subscriptionCreationAwaitingFirstUpload": true,
+    "subscriptionCreationAwaitingFirstUpload": false,
     "listingDraftLocales": [
       "id",
       "en-US"
@@ -140,8 +140,8 @@
     "listingReadyForReview": true,
     "advertisingIdDeclarationSaved": true,
     "usesAdvertisingId": false,
-    "alphaReleaseId": "2",
-    "aabVersionCodeUploaded": 5,
+    "alphaReleaseId": "5",
+    "aabVersionCodeUploaded": 8,
     "alphaReleaseSaved": true,
     "alphaSubmittedForReview": true,
     "testersSelected": true,
@@ -149,12 +149,110 @@
     "testerListName": "Zeka123 Closed Testing",
     "testerListMembersObserved": 37,
     "testerReuseExplicitlyApproved": "2026-11-05",
-    "alphaSubmissionDate": "2026-11-05",
-    "alphaSubmissionState": "automatic quick checks queued before review dispatch",
-    "closedTestingAvailableToTesters": false,
-    "activeApprovedVersionObserved": 4,
+    "alphaSubmissionDate": "2026-11-18",
+    "alphaSubmissionState": "Perubahan yang sedang ditinjau; Google automatic quick checks running, then review dispatch",
+    "closedTestingAvailableToTesters": true,
+    "activeApprovedVersionObserved": 7,
     "newVersionApproved": false,
-    "listingAccessDescriptionUpdated": true
+    "listingAccessDescriptionUpdated": true,
+    "latestReleaseName": "0.2.5-rc \u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a0\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00be\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00e2\u20ac\u00a6\u00c3\u201a\u00c2\u00a1\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u201a\u00c2\u00a6\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00a1\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u2026\u00c2\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a6\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00a1\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00e2\u20ac\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00e2\u20ac\u00a6\u00c3\u201a\u00c2\u00a1\u00c3\u0192\u00c6\u2019\u00c3\u2020\u00e2\u20ac\u2122\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u2026\u00c2\u00a1\u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 Audio & Learning Update",
+    "latestUploadDate": "2026-11-18",
+    "latestBundleEvidence": "artifacts/release-alpha8-20261118/final-artifact.json",
+    "closedTrackCountryCountObserved": 8,
+    "releaseWarning": "Missing deobfuscation file; minifyEnabled=false in release source, nonblocking warning.",
+    "latestSubmissionEvidence": "artifacts/release-alpha8-20261118/play-console-submitted.jpg",
+    "productionAccessObservedDate": "2026-11-25",
+    "subscriptionCatalog": {
+      "productId": "woph_family",
+      "name": "WOPH Premium",
+      "locales": [
+        "en-US",
+        "id"
+      ],
+      "observedDate": "2026-11-25",
+      "basePlans": [
+        {
+          "id": "monthly",
+          "period": "P1M",
+          "priceIDR": 10000,
+          "status": "active"
+        },
+        {
+          "id": "six-months",
+          "period": "P6M",
+          "priceIDR": 30000,
+          "status": "active"
+        },
+        {
+          "id": "annual",
+          "period": "P1Y",
+          "priceIDR": 49000,
+          "status": "active"
+        }
+      ],
+      "offers": [
+        {
+          "id": "trial-seven-days",
+          "basePlanId": "monthly",
+          "freePeriod": "P7D",
+          "eligibility": "new-subscription-customers",
+          "status": "active"
+        }
+      ],
+      "countryCodes": [
+        "ID",
+        "US",
+        "GB",
+        "AU",
+        "CA",
+        "IE",
+        "NZ",
+        "SG",
+        "PH",
+        "ZA"
+      ],
+      "activated": true,
+      "purchaseTestPassed": true,
+      "evidence": "docs/PRODUCTION-PREPARATION-2026-11-25.md",
+      "activatedDate": "2026-11-25"
+    },
+    "productionCountriesSavedDate": "2026-11-25",
+    "productionCountriesSubmitted": true,
+    "productionCountryCodesSaved": [
+      "ID",
+      "US",
+      "GB",
+      "AU",
+      "CA",
+      "IE",
+      "NZ",
+      "SG",
+      "PH",
+      "ZA"
+    ],
+    "productionMetadataSubmittedDate": "2026-11-25",
+    "productionMetadataSubmissionState": "No pending changes in publishing overview; last publication 2026-11-25; no production AAB submitted",
+    "productionReleaseDraftName": "0.3.0 \u00c3\u0192\u00c6\u2019\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7 WOPH First Release",
+    "productionTrackId": "4697771753104299141",
+    "productionReleaseId": "1",
+    "productionBundleUploaded": false,
+    "productionReleaseSubmitted": false,
+    "dataSafetyPurchaseHistorySaved": true,
+    "dataSafetyPurchaseHistorySubmitted": true,
+    "dataSafetyPurchaseHistory": {
+      "collected": true,
+      "optional": true,
+      "ephemeral": false,
+      "purposes": [
+        "app-functionality",
+        "fraud-prevention-security-compliance"
+      ],
+      "shared": false,
+      "sharingExceptionRationale": "Google Play transaction verification/provider processing, not independent advertising/marketing disclosure",
+      "paymentCardDetailsCollected": false,
+      "creditScoreCollected": false
+    },
+    "publisherPaymentsOwnerReviewPending": true
   },
   "infrastructure": {
     "provider": "Biznet GIO",
@@ -204,12 +302,12 @@
     },
     "privateDeployment": {
       "container": "woph-api-1",
-      "image": "woph-account:preview2-20261105",
-      "imageId": "sha256:a2473f9f0887107eb3a3405d60cc39ed23ba798877f07bedd626fa830b64f86c",
+      "image": "woph-account:parent-audit-20261125",
+      "imageId": "sha256:3c933c0bcfc39e40259b6e642b6e676498a8ffdf7633627d605baf639f23f1fb",
       "bind": "127.0.0.1:4480",
       "healthVerified": true,
       "publiclyEnabled": true,
-      "billing": "disabled",
+      "billing": "google-qa (owner account only; other accounts disabled)",
       "volume": "woph_family-data",
       "network": "woph_private",
       "note": "Approved public test service with verified-email and explicit parent-consent gates. HTTPS account/withdrawal tests and bilingual notice UI passed; physical devices, legal attestation and audio distribution evidence remain pending."
@@ -285,19 +383,19 @@
     }
   },
   "audioProduction": {
-    "releaseRoute": "original-human-narration",
+    "releaseRoute": "owner-approved-tts-closed-testing",
     "qualityReference": "Zeka123",
-    "recordingsAvailable": false,
+    "recordingsAvailable": true,
     "rightsReferenceProvided": false,
-    "bulkRecordingStatus": "not-recorded",
+    "bulkRecordingStatus": "recorded-and-validated-for-closed-testing",
     "sourceScriptCounts": {
-      "en": 854,
-      "id": 841
+      "en": 1586,
+      "id": 1600
     },
     "phonicsReviewRequiredPerLanguage": 69,
     "handoff": "release/closed-testing/human-narrator",
-    "edgeSamples": "Active local preview: 1576 validated Ana/Gadis clips; 138 IPA keys retain previous recordings. Commercial rights and listening approval remain pending.",
-    "previewRoute": "edge-tts-zeka123-reference",
+    "edgeSamples": "Current recordings are deployed for closed testing. English Ana / Indonesian Gadis narration with authored Piper IPA clips; owner-reported distribution permission recorded per release file. Full-catalog phonics listening deferred.",
+    "previewRoute": "edge-narration-authored-ipa",
     "previewReplacement": {
       "date": "2026-11-04",
       "en": 795,
@@ -307,7 +405,103 @@
       "report": "artifacts/edge-audio-replacement-20261104/report.json",
       "humanListeningApproved": false,
       "commercialDistributionApproved": false
-    }
+    },
+    "fullCatalogPronunciationReviewPending": true,
+    "sampleReview": {
+      "date": "2026-11-18",
+      "physicalAndroidPassed": true,
+      "ownerFeedback": "Terdengar jelas dan nyaman",
+      "scope": "representative samples, not whole-catalog educator validation"
+    },
+    "latestEvidence": "docs/AUDIO-REPAIR-2026-11-18.md"
   },
-  "maxChildProfiles": 3
+  "maxChildProfiles": 3,
+  "productionPreparation": {
+    "observedDate": "2026-11-25",
+    "serverSecurityEvidence": "artifacts/production-prep-20261125/server-security-sync.json",
+    "serverSSHWorking": true,
+    "googlePlayCredentialsConfigured": true,
+    "billingModeObserved": "google",
+    "releaseSubmitted": true,
+    "googlePlayAuthVerified": true,
+    "googlePlayRefreshVerified": true,
+    "authEvidence": "artifacts/production-prep-20261125/google-play-auth-live.json",
+    "backendTestsPassed": 132,
+    "googleCloud": {
+      "projectId": "woph-play-integration",
+      "projectNumber": "599744617355",
+      "apiEnabled": true,
+      "serviceAccountEmail": "woph-play-billing@woph-play-integration.iam.gserviceaccount.com",
+      "playAccessScope": "com.zeka.woph only",
+      "appReleasePermission": false,
+      "privateKeyGeneratedInIndonesia": true,
+      "privateKeyExported": false,
+      "publicKeyId": "8357ee2808f36382cdbc988db0b48eb1394b8080",
+      "keyExpiryDate": "2027-11-25",
+      "termsAndAccessApprovedByOwnerDate": "2026-11-25"
+    },
+    "subscriptionLifecycle": {
+      "implementedLocally": true,
+      "deployed": true,
+      "encryptedReceiptStorageApprovedDate": "2026-11-25",
+      "maximumRetentionDaysAfterExpiry": 30,
+      "excludedFromProgressAndRecoveryBackups": true,
+      "accountDeletionCascades": true,
+      "fullBackendSuitePassed": 130,
+      "additionalClientTestsPassed": 4,
+      "physicalPurchaseTestPassed": true,
+      "notes": "docs/SUBSCRIPTION-LIFECYCLE-2026-11-25.md",
+      "deployedImage": "woph-account:billing-sync-20261125",
+      "timerActive": true,
+      "workerSmoke": {
+        "checked": 0,
+        "failed": 0,
+        "purged": 0,
+        "acknowledged": 0
+      },
+      "sourceHash": "1ffd4207184ebe5ebc8251e4a14475993e1498577c58a610bc12dc034ddaa00a",
+      "physicalRestoreTestPassed": true,
+      "physicalCancellationTestPassed": true,
+      "physicalRefundTestPassed": false
+    },
+    "privateBillingQA": {
+      "versionCode": 9,
+      "versionName": "0.3.0-rc",
+      "built": true,
+      "signed": true,
+      "envFiles": 0,
+      "evidence": "artifacts/billing-qa-v9-20261125/artifact.json",
+      "uploaded": true,
+      "distributionApproved": true,
+      "physicalPurchaseTestPassed": true,
+      "accountAllowlistVerified": true,
+      "usesExistingApprovedLicenseList": true,
+      "distributionScope": "internal-testing-only-one-owner-selected-tester",
+      "internalTrackId": "4700596795679665052",
+      "internalReleaseId": "1",
+      "internalStatus": "active; available to internal testers",
+      "internalPublishedDate": "2026-11-25",
+      "phoneUpdated": true,
+      "internalApprovalEvidence": "artifacts/billing-qa-v9-20261125/internal-upload-approval.json",
+      "physicalRestorePassed": false,
+      "googleTestPurchaseConfirmed": true,
+      "googleAcknowledgementConfirmed": true
+    },
+    "parentAreaAudit": {
+      "date": "2026-11-25",
+      "sharedEntryAndParentPaywall": true,
+      "responsiveSyntheticCasesPassed": 8,
+      "errorRecoverySyntheticPassed": true,
+      "uiDeployed": true,
+      "nativeJavaCompiled": true,
+      "nativeFixShipped": true,
+      "physicalNewUiRestorePassed": true,
+      "report": "docs/PARENT-AREA-UI-UX-AUDIT-2026-11-25.md",
+      "evidence": "artifacts/parent-area-audit-20261125/acceptance.json"
+    },
+    "finalProductionArtifact": "artifacts/production-v12-20261125/artifact.json",
+    "productionReviewStatus": "in-review",
+    "productionReviewObservedDate": "2026-11-26"
+  },
+  "productionAcceptanceProfile": "first-public-release-v1"
 }

@@ -28,9 +28,12 @@ const brand=()=>`<button class="brand" data-action="home" aria-label="WOPH"><img
 
 const icon=(action,name,label)=>`<button class="icon" data-action="${action}" aria-label="${esc(label)}">${ph(name)}</button>`;
 
-async function api(path,data){
+async function api(path,data,options={}){
+  const controller=options.signal?null:new AbortController();
+  const timeout=controller?setTimeout(()=>controller.abort(),20000):null;
+  try{
   let res;
-  try{res=await fetch('/api/'+path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin'})}
+  try{res=await fetch('/api/'+path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin',signal:options.signal||controller.signal})}
   catch{throw Error(ui('Koneksi terputus. Periksa internet, lalu coba lagi.','Connection lost. Check your internet and try again.'))}
   const value=await res.json().catch(()=>null);
   if(!res.ok||value===null){
@@ -40,6 +43,7 @@ async function api(path,data){
     throw error;
   }
   return value;
+  }finally{if(timeout)clearTimeout(timeout)}
 }
 
 function toast(message){document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.role='status';el.textContent=message;document.body.append(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),4500)}
@@ -67,51 +71,30 @@ function familyOfferSeen(){
 }
 
 function continueFromFamilyOffer(){
- if(!state.profile){setScreen('welcome');return}
+ if(billingState().busy)return;
+ if(state.familyOfferReturn==='parents'){setScreen('parents');return}
  const key=`woph-family-offer-v1:${state.me.id}`;
  dismissedFamilyOffers.add(key);
  try{localStorage.setItem(key,'1')}catch{}
+ if(!state.profile){setScreen(state.me.profiles.length?'profiles':state.pendingWelcome?'confirmProfile':'welcome');return}
  enterChildHome();
 }
 
 function showFamilyPlans(){
- return parentGate(()=>{
-  setScreen('parents');
-  const plans=document.querySelector('#family-plans');
-  if(plans){
-   plans.open=true;
-   plans.scrollIntoView({block:'start'});
-   plans.querySelector('summary').focus({preventScroll:true});
-  }
- });
+ const open=()=>{state.familyOfferReturn='parents';setScreen('familyOffer')};
+ if(state.me?.parentUnlocked){open();return}
+ return parentGate(open);
 }
 
 function familyOffer(){
- if(billingSupported())return `<section class="family-entry-offer" aria-labelledby="family-entry-title"><header class="family-entry-header"><img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48"><span>${ui('Untuk orang tua','For parents')}</span></header><h1 id="family-entry-title" tabindex="-1">${ui('Jelajahi WOPH Family','Explore WOPH Family')}</h1><p>${ui('Lihat paket keluarga, harga lokal dan penawaran trial yang tersedia melalui Google Play di area orang tua.','Review family plans, local prices and eligible Google Play trial offers in the parent area.')}</p>${button('family-offer-plans',ui('Lihat paket keluarga','View family plans'))}${button('family-offer-continue',ui('Lanjut dengan Gratis','Continue with Free'),'secondary')}</section>`;
- const [monthly,...otherPlans]=window.WophPremiumAccess.plans;
- const price=plan=>'Rp'+new Intl.NumberFormat('id-ID').format(plan.priceIDR);
- return `<section class="family-entry-offer" aria-labelledby="family-entry-title">
-   <header class="family-entry-header">
-     <img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48">
-     <span>${ui('Untuk orang tua','For parents')}</span>
-   </header>
-   <div class="family-entry-hero">
-     <img src="/assets/wopi-professor-v1.webp" alt="" width="112" height="112">
-     <div><p class="family-entry-kicker">WOPH FAMILY</p><h1 id="family-entry-title" tabindex="-1">${ui('Lebih banyak yang bisa dijelajahi','More to discover together')}</h1></div>
-   </div>
-   <ul class="family-entry-benefits" aria-label="${ui('Fitur Premium','Premium features')}">
-     <li>${ph('check')}${ui('Semua permainan dan dunia belajar','All learning games and worlds')}</li>
-     <li>${ph('check')}${ui('Fitur perawatan dan pakaian My Pet','My Pet care and outfits')}</li>
-     <li>${ph('check')}${ui('Satu langganan untuk semua profil anak','One subscription for every child profile')}</li>
-   </ul>
-   <div class="family-entry-plan">
-     <div><h2>${ui('Paket bulanan','Monthly plan')}</h2><p>${ui(`Lalu ${price(monthly)} per bulan`,`Then ${price(monthly)} per month`)}</p></div>
-     <strong>${ui(`${monthly.trialDays} hari gratis`,`${monthly.trialDays} days free`)}</strong>
-   </div>
-   <div class="family-entry-other-plans" aria-label="${ui('Paket lain','Other plans')}">${otherPlans.map(plan=>`<div><span>${plan.id==='annual'?ui('1 tahun','1 year'):ui('6 bulan','6 months')}</span><strong>${price(plan)}</strong></div>`).join('')}</div>
-   <p class="family-entry-terms">${ui('Setelah trial, paket bulanan diperpanjang dan ditagih otomatis setiap bulan. Batalkan sebelum trial berakhir melalui Google Play agar tidak ditagih.','After the trial, the monthly plan automatically renews and is billed every month. Cancel through Google Play before the trial ends to avoid a charge.')}</p>
-   <p class="family-entry-availability">${ui('Harga Indonesia. Trial dan pembayaran belum aktif.','Indonesia pricing. Trial and checkout are not active yet.')}</p>
-   ${button('family-offer-continue',ui('Lanjut dengan Gratis','Continue with Free'))}
+ const fromParents=state.familyOfferReturn==='parents';
+ return `<section class="parent-shell parent-dashboard parent-premium-page" aria-labelledby="family-entry-title">
+  <header class="premium-page-header"><img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48"><button class="quiet" data-action="family-offer-continue">${fromParents?ui('Kembali','Back'):state.me?.premium?ui('Lanjutkan','Continue'):ui('Lanjut gratis','Continue free')}</button></header>
+  <div class="premium-page-intro"><img src="/assets/wopi-professor-v1.webp" alt="" width="88" height="96"><div><h1 id="family-entry-title" tabindex="-1">${ui('Belajar lebih jauh bersama Wopi','More to discover with Wopi')}</h1><p>${ui('Pilih yang sesuai untuk keluarga Anda.','Choose what works for your family.')}</p></div></div>
+  ${state.me?.email?`<p class="parent-account-email">${esc(state.me.email)}</p>`:''}
+  <section class="panel">${billingSupported()?'<div id="google-billing-panel"></div>':`<h2>WOPH Premium</h2><p>${ui('Penawaran Google Play belum tersedia di perangkat atau akun ini. Kegiatan gratis tetap bisa dimainkan.','Google Play offers are not available on this device or account. Free activities remain available.')}</p><p><a href="mailto:admin@zeka.co.id">${ui('Hubungi bantuan WOPH','Contact WOPH support')}</a></p>`}</section>
+  <button class="secondary premium-skip" data-action="family-offer-continue">${fromParents?ui('Kembali ke area orang tua','Back to parent area'):state.me?.premium?ui('Lanjutkan','Continue'):ui('Lanjut dengan Gratis','Continue with Free')}</button>
+  <a class="billing-help" href="/privacy.html">${ui('Kebijakan privasi','Privacy policy')}</a>
  </section>`;
 }
 
@@ -132,7 +115,7 @@ async function load(){
     window.WophAudio?.setHomeMusicTrack(reports.homeMusicTrack);
     state.content=c.data;state.version=c.version;state.me.premium=c.premium;
 
-    if(state.pendingWelcome)setScreen('confirmProfile');else setScreen(state.me.profiles.length?'profiles':'welcome');
+    if(state.pendingWelcome)setScreen('confirmProfile');else if(state.me.billingMode==='google'&&!state.me.premium&&!familyOfferSeen()){state.familyOfferReturn='entry';setScreen('familyOffer')}else setScreen(state.me.profiles.length?'profiles':'welcome');
 
   }catch(e){if(e.status===401){const mode=new URLSearchParams(location.search).get('auth');if(['login','register'].includes(mode)){state.authMode=mode;setScreen('auth')}else setScreen('welcome');}else{root.innerHTML=`<div class="form-panel parent-shell"><h1>WOPH</h1><p class="error">${esc(e.message)}</p>${button('reload',ui('Coba lagi','Try again'))}</div>`}}
 
@@ -251,6 +234,27 @@ function billingSupported(){
  return state.me?.billingMode==='google'&&typeof window.AndroidWoph?.subscriptionCatalog==='function'&&typeof window.AndroidWoph?.purchasePlan==='function';
 }
 
+function finishBillingOperation(billing=billingState()){
+ clearTimeout(state.billingOperationTimer);
+ billing.busy=false;
+ billing.operation='';
+}
+
+function beginBillingOperation(operation){
+ const billing=billingState();
+ billing.busy=true;
+ billing.operation=operation;
+ const accountId=state.me.id;
+ clearTimeout(state.billingOperationTimer);
+ state.billingOperationTimer=setTimeout(()=>{
+  if(state.me?.id!==accountId||state.billing!==billing)return;
+  finishBillingOperation(billing);
+  billing.message=ui('Google Play belum menyelesaikan pemeriksaan. Status Premium tidak diubah. Coba Pulihkan pembelian lagi; jangan membeli ulang.','Google Play has not finished checking. Your Premium status is unchanged. Try Restore purchases again; do not buy again.');
+  refreshBillingPanel();
+ },30000);
+ return billing;
+}
+
 function refreshBillingPanel(){
  const host=document.querySelector('#google-billing-panel');
  if(!host||!billingSupported())return;
@@ -274,7 +278,13 @@ function requestBillingCatalog(){
 }
 
 root.addEventListener('change',event=>{
- if(event.target.name==='billing-offer')billingState().selectedToken=event.target.value;
+ if(event.target.name==='billing-offer'){
+  const billing=billingState();billing.selectedToken=event.target.value;
+  // Refresh the price summary and return focus to the selected radio.
+  refreshBillingPanel();
+  const selected=[...root.querySelectorAll('[name="billing-offer"]')].find(input=>input.value===billing.selectedToken);
+  selected?.focus({preventScroll:true});
+ }
 });
 
 function parents(){
@@ -287,7 +297,8 @@ function parents(){
    <div><h1>${ui('Area orang tua','For Parents')}</h1><p class="parent-account-email">${esc(state.me.email)}</p></div>
    ${button('home',ui('Kembali bermain','Back to play'),'secondary','arrow-left')}
   </header>
-  <section class="panel parent-family" aria-labelledby="family-profiles-title">
+  <nav class="parent-shortcuts" aria-label="${ui('Bagian area orang tua','Parent area sections')}"><button data-parent-section="family-profiles">${ui('Profil','Profiles')}</button><button data-parent-section="family-plans">${ui('Premium','Premium')}</button><button data-parent-section="family-backup">${ui('Backup','Backup')}</button><button data-parent-section="family-help">${ui('Bantuan','Help')}</button></nav>
+  <section class="panel parent-family" id="family-profiles" aria-labelledby="family-profiles-title">
    <h2 id="family-profiles-title">${ui('Profil anak','Child profiles')}</h2>
    <div class="parent-family-profiles">${state.me.profiles.map(child=>`<button class="profile-chip" data-parent-profile="${child.id}" aria-pressed="${profile?.id===child.id}">${esc(child.nickname)}</button>`).join('')}</div>
    ${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'quiet'):`<p class="parent-help">${ui('Maksimal 3 profil per akun.','Up to 3 profiles per account.')}</p>`}
@@ -313,16 +324,16 @@ function parents(){
     ${button('review-child-setup',ui('Tinjau persiapan belajar','Review learning setup'),'secondary')}
     <details class="parent-details parent-voice-settings"><summary>${ui('Contoh suara','Voice samples')}</summary>${window.WophAudio?.piperMarkup((settings.uiLanguage||'en')==='en')||''}</details>
    </details>`:''}
-   <details class="panel parent-details parent-section">
+   <details class="panel parent-details parent-section" id="family-backup">
     <summary>${ui('Backup dan pindah perangkat','Backup & change devices')}</summary>
     <div id="account-backup-panel"></div>
    </details>
    <details class="panel parent-details parent-section" id="family-plans">
     <summary>${state.me.premium?ui('Premium keluarga aktif','Family Premium is active'):ui('Paket keluarga','Family plans')}</summary>
-    ${billingSupported()?'<div id="google-billing-panel"></div>':window.WophPremiumAccess?.markup({premium:state.me.premium,expires:state.me.premiumUntil||0,language:settings?.uiLanguage||'en'})||''}
-    ${testerAccessPanel()}
+    <p>${state.me.premium?ui('Premium tersedia untuk semua profil anak dalam akun ini.','Premium is available to every child profile in this account.'):ui('Lihat trial yang tersedia, bandingkan paket, atau pulihkan pembelian Google Play.','See eligible trials, compare plans or restore Google Play purchases.')}</p>${button('family-offer-plans',state.me.premium?ui('Kelola Premium','Manage Premium'):ui('Lihat paket dan trial','View plans and trials'),'primary')}
+    ${!state.me.premium&&state.me.testerAccessEnabled?`<details class="tester-invitation"><summary>${ui('Punya kode penguji?','Have a tester code?')}</summary>${testerAccessPanel()}</details>`:''}
    </details>
-   <details class="panel parent-details parent-section">
+   <details class="panel parent-details parent-section" id="family-help">
     <summary>${ui('Privasi, akun dan bantuan','Privacy, account & help')}</summary>
     ${button('parent-privacy',ui('Persetujuan dan data anak','Child-data consent'),'secondary')}
     <p>${ui('Data dikelola Zeka Edu Studio. Diterbitkan Don Yaku Studio.','Data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p>
@@ -346,7 +357,7 @@ function parents(){
 
 function breakScreen(){return `<section class="break-screen"><div>${char('lumi')}<h1>${t('Saatnya istirahat kecil','Time for a little break')}</h1><p>${t('Berdiri, regangkan badan, dan sapa orang di dekatmu. Progresmu tersimpan.','Stand up, stretch, and say hello to someone nearby. Your progress is saved.')}</p>${button('parents',t('Untuk orang tua','For parents'),'primary','lock-key')}</div></section>`}
 
-function render(){if(state.screen==='welcome'){WophWelcome.mount(root,{assetBase:'/assets/',uiLanguage:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,initial:state.setupProfileId?{...state.profile.settings,nickname:state.profile.nickname,age:state.profile.settings.ageBand==='2-3'?'3':state.profile.settings.ageBand==='3-4'?'4':state.profile.settings.ageBand==='4-5'?'5':'7+'}:null,skipAccount:Boolean(state.me),onComplete:async preferences=>{if(state.setupProfileId){try{await api('settings',{profileId:state.setupProfileId,...preferences});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.setupProfileId);state.setupProfileId=null;setScreen('parents')}catch(e){toast(e.message)}return}Object.assign(state.onboard,preferences);state.pendingWelcome=true;sessionStorage.setItem('woph-pending-welcome',JSON.stringify(preferences));state.authMode=preferences.authMode||'register';state.authStep=0;setScreen(state.me?'confirmProfile':'auth')},onSignIn:()=>{if(state.me){state.setupProfileId=null;setScreen('profiles');return}state.authMode='login';state.authStep=0;setScreen('auth')}});return}root.onclick=null;root.innerHTML=({auth,verifyEmail,parentConsent,confirmProfile,onboard,profiles,familyOffer,home,map,path:pathScreen,intro,game,reward,decorate:decoration,parents,break:breakScreen})[state.screen]();if(state.screen==='parents')window.WophBackupPanel?.mount(document.querySelector('#account-backup-panel'),{api,account:state.me,language:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,refresh:()=>{state.me.backupAvailable=true}});document.documentElement.lang=state.screen==='parentConsent'?(state.consentLanguage||state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en'):['home','map','path','game','intro','reward','decorate','break'].includes(state.screen)?language():(state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en');if(state.screen==='familyOffer'){document.documentElement.lang=ui('id','en');root.querySelector('#family-entry-title').focus({preventScroll:true})}if(state.screen==='parents'&&billingSupported()){refreshBillingPanel();if(!state.me.premium&&!billingState().loaded)requestBillingCatalog()}if(state.screen==='game')initializeGame();if(state.screen==='intro')playText(currentWord().word,currentWord().audioWord);if(state.screen==='decorate')initializeDecoration();}
+function render(){if(state.screen==='welcome'){WophWelcome.mount(root,{assetBase:'/assets/',uiLanguage:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,initial:state.setupProfileId?{...state.profile.settings,nickname:state.profile.nickname,age:state.profile.settings.ageBand==='2-3'?'3':state.profile.settings.ageBand==='3-4'?'4':state.profile.settings.ageBand==='4-5'?'5':'7+'}:null,skipAccount:Boolean(state.me),onComplete:async preferences=>{if(state.setupProfileId){try{await api('settings',{profileId:state.setupProfileId,...preferences});state.me=await api('me');state.profile=state.me.profiles.find(p=>p.id===state.setupProfileId);state.setupProfileId=null;setScreen('parents')}catch(e){toast(e.message)}return}Object.assign(state.onboard,preferences);state.pendingWelcome=true;sessionStorage.setItem('woph-pending-welcome',JSON.stringify(preferences));state.authMode=preferences.authMode||'register';state.authStep=0;setScreen(state.me?'confirmProfile':'auth')},onSignIn:()=>{if(state.me){state.setupProfileId=null;setScreen('profiles');return}state.authMode='login';state.authStep=0;setScreen('auth')}});return}root.onclick=null;root.innerHTML=({auth,verifyEmail,parentConsent,confirmProfile,onboard,profiles,familyOffer,home,map,path:pathScreen,intro,game,reward,decorate:decoration,parents,break:breakScreen})[state.screen]();if(state.screen==='parents')window.WophBackupPanel?.mount(document.querySelector('#account-backup-panel'),{api,account:state.me,language:state.profile?.settings.uiLanguage||state.onboard.uiLanguage,refresh:()=>{state.me.backupAvailable=true}});document.documentElement.lang=state.screen==='parentConsent'?(state.consentLanguage||state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en'):['home','map','path','game','intro','reward','decorate','break'].includes(state.screen)?language():(state.profile?.settings.uiLanguage||state.onboard.uiLanguage||'en');if(state.screen==='familyOffer'){document.documentElement.lang=ui('id','en');root.querySelector('#family-entry-title').focus({preventScroll:true})}if(state.screen==='familyOffer'&&billingSupported()){refreshBillingPanel();if(!state.me.premium&&!billingState().loaded)requestBillingCatalog()}if(state.screen==='game')initializeGame();if(state.screen==='intro')playText(currentWord().word,currentWord().audioWord);if(state.screen==='decorate')initializeDecoration();}
 
 function enterChildHome(){state.sessionStarted=Date.now();setScreen('home')}
 
@@ -358,6 +369,7 @@ async function chooseProfile(id){
  state.me.parentUnlocked=false;
  if(state.me.billingMode==='google'&&!state.me.premium&&!familyOfferSeen()){
    clearTimeout(breakTimer);
+   state.familyOfferReturn='entry';
    setScreen('familyOffer');
    return;
  }
@@ -581,6 +593,11 @@ async function parentGate(after=()=>setScreen('parents'),reason=''){
  const close=form.querySelector('.gate-close');
  const error=form.querySelector('#gate-error');
  const password=form.elements.password;
+ const idleLabel=submit.textContent;
+ password.addEventListener('input',()=>{
+   password.removeAttribute('aria-invalid');
+   error.textContent='';
+ });
  const preventCancel=event=>{if(submit.disabled)event.preventDefault()};
  dialog.setAttribute('aria-labelledby','gate-title');
  dialog.addEventListener('cancel',preventCancel);
@@ -592,18 +609,30 @@ async function parentGate(after=()=>setScreen('parents'),reason=''){
  else password.focus();
  form.onsubmit=async event=>{
    event.preventDefault();
+   event.stopPropagation();
    if(submit.disabled)return;
    submit.disabled=close.disabled=true;
+   submit.textContent=ui('Memeriksa…','Checking…');
+   form.setAttribute('aria-busy','true');
    error.textContent='';
    password.removeAttribute('aria-invalid');
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),15000);
    try{
-     await api('parent/unlock',{password:password.value});
+     await api('parent/unlock',{password:password.value},{signal:controller.signal});
    }catch(err){
      if(err.status===403)password.setAttribute('aria-invalid','true');
-     error.textContent=err.status===403?ui('Kata sandi belum tepat.','Incorrect password.'):
-       err.status===429?ui('Tunggu sebentar sebelum mencoba lagi.','Wait a moment before trying again.'):err.message;
-     submit.disabled=close.disabled=false;
+     error.textContent=err.status===403?ui('Kata sandi belum tepat. Periksa lalu coba lagi.','Incorrect password. Check it and try again.'):
+       err.status===429?ui('Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.','Too many attempts. Wait one minute, then try again.'):
+       err.status===401?ui('Sesi masuk sudah berakhir. Tutup jendela ini dan masuk kembali.','Your sign-in session has expired. Close this window and sign in again.'):
+       ui('Belum bisa terhubung. Periksa internet lalu coba lagi.','Could not connect. Check your internet and try again.');
+     if(err.status===403){password.focus({preventScroll:true});password.select()}
      return;
+   }finally{
+     clearTimeout(timeout);
+     submit.disabled=close.disabled=false;
+     submit.textContent=idleLabel;
+     form.removeAttribute('aria-busy');
    }
    state.me.parentUnlocked=true;
    form.reset();
@@ -669,6 +698,9 @@ document.addEventListener('submit',async e=>{
 });
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+
+ if(b.dataset.parentSection==='family-plans'){await showFamilyPlans();return}
+ if(b.dataset.parentSection){const section=root.querySelector('#'+b.dataset.parentSection);if(section){if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start',behavior:'auto'});const target=section.querySelector('summary,h2');if(target){target.tabIndex=-1;target.focus({preventScroll:true})}}return}
 
  if(b.dataset.tab){state.tab=b.dataset.tab;setScreen('home');return}
 
@@ -761,13 +793,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
  case'subscribe-plan':{
   if(!billingSupported())break;
+  if(!state.me.parentUnlocked){await parentGate(()=>root.querySelector('[data-action=subscribe-plan]')?.click());break}
   const billing=billingState();
   if(billing.busy)break;
   const offer=billing.offers.find(item=>item.offerToken===billing.selectedToken);
   if(!offer){billing.message=ui('Pilih paket yang ingin digunakan.','Choose the plan you want.');refreshBillingPanel();break}
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.me.id));
   const binding=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  billing.busy=true;
+  beginBillingOperation('purchase');
   billing.message=ui('Lanjutkan konfirmasi di Google Play.','Continue confirmation in Google Play.');
   refreshBillingPanel();
   window.AndroidWoph.purchasePlan(WophPremiumAccess.productId,offer.basePlanId,offer.offerToken,binding);
@@ -778,7 +811,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
  case'manage-subscription':if(window.AndroidWoph)window.AndroidWoph.manageSubscription();else toast(ui('Kelola melalui Google Play di perangkat Android.','Manage through Google Play on Android.'));break;
 
- case'restore':if(window.AndroidWoph&&state.me.billingMode==='google'){if(billingSupported()){const billing=billingState();if(billing.busy)break;billing.busy=true;billing.message=ui('Memeriksa pembelian Google Play…','Checking Google Play purchases…');refreshBillingPanel()}window.AndroidWoph.restorePurchases();}else toast(ui('Pemulihan Google Play belum dikonfigurasi pada build ini.','Google Play restore is not configured in this build.'));break;
+ case'restore':if(window.AndroidWoph&&state.me.billingMode==='google'){if(billingSupported()){if(billingState().busy)break;const billing=beginBillingOperation('restore');billing.message=ui('Memeriksa pembelian Google Play…','Checking Google Play purchases…');refreshBillingPanel()}try{window.AndroidWoph.restorePurchases()}catch{const billing=billingState();finishBillingOperation(billing);billing.message=ui('Google Play belum tersambung. Coba pulihkan kembali.','Google Play is not connected. Try restoring again.');refreshBillingPanel()}}else toast(ui('Pemulihan Google Play belum dikonfigurasi pada build ini.','Google Play restore is not configured in this build.'));break;
 
  case'delete-profile':await deleteData(false);break;case'delete-account':await deleteData(true);break;
 
@@ -810,18 +843,24 @@ const billingMessages={
 
 async function verifyNativePurchase(result,retryParent=true){
  const billing=billingState();
+ const accountId=state.me.id;
  try{
   await api('billing/verify',{purchaseToken:result.purchaseToken});
-  state.me=await api('me');
+  if(state.me?.id!==accountId)return;
+  const me=await api('me');
+  if(state.me?.id!==accountId||me.id!==accountId)return;
+  state.me=me;
   if(state.me.premium)window.AndroidWoph?.acknowledgePurchase(result.purchaseToken);
-  billing.busy=false;
-  billing.message=state.me.premium?ui('Premium aktif untuk keluarga ini.','Premium is active for this family.'):ui('Status langganan diperbarui.','Subscription status updated.');
+  const restored=billing.operation==='restore';
+  finishBillingOperation(billing);
+  billing.message=state.me.premium?(restored?ui('Pembelian berhasil dipulihkan. Premium aktif untuk keluarga ini.','Purchases restored. Premium is active for this family.'):ui('Premium aktif untuk keluarga ini.','Premium is active for this family.')):ui('Status langganan diperbarui.','Subscription status updated.');
   refreshBillingPanel();
  }catch(error){
-  billing.busy=false;
-  billing.message=error.message;
+  if(state.me?.id!==accountId)return;
+  finishBillingOperation(billing);
+  billing.message=error.status===403&&error.message!=='Parent gate required'?ui('Pembelian belum dapat ditautkan ke akun ini. Hubungi bantuan WOPH; jangan membeli ulang.','This purchase could not be linked to this account. Contact WOPH support; do not buy again.'):ui('Verifikasi belum selesai. Coba Pulihkan pembelian lagi; jangan membeli ulang.','Verification did not finish. Try Restore purchases again; do not buy again.');
   refreshBillingPanel();
-  if(error.status===403&&retryParent)parentGate(()=>verifyNativePurchase(result,false),ui('Konfirmasi akun untuk menyelesaikan pembelian.','Confirm your account to finish the purchase.'));
+  if(error.status===403&&error.message==='Parent gate required'&&retryParent)parentGate(()=>verifyNativePurchase(result,false),ui('Konfirmasi akun untuk menyelesaikan pembelian.','Confirm your account to finish the purchase.'));
  }
 }
 
@@ -841,7 +880,7 @@ window.wophNativeBilling=async result=>{
  if(result.purchaseToken){await verifyNativePurchase(result);return}
  clearTimeout(state.billingCatalogTimer);
  billing.loading=false;
- billing.busy=false;
+ finishBillingOperation(billing);
  const message=billingMessages[result.code];
  billing.message=message?ui(...message):result.error||ui('Google Play belum dapat menyelesaikan permintaan. Coba kembali.','Google Play could not complete the request. Try again.');
  if(document.querySelector('#google-billing-panel'))refreshBillingPanel();else toast(billing.message);

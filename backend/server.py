@@ -34,6 +34,10 @@ from proxy_identity import client_ip
 
 from subscription_policy import validate_subscription
 
+from google_play_auth import access_token, CredentialUnavailable
+
+import subscription_sync
+
 ROOT=Path(__file__).resolve().parent.parent
 
 DB=Path(os.getenv('WOPH_DB',str(ROOT/'backend/data/woph.sqlite3')))
@@ -86,7 +90,9 @@ def initialize():
 
     with connect() as db:
 
-        db.executescript((ROOT/'backend/migrations/001_initial.sql').read_text());family_backup.initialize(db);parental_consent.initialize(db)
+        db.executescript((ROOT/'backend/migrations/001_initial.sql').read_text());family_backup.initialize(db);parental_consent.initialize(db);subscription_sync.initialize(db)
+
+        db.execute('DELETE FROM billing_tokens WHERE expires<=?',(time.time()-subscription_sync.RETENTION,))
 
         db.execute('CREATE TABLE IF NOT EXISTS password_resets (token TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE, expires REAL NOT NULL)')
 
@@ -223,6 +229,13 @@ def validate_content(data,db,production=True):
 def tester_access_enabled():
     return os.getenv('WOPH_TESTER_ACCESS')=='1'
 
+def billing_mode(account):
+    configured=os.getenv('WOPH_BILLING','development')
+    if configured=='google-qa':
+        allowed={email.strip().casefold() for email in os.getenv('WOPH_BILLING_QA_EMAILS','').split(',') if email.strip()}
+        return 'google' if account['email'].casefold() in allowed else 'disabled'
+    return configured
+
 def premium_until(db,account):
     now=time.time()
     paid=db.execute("SELECT expires FROM entitlements WHERE account_id=? AND expires>? AND state IN ('active','canceled','grace')",(account,now)).fetchone()
@@ -234,11 +247,10 @@ def entitled(db,account):
 
 def verify_google_subscription(token,account_id):
 
-    # Access token supplied by a server-side credential refresher, never by the app.
-
-    access=os.getenv('GOOGLE_PLAY_ACCESS_TOKEN');package=os.getenv('ANDROID_PACKAGE','com.zeka.woph')
-
-    if not access:raise APIError(503,'Google Play verification is not configured')
+    # Refresh short-lived OAuth tokens from a server-only, restricted identity.
+    try:access=access_token()
+    except CredentialUnavailable:raise APIError(503,'Google Play verification is not configured') from None
+    package='com.zeka.woph'
 
     from urllib.parse import quote
 
@@ -249,6 +261,9 @@ def verify_google_subscription(token,account_id):
         with urlopen(req,timeout=15) as res:data=json.load(res)
 
     except Exception:raise APIError(502,'Google verification unavailable')
+
+    if os.getenv('WOPH_BILLING')=='google-qa' and 'testPurchase' not in data:
+        raise APIError(403,'Only Google Play license-test purchases are accepted during billing QA')
 
     try:return validate_subscription(data,account_id)
 
@@ -391,7 +406,7 @@ class Handler(SimpleHTTPRequestHandler):
             for p in profiles:p['settings']=json.loads(p['settings'])
             premium_expiry=premium_until(db,a['id'])
 
-            return self.json({'id':a['id'],'email':a['email'],'emailVerified':bool(db.execute('SELECT 1 FROM verified_accounts WHERE account_id=?',(a['id'],)).fetchone()),'verificationRequired':MODE=='production','backupAvailable':family_backup.status(db,a['id'])['available'],'role':a['role'],'parentUnlocked':a['parent_until']>time.time(),'profiles':profiles,'premium':bool(premium_expiry),'premiumUntil':premium_expiry,'testerAccessEnabled':tester_access_enabled(),'billingMode':os.getenv('WOPH_BILLING','development'),'parentalConsent':parental_consent.status(db,a['id'],MODE=='production')})
+            return self.json({'id':a['id'],'email':a['email'],'emailVerified':bool(db.execute('SELECT 1 FROM verified_accounts WHERE account_id=?',(a['id'],)).fetchone()),'verificationRequired':MODE=='production','backupAvailable':family_backup.status(db,a['id'])['available'],'role':a['role'],'parentUnlocked':a['parent_until']>time.time(),'profiles':profiles,'premium':bool(premium_expiry),'premiumUntil':premium_expiry,'testerAccessEnabled':tester_access_enabled(),'billingMode':billing_mode(a),'parentalConsent':parental_consent.status(db,a['id'],MODE=='production')})
 
         if path=='/api/parent/consent/status':
 
@@ -815,23 +830,19 @@ class Handler(SimpleHTTPRequestHandler):
 
             self.account(db,parent=True)
 
-            if os.getenv('WOPH_BILLING','development')!='google':raise APIError(503,'Development build: real purchases disabled')
+            if billing_mode(a)!='google':raise APIError(503,'Development build: real purchases disabled')
 
-            token=str(d['purchaseToken']);state,expires=verify_google_subscription(token,a['id']);token_hash=digest(token)
+            token=d.get('purchaseToken')
+            if not isinstance(token,str) or not 1<=len(token)<=8192 or any(ord(c)<33 or ord(c)>126 for c in token):raise APIError(400,'Invalid purchase token')
+            state,expires=verify_google_subscription(token,a['id']);token_hash=digest(token)
 
             owner=db.execute('SELECT account_id FROM entitlements WHERE token_hash=?',(token_hash,)).fetchone()
 
             if owner and owner['account_id']!=a['id']:raise APIError(403,'Purchase already linked')
 
-            db.execute('''INSERT INTO entitlements VALUES(?,?,?,?,?)
-                ON CONFLICT(account_id) DO UPDATE SET
-                    provider=excluded.provider,state=excluded.state,expires=excluded.expires,token_hash=excluded.token_hash
-                WHERE entitlements.token_hash=excluded.token_hash
-                    OR entitlements.provider!='google'
-                    OR entitlements.state NOT IN ('active','canceled','grace')
-                    OR entitlements.expires<=?
-                    OR excluded.expires>=entitlements.expires''',
-                (a['id'],'google',state,expires,token_hash,time.time()))
+            subscription_sync.apply_entitlement(db,a['id'],token_hash,state,expires,time.time())
+            if os.getenv('WOPH_BILLING_TOKEN_STORAGE')=='1':
+                subscription_sync.remember(db,family_backup.key(DB,MODE),a['id'],token,state,expires)
             return self.json({'premium':entitled(db,a['id'])})
 
         if path.startswith('/api/admin/'):

@@ -7,7 +7,7 @@
   'listen-point':{id:'WOPH.LANG.04',goal:'Recognise familiar spoken words and select their pictures.',readiness:'Can listen and point.',refs:['early','paud']},
   'word-endings':{id:'WOPH.PA.03',goal:'Identify the printed ending of a familiar spoken word.',readiness:'Can compare short written chunks with support.',refs:['early','foundation']},
 
-  blending:{id:'WOPH.DEC.01',goal:'Blend familiar sound–letter patterns with adult support.',readiness:'Familiar with the sounds in the selected word.',refs:['early','foundation']},
+  blending:{id:'WOPH.DEC.01',goal:'Listen to individual sounds and blend them into a familiar word.',readiness:'Familiar with the sounds in the selected word.',refs:['early','foundation']},
   'sound-hunt':{id:'WOPH.PA.01',goal:'Compare the initial sounds of familiar spoken words.',readiness:'Understands the picture vocabulary.',refs:['early','foundation','paud']},
   syllables:{id:'WOPH.PA.02',goal:'Notice syllable beats in familiar words.',readiness:'Can join in a spoken word and a tapping game.',refs:['early','foundation','paud']},
   transform:{id:'WOPH.ENC.02',goal:'Change one grapheme to make a different word.',readiness:'Can identify the component sounds; not an entry activity for every toddler.',refs:['foundation','primary']},
@@ -179,7 +179,9 @@
    rounds=[...bank.map(w=>({word:w.word,art:w.art,parts:beats[lang][w.word]})),...extra.map(([word,art,parts])=>({word,art,parts}))].map(w=>({...w,type:'beats',question:en?'Tap the word beats':'Ketuk suku katanya',answer:w.parts.length,assessment:'syllable-count',readiness:w.parts.length===1?'one-beat':'multiple-beats'}));
   }
   else if(engine==='blending'){
-   const extra=en?[['cup','cup'],['hat','hat'],['hen','hen'],['map','map'],['bag','bag'],['ant','ant'],['pen','pen']]:[['buku','book'],['kaki','foot'],['peta','map'],['mata','eyes'],['roda','wheel'],['meja','table'],['baju','shirt'],['topi','hat'],['ikan','fish'],['bola','ball'],['mobil','car'],['pena','pen'],['ubi','yam']];const selected=[...new Map([...bank.filter(w=>w.word.length<=3),...extra.map(([word,art])=>({word,art}))].map(w=>[w.word,w])).values()];rounds=selected.map((w,i)=>({type:'blend',question:en?'Slide, blend, discover':'Geser, satukan, temukan',word:w.word,parts:[...w.word],answer:w.word,choices:shuffled([w,...selected.filter(x=>x.word!==w.word).slice(0,2)],i+1).map(x=>({value:x.word,label:x.word,art:x.art})),assessment:'supported-blending',requiresAdultSounds:true,graphemes:[...w.word]}));
+   // Authored sounds per word: letter names are never used as phonics audio.
+   const sounds=en?{cat:['k','æ','t'],sun:['s','ʌ','n'],bus:['b','ʌ','s'],yam:['j','æ','m'],cup:['k','ʌ','p'],hat:['h','æ','t'],hen:['h','ɛ','n'],map:['m','æ','p'],bag:['b','æ','ɡ'],ant:['æ','n','t'],pen:['p','ɛ','n']}:{api:['a','p','i'],ubi:['u','b','i'],bus:['b','u','s'],buku:['b','u','k','u'],kaki:['k','a','k','i'],peta:['p','ə','t','a'],mata:['m','a','t','a'],roda:['r','o','d','a'],meja:['m','e','dʒ','a'],baju:['b','a','dʒ','u'],topi:['t','o','p','i'],ikan:['i','k','a','n'],bola:['b','o','l','a'],mobil:['m','o','b','i','l'],pena:['p','e','n','a']};
+   const extra=en?[['cup','cup'],['hat','hat'],['hen','hen'],['map','map'],['bag','bag'],['ant','ant'],['pen','pen']]:[['buku','book'],['kaki','foot'],['peta','map'],['mata','eyes'],['roda','wheel'],['meja','table'],['baju','shirt'],['topi','hat'],['ikan','fish'],['bola','ball'],['mobil','car'],['pena','pen'],['ubi','yam']];const selected=[...new Map([...bank.filter(w=>w.word.length<=3),...extra.map(([word,art])=>({word,art}))].map(w=>[w.word,w])).values()];rounds=selected.map((w,i)=>({type:'blend',question:en?'Slide, blend, discover':'Geser, satukan, temukan',word:w.word,parts:[...w.word],answer:w.word,choices:shuffled([w,...selected.filter(x=>x.word!==w.word).slice(0,2)],i+1).map(x=>({value:x.word,label:x.word,art:x.art})),assessment:'audio-supported-blending',requiresAdultSounds:false,phonemes:sounds[w.word],graphemes:[...w.word]}));
   }else if(engine==='transform'){
    const pairs=en?[['cat','hat',0],['sun','fun',0],['bus','bun',2],['mat','cat',0],['pan','van',0],['hat','hot',1],['pan','pen',1],['cat','cap',2],['sit','sat',1],['pet','pot',1],['bed','red',0],['pin','pan',1]]:[['tali','tari',2],['batu','baju',2],['sapi','sapu',3],['buku','buka',3],['paku','palu',2],['kaki','kaku',3],['satu','sate',3],['pita','pipa',2],['kota','kata',1],['mata','masa',2],['tahu','tamu',2],['bisa','busa',1]];
    rounds=pairs.map(([from,word,index],i)=>({type:'transform',question:en?'Make a new word':'Buat kata baru',from,word,index,answer:word[index],choices:choices(word[index],[from[index],en?'m':'n','s','b'],i+1),assessment:'grapheme-change',graphemes:[...new Set([...from,...word])]}));
@@ -213,5 +215,16 @@
   }else if(engine==='my-book')rounds=[{type:'create',question:en?'Make your little book':'Buat buku kecilmu',assessment:'creative-composition'}];
   return {id:`${lang}:${worldId||'starter'}:${engine}:v1`,engine,language:lang,worldId,objective:objectives[engine],review:'pilot-needs-educator-and-audio-review',rounds:rounds.map((r,i)=>({...r,id:`${lang}:${worldId||'starter'}:${engine}:${r.type==='order'?r.worldId+':'+r.sentence:i}`,objectiveId:objectives[engine]?.id}))};
  }
- const api={refs,objectives,vocabulary,beats,scenarios,makeCourse};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.WophLiteracyContent=api;
+ const bookProps={
+  market:['apple','bag','banana'],school:['book','pen','bag'],park:['ball','hat','puppy'],
+  home:['cup','lamp','teddy'],garden:['seed','leaf','butterfly'],farm:['hen','rabbit','carrot'],
+  kitchen:['cup','banana','carrot'],zoo:['zebra','elephant','tiger'],clinic:['teddy','book','cup'],
+  fire:['helmet','wheel','bag'],workshop:['wheel','car','helmet'],transport:['bus','map','bag']
+ };
+ const bookCharacters=['Wopi','Bipi','Mimo','Lumi'];
+ function bookLines(language,place,character,word){
+  const where={market:'the market',school:'school',park:'the park',home:'home',garden:'the garden',farm:'the farm',kitchen:'the kitchen',clinic:'the clinic',fire:'the fire station',workshop:'the workshop',zoo:'the zoo',transport:'the bus stop'};
+  return language==='id'?[`${character} berada di ${place.name.id.toLowerCase()}.`,`${character} melihat ${word}.`,`${character} berkata halo.`]:[`${character} is at ${where[place.id]}.`,`${character} sees ${word==='sun'?'the':/^[aeiou]/i.test(word)?'an':'a'} ${word}.`,`${character} says hello.`];
+ }
+ const api={refs,objectives,vocabulary,beats,scenarios,makeCourse,bookProps,bookCharacters,bookLines};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.WophLiteracyContent=api;
 })(typeof window!=='undefined'?window:globalThis);

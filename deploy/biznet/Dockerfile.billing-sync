@@ -1,0 +1,6 @@
+# Small upgrade preserving the already-reviewed Alpha 8 learning assets.
+FROM woph-account:play-auth-20261125
+USER root
+COPY backend /srv/woph/backend
+COPY app/privacy.html /srv/woph/app/privacy.html
+USER 10001:10001

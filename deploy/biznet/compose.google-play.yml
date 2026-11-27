@@ -1,0 +1,11 @@
+# Add only after registering a restricted WOPH service account in Play Console.
+# Credentials remain a read-only Docker secret, never an image layer/env value.
+services:
+  api:
+    environment:
+      GOOGLE_PLAY_SERVICE_ACCOUNT_FILE: /run/secrets/google_play
+    secrets:
+      - google_play
+secrets:
+  google_play:
+    file: ${WOPH_GOOGLE_PLAY_SECRET_FILE:?Set server-only WOPH service account JSON path}

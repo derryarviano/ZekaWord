@@ -37,6 +37,7 @@ android {
             minifyEnabled false
             signingConfig signingConfigs.upload
             manifestPlaceholders = [cleartext:'false']
+            buildConfigField 'boolean', 'BILLING_ENABLED', 'true'
         }
         connectedPreview {
             initWith debug
@@ -51,7 +52,7 @@ android {
             initWith release
             versionNameSuffix '-rc'
             matchingFallbacks = ['release']
-            buildConfigField 'boolean', 'BILLING_ENABLED', 'false'
+            buildConfigField 'boolean', 'BILLING_ENABLED', (System.getenv('WOPH_ENABLE_BILLING_QA') == '1').toString()
             buildConfigField 'boolean', 'CLOSED_TESTING', 'true'
         }
     }
@@ -75,10 +76,23 @@ tasks.configureEach { task ->
     }
 }
 tasks.register('preparePreviewAssets', Sync) {
+    // Package the same referenced narration as a release, including newly
+    // repaired phonics. Superseded recordings stay in source for comparison.
+    def narratorDir = file('../prototype/assets/audio/narrator')
+    def narrationIndexes = ['expanded-manifest.json', 'guide-manifest.json', 'manifest.json', 'piper-preview-manifest.json']
+    def narrationFiles = narrationIndexes.collectMany { index ->
+        new groovy.json.JsonSlurper().parse(new File(narratorDir, index)).values().toList()
+    }.toSet()
+    narrationFiles.each { name ->
+        if (!(name ==~ /[-a-z0-9]+\.mp3/) || !new File(narratorDir, name).isFile()) {
+            throw new GradleException('Invalid or missing preview narration asset')
+        }
+    }
     from('../prototype') {
         caseSensitive = false
         include '*.html', '*.js', '*.css', 'assets/**'
         exclude '**/.env', '**/.env.*', '**/*.env'
+        exclude { details -> details.relativePath.pathString.startsWith('assets/audio/narrator/') && details.name.endsWith('.mp3') && !narrationFiles.contains(details.name) }
         exclude 'pet-player.js', 'pet-player.css', 'assets/engine-icons/pet-care.svg', 'assets/**/*-v2.png', 'assets/ornaments/neighborhood-park-concept-v1.png'
         exclude 'pet-care-review.*', 'pet-fit-review.*', 'wardrobe-assets.html', 'wardrobe-3d.js', 'assets/wardrobe/models/**', 'assets/wardrobe/icons/**', 'assets/vendor/model-viewer*', 'assets/pet-2d/hamster-expressions-v1.png'
     }

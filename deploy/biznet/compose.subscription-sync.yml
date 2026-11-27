@@ -1,0 +1,6 @@
+# Owner approved encrypted receipt retention on 25 November 2026.
+# Does not enable checkout: WOPH_BILLING remains inherited from the base config.
+services:
+  api:
+    environment:
+      WOPH_BILLING_TOKEN_STORAGE: '1'

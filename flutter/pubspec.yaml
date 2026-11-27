@@ -1,0 +1,61 @@
+name: woph
+description: Native Flutter migration of WOPH
+publish_to: none
+version: 0.4.0+13
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.2.0
+  shared_preferences: ^2.5.3
+  audioplayers: ^6.5.1
+  http: ^1.4.0
+  crypto: ^3.0.6
+  flutter_secure_storage: ^9.2.4
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content.json
+    - assets/migration-manifest.json
+    - assets/art//
+    - assets/art/audio/
+    - assets/art/audio/narrator/
+    - assets/art/audio/sfx/
+    - assets/art/category-icons/
+    - assets/art/characters/
+    - assets/art/count/
+    - assets/art/engine-icons/
+    - assets/art/fonts/
+    - assets/art/icons/
+    - assets/art/letter-toys-v2/
+    - assets/art/letter-toys/
+    - assets/art/ornaments/
+    - assets/art/pet-2d/
+    - assets/art/pet-2d/controls/
+    - assets/art/pet-2d/scenes/
+    - assets/art/pet-2d/wardrobe/
+    - assets/art/pet-2d/wardrobe/icons/
+    - assets/art/pet-2d/wardrobe/worn/
+    - assets/art/phosphor/
+    - assets/art/spelling/
+    - assets/art/spelling/letters-v1/
+    - assets/art/story-scenes/
+    - assets/art/ui-3d/
+    - assets/art/vendor/
+    - assets/art/wardrobe/icons/
+    - assets/art/words/
+    - assets/art/worlds/
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/art/fonts/fredoka-variable.ttf
+    - family: Andika
+      fonts:
+        - asset: assets/art/fonts/Andika-Regular.ttf
+        - asset: assets/art/fonts/Andika-Bold.ttf
+          weight: 700

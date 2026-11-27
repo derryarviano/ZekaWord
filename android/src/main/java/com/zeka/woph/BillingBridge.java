@@ -6,6 +6,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.Collections;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /** Google supplies eligible offers and prices. The backend grants account access. */
@@ -14,21 +16,23 @@ public final class BillingBridge implements PurchasesUpdatedListener {
     private final Activity activity;
     private final Consumer<JSONObject> callback;
     private final BillingClient client;
-    private boolean ready = false;
+    private final Set<String> acknowledged = new HashSet<>();
 
     public BillingBridge(Activity activity, Consumer<JSONObject> callback) {
         this.activity = activity;
         this.callback = callback;
         client = BillingClient.newBuilder(activity)
                 .setListener(this)
+                .enableAutoServiceReconnection()
                 .enablePendingPurchases(PendingPurchasesParams.newBuilder()
                         .enableOneTimeProducts().build())
                 .build();
         client.startConnection(new BillingClientStateListener() {
             public void onBillingSetupFinished(BillingResult result) {
-                ready = result.getResponseCode() == BillingClient.BillingResponseCode.OK;
+                // Requests receive their own result. Do not cache readiness: it
+                // becomes stale when Play reconnects after a service disconnect.
             }
-            public void onBillingServiceDisconnected() { ready = false; }
+            public void onBillingServiceDisconnected() { }
         });
     }
 
@@ -46,8 +50,9 @@ public final class BillingBridge implements PurchasesUpdatedListener {
     }
 
     private void query(String product, Consumer<ProductDetails> action) {
-        if (!ready) { status("error", "store-unavailable"); return; }
         if (!PRODUCT.equals(product)) { status("error", "product-unavailable"); return; }
+        // Calling the API lets BillingClient 8 reconnect automatically. An early
+        // readiness guard would prevent that recovery and make Retry ineffective.
         QueryProductDetailsParams.Product item = QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(product).setProductType(BillingClient.ProductType.SUBS).build();
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder()
@@ -75,6 +80,7 @@ public final class BillingBridge implements PurchasesUpdatedListener {
                     for (ProductDetails.PricingPhase phase : offer.getPricingPhases().getPricingPhaseList()) {
                         JSONObject price = new JSONObject();
                         price.put("formattedPrice", phase.getFormattedPrice());
+                        price.put("priceMicros", phase.getPriceAmountMicros());
                         price.put("billingPeriod", phase.getBillingPeriod());
                         price.put("billingCycleCount", phase.getBillingCycleCount());
                         price.put("recurrenceMode", phase.getRecurrenceMode());
@@ -142,12 +148,12 @@ public final class BillingBridge implements PurchasesUpdatedListener {
     }
 
     public void restore() {
-        if (!ready) { status("error", "store-unavailable"); return; }
+        // Let automatic reconnection run before reporting a restore failure.
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder()
                 .setProductType(BillingClient.ProductType.SUBS).build(), (result, purchases) -> {
             if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
                 status("error", "restore-unavailable");
-            } else if (purchases.isEmpty()) {
+            } else if (purchases == null || purchases.isEmpty()) {
                 status("restore-empty", "restore-empty");
             } else {
                 onPurchasesUpdated(result, purchases);
@@ -168,6 +174,7 @@ public final class BillingBridge implements PurchasesUpdatedListener {
         boolean matchedProduct = false;
         for (Purchase purchase : purchases) {
             if (!purchase.getProducts().contains(PRODUCT)) continue;
+            if (purchase.isAcknowledged()) acknowledged.add(purchase.getPurchaseToken());
             matchedProduct = true;
             if (purchase.getPurchaseState() != Purchase.PurchaseState.PURCHASED) {
                 status("pending", "purchase-pending");
@@ -185,9 +192,12 @@ public final class BillingBridge implements PurchasesUpdatedListener {
 
     // Called only after the authenticated backend verifies entitlement.
     public void acknowledge(String token) {
+        if (acknowledged.contains(token)) return;
         client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder()
                 .setPurchaseToken(token).build(), result -> {
-            if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+            if (result.getResponseCode() == BillingClient.BillingResponseCode.OK) {
+                acknowledged.add(token);
+            } else {
                 status("error", "acknowledgement-unavailable");
             }
         });

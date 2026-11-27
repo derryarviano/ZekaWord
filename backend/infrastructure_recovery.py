@@ -58,7 +58,14 @@ def snapshot(db,state,folder,keyfile,now=None):
         fd,temp=tempfile.mkstemp(prefix='.woph-snapshot-',dir=folder);os.close(fd)
         source=sqlite3.connect(Path(db).resolve().as_uri()+'?mode=ro',uri=True)
         target=sqlite3.connect(temp)
-        try:source.backup(target)
+        try:
+            source.backup(target)
+            # Receipts are not included in recovery copies or progress backups.
+            if target.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='billing_tokens'").fetchone():
+                target.execute('PRAGMA secure_delete=ON')
+                target.execute('DELETE FROM billing_tokens')
+                target.commit()
+                target.execute('VACUUM')
         finally:target.close();source.close()
         payload=Path(temp).read_bytes();nonce=secrets.token_bytes(12)
         meta={'format':1,'country':'ID','created':now,'expires':now+RETENTION,'epoch':epoch,'nonce':base64.b64encode(nonce).decode(),'sha256':hashlib.sha256(payload).hexdigest()}
@@ -89,9 +96,13 @@ def prepare_restore(source,state,keyfile,output,now=None):
             assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
             assert not db.execute('PRAGMA foreign_key_check').fetchall()
             # Restored sessions / action links must never become valid again.
-            for table in ['sessions','password_resets','verification_tokens']:
+            for table in ['sessions','password_resets','verification_tokens','billing_tokens']:
                 if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():db.execute('DELETE FROM '+table)
             db.commit()
+            # Receipt-less recovered entitlements need an authoritative Play restore.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='entitlements'").fetchone():
+                db.execute("UPDATE entitlements SET state='pending',expires=0 WHERE provider='google'")
+                db.commit()
         finally:db.close()
         if read_epoch(state)!=epoch:raise ValueError('Deletion occurred during restore preparation')
     except Exception:

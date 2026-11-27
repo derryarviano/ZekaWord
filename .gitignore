@@ -58,3 +58,7 @@ tmp/
 
 /release/
 /prompt.txt
+
+# Local Flutter review output; source and runtime assets remain versioned.
+/flutter/qa/
+/flutter/test/failures/

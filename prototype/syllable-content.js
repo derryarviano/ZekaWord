@@ -1,7 +1,7 @@
 /* Authored syllable chunks: written chunks are not Indonesian respellings of English. */
 (function(root){
  const en=[
- ['hello','he|llo','hə|ləʊ','wopi-professor-v1.webp'],['morning','mor|ning','mɔːɹ|nɪŋ','worlds/park-3d-v1.webp'],
+ ['hello','he|llo','hə|loʊ','wopi-professor-v1.webp'],['morning','mor|ning','mɔːɹ|nɪŋ','worlds/park-3d-v1.webp'],
  ['apple','ap|ple','æp|əl','apple'],['apples','ap|ples','æp|əlz','apple',2],['rabbit','rab|bit','ɹæb|ɪt','rabbit'],['rabbits','rab|bits','ɹæb|ɪts','rabbit',2],
  ['kitten','kit|ten','kɪt|ən','cat'],['kittens','kit|tens','kɪt|ənz','cat',2],['puppy','pup|py','pʌp|i','puppy'],['puppies','pup|pies','pʌp|iz','puppy',2],
  ['teddy','ted|dy','tɛd|i','teddy'],['teddies','ted|dies','tɛd|iz','teddy',2],['zebra','ze|bra','ziː|bɹə','zebra'],['zebras','ze|bras','ziː|bɹəz','zebra',2],

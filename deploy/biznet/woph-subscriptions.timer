@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh WOPH Play subscriptions every minute (receipts due every five minutes)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+RandomizedDelaySec=5
+Persistent=true
+
+[Install]
+WantedBy=timers.target

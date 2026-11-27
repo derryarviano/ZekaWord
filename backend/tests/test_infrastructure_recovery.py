@@ -56,4 +56,21 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):recovery.prepare_restore(snap,self.state,self.key,out)
         self.assertEqual(out.read_text(),'keep')
 
+    def test_receipts_excluded_and_restored_paid_access_requires_verification(self):
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.executescript("CREATE TABLE billing_tokens(ciphertext BLOB);INSERT INTO billing_tokens VALUES('receipt-secret-sentinel');CREATE TABLE entitlements(provider TEXT,state TEXT,expires REAL);INSERT INTO entitlements VALUES('google','active',9999999999);")
+        snap=self.snapshot();out=self.root/'receipts.sqlite3'
+        # Inspect the decrypted snapshot before restore sanitation as well.
+        import zlib
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        meta,aad,encrypted=recovery.header(snap)
+        plain=zlib.decompress(AESGCM(recovery.key(self.key)).decrypt(base64.b64decode(meta['nonce']),encrypted,aad))
+        self.assertNotIn(b'receipt-secret-sentinel',plain)
+        recovery.prepare_restore(snap,self.state,self.key,out)
+        with closing(sqlite3.connect(out)) as db, db:
+            self.assertEqual(db.execute('SELECT count(*) FROM billing_tokens').fetchone()[0],0)
+            self.assertEqual(db.execute('SELECT state,expires FROM entitlements').fetchone(),('pending',0))
+        with closing(sqlite3.connect(self.db)) as db, db:
+            self.assertEqual(db.execute('SELECT count(*) FROM billing_tokens').fetchone()[0],1)
+
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,6 @@
+# Apply only for supervised Google Play license testing. No public billing.
+services:
+  api:
+    environment:
+      WOPH_BILLING: google-qa
+      WOPH_BILLING_QA_EMAILS: ${WOPH_BILLING_QA_EMAILS:?Specify the approved parent QA email list}

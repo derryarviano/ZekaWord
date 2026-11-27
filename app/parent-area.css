@@ -1,0 +1,77 @@
+/* Adult account tasks: independent from oversized child-game controls. */
+.parent-dashboard {
+  --parent-surface: #fffefa;
+  --parent-ink: #17334c;
+  --parent-muted: #4d5c68;
+  --parent-accent: #56398f;
+  --parent-outline: #c9bed8;
+  --parent-gap: 16px;
+  max-width: 960px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+  background: var(--cream);
+  font: 16px/1.5 var(--letters);
+  color: var(--parent-ink);
+}
+.parent-dashboard h1 { font: 700 26px/1.25 var(--letters); }
+.parent-dashboard h2 { font: 700 21px/1.35 var(--letters); }
+.parent-dashboard h3 { font: 700 19px/1.4 var(--letters); }
+.parent-dashboard p { font: 16px/1.55 var(--letters); margin: 8px 0; overflow-wrap: break-word; }
+.parent-dashboard a { color: var(--parent-accent); text-underline-offset: 3px; }
+.parent-dashboard .panel { padding: 18px; border-radius: 24px; background: var(--parent-surface); border: 1px solid var(--parent-outline); }
+.parent-dashboard button { min-height: 48px; font: 400 16px/1.4 var(--letters); padding: 12px 16px; border-radius: 16px; box-shadow: none; }
+.parent-dashboard .primary { background: var(--parent-accent); background-image: none; color: white; border: 2px solid var(--parent-accent); }
+.parent-dashboard .secondary { background: var(--lavender); background-image: none; color: var(--parent-accent); border: 1px solid var(--parent-outline); }
+.parent-dashboard button:disabled { opacity: .58; cursor: not-allowed; }
+.parent-dashboard .parent-dashboard-header { align-items: center; }
+.parent-dashboard .parent-dashboard-header > button { max-width: 40%; padding: 10px 12px; font-size: 14px; }
+.parent-dashboard .parent-account-email { font-size: 14px; overflow-wrap: anywhere; }
+.parent-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.parent-shortcuts button { background: var(--parent-surface); color: var(--parent-accent); border: 1px solid var(--parent-outline); padding: 10px 4px; font-size: 14px; }
+.parent-dashboard .parent-family-profiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.parent-dashboard .parent-family-profiles .profile-chip { flex: 1 1 110px; width: auto; min-height: 48px; padding: 10px 14px; }
+.parent-dashboard .parent-section { scroll-margin-top: 16px; }
+.parent-dashboard .parent-section > summary { font: 700 17px/1.4 var(--letters); min-height: 44px; }
+.parent-dashboard .parent-section[open] > summary { margin-bottom: 14px; padding-bottom: 14px; }
+.parent-dashboard #family-plans { grid-column: 1 / -1; }
+.parent-dashboard .google-checkout { display: grid; gap: 14px; max-width: 660px; margin: 0 auto; }
+.parent-dashboard .google-checkout h3, .parent-dashboard .google-checkout p { margin: 0; }
+.parent-dashboard .billing-benefits { margin: 0; padding-inline-start: 22px; font-size: 14px; line-height: 1.6; }
+.parent-dashboard .google-checkout fieldset { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.parent-dashboard .google-checkout legend { font: 700 15px/1.5 var(--letters); padding: 4px 0 10px; }
+.parent-dashboard .google-checkout .google-plan { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px; min-height: 76px; border: 2px solid var(--parent-outline); border-radius: 18px; background: var(--parent-surface); }
+.parent-dashboard .google-plan:has(input:checked) { background: var(--lavender); border-color: var(--parent-accent); }
+.parent-dashboard .google-checkout .google-plan input { width: 24px; height: 24px; min-height: 24px; flex: 0 0 24px; margin: 2px 0 0; padding: 0; accent-color: var(--parent-accent); }
+.parent-dashboard .google-plan > span { display: grid; gap: 4px; min-width: 0; font: 16px/1.45 var(--letters); overflow-wrap: break-word; }
+.parent-dashboard .google-plan strong { font: 700 17px/1.4 var(--letters); }
+.parent-dashboard .google-plan-then { font-size: 13px; color: var(--parent-muted); }
+.parent-dashboard .billing-fine-print { font-size: 13px; line-height: 1.6; color: var(--parent-muted); }
+.parent-dashboard .billing-selection { font-size: 14px; color: var(--parent-accent); }
+.parent-dashboard .billing-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.parent-dashboard .billing-tools button { flex: 1 1 160px; }
+.parent-dashboard .billing-help { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.parent-premium-page { max-width: 700px; }
+.premium-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--parent-muted); }
+.premium-page-header img { width: 112px; height: 48px; object-fit: contain; }
+.premium-page-intro { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+.premium-page-intro > img { width: 72px; height: 88px; object-fit: contain; flex-shrink: 0; }
+.premium-page-intro h1 { font-size: 25px; }
+.parent-premium-page .premium-skip { width: 100%; }
+.parent-dashboard .billing-message { font-size: 14px; color: var(--parent-accent); }
+.parent-dashboard .billing-message:empty { display: none; }
+.parent-dashboard .billing-message:not(:empty), .parent-dashboard .billing-empty { padding: 12px; border-radius: 14px; background: var(--lavender); }
+.parent-dashboard .billing-active { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: var(--mint); color: #204b32; }
+.parent-dashboard .billing-active p { font-size: 15px; }
+.parent-dashboard .billing-state-label { font: 700 14px/1.5 var(--letters); }
+.parent-dashboard .tester-invitation { margin-top: 18px; border-top: 1px solid var(--parent-outline); padding-top: 12px; }
+.parent-dashboard .tester-invitation summary { min-height: 44px; cursor: pointer; font-size: 14px; }
+.parent-dashboard .parent-account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.parent-dashboard [data-action="delete-account"], .parent-dashboard [data-action="delete-profile"] { color: var(--red); }
+.parent-dashboard :is(button, input, select, summary, a):focus-visible { outline: 3px solid var(--parent-accent); outline-offset: 3px; }
+@media (max-width: 380px) {
+  .parent-dashboard { padding-inline: 14px; }
+  .parent-dashboard .panel { padding: 14px; }
+  .parent-dashboard .parent-dashboard-header { flex-wrap: wrap; }
+  .parent-dashboard .parent-dashboard-header > button { max-width: none; }
+}
+@media (min-width: 760px) { .parent-dashboard .parent-sections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .parent-dashboard *, .parent-dashboard *::before, .parent-dashboard *::after { animation: none; transition: none; scroll-behavior: auto; } }
