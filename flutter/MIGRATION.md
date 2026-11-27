@@ -25,3 +25,5 @@ Content is exported by `node scripts/export-flutter-content.cjs`. No `.env`, sig
 - Fixed language-selector overflow, enlarged text layout on activity cards, undersized spelling glyphs and overly long hamster blinks.
 - Asset export retains 3,613 approved runtime files (~93 MB). Canonical source assets remain intact.
 - No physical Android device is currently attached. Device billing, real audio/microphone, restore/import and upgrade validation remain required before switching the public package to Flutter.
+- Android debug preview compiled successfully from the F: source: `output/WOPH-Flutter-Preview-v13-20261127.apk`, 259,203,862 bytes, SHA-256 `23be751b97babcf4ead8146e91316a3bda6867b5db70da8171effc7e8fcb7929`. Package `com.zeka.woph.flutterpreview`, version 0.4.0 (13), min SDK 26, target SDK 36. This debug APK is not a Play production artifact.
+- APK archive inspection found no `.env`, private-key containers or keystores; 3,170 MP3 clips are bundled. Static analysis completed with no issues.
