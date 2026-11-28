@@ -1,0 +1,168 @@
+import 'domain.dart';
+import 'services.dart';
+
+/// Learning-path progress, stickers and speaking statistics.
+///
+/// Everything is derived from the practice sessions the app already stores
+/// and backs up, so no new personal data or storage format is introduced.
+/// Speaking statistics use only the recorded tier per word — never a
+/// transcript or audio.
+abstract final class Progress {
+  static const lessonsPerSticker = 5;
+
+  /// Approved 3D word art used as collectable stickers, in reward order.
+  static const stickers = [
+    'cat',
+    'sun',
+    'rabbit',
+    'apple',
+    'bus',
+    'butterfly',
+    'elephant',
+    'fish',
+    'moon',
+    'teddy',
+    'tiger',
+    'zebra',
+    'banana',
+    'ball',
+    'dog',
+    'hen',
+    'snake',
+    'puppy',
+    'carrot',
+    'cloud',
+    'leaf',
+    'lemon',
+    'car',
+    'hat',
+  ];
+
+  static Iterable<Json> _completed(FamilyStore s, {bool anyLanguage = false}) =>
+      s.sessions.where(
+        (r) =>
+            r['profileId'] == s.profileId &&
+            (anyLanguage || r['language'] == s.language) &&
+            r['status'] == 'completed',
+      );
+
+  /// Stars for one finished lesson: the rounded average of its rounds.
+  static int sessionStars(Json session) {
+    final answers = (session['answers'] as List? ?? const []);
+    if (answers.isEmpty) return 3;
+    final total = answers.fold<int>(
+      0,
+      (n, a) => n + (((a as Map)['stars'] as num?)?.toInt() ?? 3),
+    );
+    return (total / answers.length).round().clamp(1, 3);
+  }
+
+  /// Best stars earned for [mission] inside [world]; 0 when not yet played.
+  static int best(FamilyStore s, String world, String mission) {
+    var stars = 0;
+    for (final r in _completed(s)) {
+      if (r['worldId'] == world && r['activityId'] == mission) {
+        final v = sessionStars(r);
+        if (v > stars) stars = v;
+      }
+    }
+    return stars;
+  }
+
+  static List<int> worldStars(FamilyStore s, Json world) => [
+    for (final m in (world['missions'] as List).cast<String>())
+      best(s, world['id'] as String, m),
+  ];
+
+  /// Index of the next node to play: the first one without stars.
+  static int currentIndex(List<int> stars) {
+    final i = stars.indexWhere((v) => v == 0);
+    return i < 0 ? stars.length : i;
+  }
+
+  /// A small, achievable daily goal for 2–5 year olds.
+  static const dailyGoal = 3;
+
+  /// Lessons finished today (local calendar day of [now]).
+  static int lessonsToday(FamilyStore s, DateTime now) {
+    final start = DateTime(now.year, now.month, now.day).millisecondsSinceEpoch;
+    final end = DateTime(
+      now.year,
+      now.month,
+      now.day + 1,
+    ).millisecondsSinceEpoch;
+    return _completed(s, anyLanguage: true).where((r) {
+      final t = ((r['completedAt'] ?? 0) as num).toInt();
+      return t >= start && t < end;
+    }).length;
+  }
+
+  static int lessonsDone(FamilyStore s) =>
+      _completed(s, anyLanguage: true).length;
+  static int stickersEarned(FamilyStore s) =>
+      (lessonsDone(s) ~/ lessonsPerSticker).clamp(0, stickers.length);
+  static int lessonsToNextSticker(FamilyStore s) =>
+      lessonsPerSticker - lessonsDone(s) % lessonsPerSticker;
+
+  /// The world to continue: the one played most recently while it still has
+  /// open nodes, otherwise the first open world the child can access.
+  static Json? continueWorld(FamilyStore s) {
+    final worlds = (s.data['catalog']['worlds'] as List).cast<Json>();
+    final open = worlds
+        .where((w) => s.access.world(w['id'] as String, s.premium))
+        .toList();
+    if (open.isEmpty) return null;
+    bool unfinished(Json w) =>
+        currentIndex(worldStars(s, w)) < (w['missions'] as List).length;
+    Json? recent;
+    var at = -1;
+    for (final r in s.sessions) {
+      if (r['profileId'] != s.profileId || r['worldId'] == null) continue;
+      final t = ((r['completedAt'] ?? r['startedAt'] ?? 0) as num).toInt();
+      if (t > at) {
+        final w = open.where((w) => w['id'] == r['worldId']).firstOrNull;
+        if (w != null) {
+          at = t;
+          recent = w;
+        }
+      }
+    }
+    if (recent != null && unfinished(recent)) return recent;
+    return open.where(unfinished).firstOrNull ?? recent ?? open.first;
+  }
+
+  /// Speaking tiers per word id, in the current language.
+  static Map<String, Map<String, int>> speechTiers(FamilyStore s) {
+    final out = <String, Map<String, int>>{};
+    for (final r in _completed(s)) {
+      for (final a in (r['answers'] as List? ?? const [])) {
+        final speech = (a as Map)['speech'];
+        if (speech is! Map || speech['tier'] == null) continue;
+        final id = '${a['questionId']}';
+        final tiers = out.putIfAbsent(id, () => {});
+        final tier = '${speech['tier']}';
+        tiers[tier] = (tiers[tier] ?? 0) + 1;
+      }
+    }
+    return out;
+  }
+
+  /// Words said clearly (great or good) at least once, newest data first.
+  static List<String> fluentWords(FamilyStore s) => [
+    for (final e in speechTiers(s).entries)
+      if ((e.value['great'] ?? 0) + (e.value['good'] ?? 0) > 0) e.key,
+  ];
+
+  /// Display word for a speaking question id in the current language.
+  static String speechWord(FamilyStore s, String id) {
+    final rows = s.data['speech'];
+    final list = rows is List
+        ? rows
+        : (rows is Map ? rows[s.language] ?? [] : []);
+    final row = (list as List)
+        .cast<Map>()
+        .where((r) => r['id'] == id)
+        .firstOrNull;
+    return '${row?[s.language == 'id' ? 'idWord' : 'enWord'] ?? id}';
+  }
+}

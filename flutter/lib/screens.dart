@@ -11,6 +11,9 @@ import 'account.dart';
 import 'premium.dart';
 import 'parent_settings.dart';
 import 'achievement.dart';
+import 'play_fx.dart';
+import 'progress.dart';
+import 'rewards.dart';
 
 void openPage(BuildContext c, Widget page) =>
     Navigator.of(c).push(MaterialPageRoute(builder: (_) => page));
@@ -111,7 +114,10 @@ class _WelcomeState extends State<WelcomeScreen> {
 
 class HomeScreen extends StatefulWidget {
   final FamilyStore store;
-  const HomeScreen({super.key, required this.store});
+
+  /// Defaults to the device clock. Tests inject a fixed local calendar date.
+  final DateTime Function()? clock;
+  const HomeScreen({super.key, required this.store, this.clock});
   @override
   State<HomeScreen> createState() => _HomeState();
 }
@@ -151,6 +157,21 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
       context,
       MaterialPageRoute(
         builder: (_) => LessonScreen(store: s, engine: id),
+      ),
+    );
+    if (mounted) {
+      setState(() {});
+      s.audio.setHome(true);
+    }
+  }
+
+  Future<void> openWorld(Json world) async {
+    await s.audio.setHome(false);
+    if (!mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => WorldScreen(store: s, world: world),
       ),
     );
     if (mounted) {
@@ -293,18 +314,42 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                                 () => activity(s.nextActivity()),
                                 icon: Icons.play_arrow_rounded,
                               ),
+                              const SizedBox(height: 6),
+                              DailyGoal(
+                                store: s,
+                                now: (widget.clock ?? DateTime.now)(),
+                              ),
                             ],
                           ),
                         ),
-                        const Art(
-                          'wopi-professor-v1.webp',
-                          width: 130,
+                        LiveWopi(
                           height: 160,
+                          semanticLabel: s.t('Wopi says hello', 'Wopi menyapa'),
+                          onTap: () => s.audio.speak(
+                            s.t(
+                              'Hello, ${s.nickname}! Let’s play!',
+                              'Halo, ${s.nickname}! Ayo bermain!',
+                            ),
+                            s.language,
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
+                if (Progress.continueWorld(s) case final world?)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                    sliver: SliverToBoxAdapter(
+                      child: ContinueCard(
+                        store: s,
+                        world: world,
+                        onOpen: () async {
+                          await openWorld(world);
+                        },
+                      ),
+                    ),
+                  ),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -326,10 +371,31 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                             });
                           }, icon: Icons.pets_rounded),
                         ),
-                        const SizedBox(width: 12),
-                        Text(
-                          '${s.pet.coins}',
-                          style: Theme.of(context).textTheme.titleLarge,
+                        const SizedBox(width: 8),
+                        Semantics(
+                          label: s.t(
+                            '${s.pet.coins} coins',
+                            '${s.pet.coins} koin',
+                          ),
+                          excludeSemantics: true,
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.monetization_on_rounded,
+                                color: Color(0xffe9a100),
+                                size: 30,
+                              ),
+                              Text(
+                                '${s.pet.coins}',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        StickerButton(
+                          store: s,
+                          onTap: () => openPage(context, StickerBook(store: s)),
                         ),
                       ],
                     ),
@@ -338,7 +404,10 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                    child: _DailyWord(store: s),
+                    child: _DailyWord(
+                      store: s,
+                      now: (widget.clock ?? DateTime.now)(),
+                    ),
                   ),
                 ),
                 for (var g = 0; g < groups.length; g++) ...[
@@ -400,10 +469,7 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                         padding: const EdgeInsets.only(bottom: 16),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(28),
-                          onTap: () => openPage(
-                            context,
-                            WorldScreen(store: s, world: w),
-                          ),
+                          onTap: () => openWorld(w),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(28),
                             child: Stack(
@@ -454,13 +520,12 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
 
 class _DailyWord extends StatelessWidget {
   final FamilyStore store;
-  const _DailyWord({required this.store});
+  final DateTime now;
+  const _DailyWord({required this.store, required this.now});
   @override
   Widget build(BuildContext context) {
     final bank = store.data['spelling'][store.language] as List,
-        word =
-            bank[DateTime.now().difference(DateTime(2026)).inDays %
-                bank.length];
+        word = bank[now.difference(DateTime(2026)).inDays % bank.length];
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -493,6 +558,36 @@ class _DailyWord extends StatelessWidget {
   }
 }
 
+/// Picture for an activity, shared by tiles and learning-path nodes.
+String activityArt(String id) {
+  const category = [
+    'uppercase',
+    'lowercase',
+    'twins',
+    'spelling',
+    'tracing',
+    'shapes',
+    'digits',
+  ];
+  if (category.contains(id)) {
+    return ['shapes', 'digits', 'tracing'].contains(id)
+        ? 'category-icons/$id-v1.png'
+        : 'category-icons/$id-3d-v2.webp';
+  }
+  if (id == 'letters') return 'category-icons/uppercase-3d-v2.webp';
+  if (id == 'speech') return 'wopi-professor-v1.webp';
+  if (id == 'word-board' || id == 'syllable-read') {
+    return 'words/book-3d-v2.webp';
+  }
+  return {
+        'read-picture': 'words/book-3d-v2.webp',
+        'story-first': 'words/ant-3d-v2.webp',
+        'listen-point': 'words/cup-3d-v2.webp',
+        'word-endings': 'words/zebra-3d-v2.webp',
+      }[id] ??
+      'engine-icons/$id-3d-v1.webp';
+}
+
 class GameTile extends StatelessWidget {
   final String id, label;
   final bool locked;
@@ -508,32 +603,7 @@ class GameTile extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    final category = [
-      'uppercase',
-      'lowercase',
-      'twins',
-      'spelling',
-      'tracing',
-      'shapes',
-      'digits',
-    ].contains(id);
-    final path = category
-        ? (['shapes', 'digits', 'tracing'].contains(id)
-              ? 'category-icons/$id-v1.png'
-              : 'category-icons/$id-3d-v2.webp')
-        : id == 'letters'
-        ? 'category-icons/uppercase-3d-v2.webp'
-        : id == 'speech'
-        ? 'wopi-professor-v1.webp'
-        : id == 'word-board' || id == 'syllable-read'
-        ? 'words/book-3d-v2.webp'
-        : {
-                'read-picture': 'words/book-3d-v2.webp',
-                'story-first': 'words/ant-3d-v2.webp',
-                'listen-point': 'words/cup-3d-v2.webp',
-                'word-endings': 'words/zebra-3d-v2.webp',
-              }[id] ??
-              'engine-icons/$id-3d-v1.webp';
+    final path = activityArt(id);
     return Semantics(
       button: true,
       label: '$label${locked ? ' · Premium' : ''}',
@@ -565,85 +635,316 @@ class GameTile extends StatelessWidget {
   }
 }
 
-class WorldScreen extends StatelessWidget {
+/// A world as a learning path: one picture node per mission, stars on the
+/// nodes already played, Wopi waiting at the next one and a gift at the end.
+/// Every node stays tappable, so no activity becomes harder to reach.
+class WorldScreen extends StatefulWidget {
   final FamilyStore store;
   final Json world;
   const WorldScreen({super.key, required this.store, required this.world});
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: world['name'][store.language],
-    child: ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: Art('worlds/${world['id']}-3d-v1.webp', height: 210),
+  State<WorldScreen> createState() => _WorldState();
+}
+
+class _WorldState extends State<WorldScreen> {
+  FamilyStore get store => widget.store;
+  Json get world => widget.world;
+
+  Future<void> play(String id, bool open) async {
+    if (!open) {
+      notice(
+        context,
+        store.t(
+          'Ask a parent about Premium',
+          'Tanyakan Premium kepada orang tua',
         ),
-        const SizedBox(height: 14),
-        // Pre-readers navigate by pictures: tap the line to hear it.
-        InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () =>
-              store.audio.speak(world['line'][store.language], store.language),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              children: [
-                const WophIcon(Icons.volume_up_rounded, size: 34),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    world['line'][store.language],
-                    style: Theme.of(context).textTheme.titleLarge,
+      );
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            LessonScreen(store: store, engine: id, world: world['id']),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final missions = (world['missions'] as List).cast<String>();
+    final stars = Progress.worldStars(store, world);
+    final current = Progress.currentIndex(stars);
+    final open = store.access.world(world['id'], store.premium);
+    final names = {
+      for (final e in store.data['catalog']['engines'] as List)
+        e['id']: e['name'][store.language],
+    };
+    const lanes = [-.55, 0.0, .55, 0.0];
+    return PageFrame(
+      title: world['name'][store.language],
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(32),
+            child: Art('worlds/${world['id']}-3d-v1.webp', height: 170),
+          ),
+          const SizedBox(height: 10),
+          // Pre-readers navigate by pictures: tap the line to hear it.
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => store.audio.speak(
+              world['line'][store.language],
+              store.language,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  const WophIcon(Icons.volume_up_rounded, size: 34),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      world['line'][store.language],
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (context, c) {
-            final columns = c.maxWidth > 700 ? 4 : (c.maxWidth > 420 ? 3 : 2);
-            final missions = (world['missions'] as List).cast<String>();
-            final open = store.access.world(world['id'], store.premium);
-            return GridView.count(
-              crossAxisCount: columns,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: .82,
+          const SizedBox(height: 12),
+          for (final (i, id) in missions.indexed) ...[
+            if (i > 0) _PathDots(from: lanes[(i - 1) % 4], to: lanes[i % 4]),
+            Align(
+              alignment: Alignment(lanes[i % 4], 0),
+              child: _PathNode(
+                art: activityArt(id),
+                label: '${names[id] ?? id}',
+                stars: stars[i],
+                current: i == current && open,
+                locked: !open,
+                store: store,
+                onTap: () => play(id, open),
+              ),
+            ),
+          ],
+          _PathDots(from: lanes[(missions.length - 1) % 4], to: 0),
+          Center(
+            child: _WorldGift(
+              store: store,
+              done: current >= missions.length,
+              stars: stars.fold<int>(0, (a, b) => a + b),
+              max: missions.length * 3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PathNode extends StatelessWidget {
+  final String art, label;
+  final int stars;
+  final bool current, locked;
+  final FamilyStore store;
+  final VoidCallback onTap;
+  const _PathNode({
+    required this.art,
+    required this.label,
+    required this.stars,
+    required this.current,
+    required this.locked,
+    required this.store,
+    required this.onTap,
+  });
+  @override
+  Widget build(BuildContext context) {
+    final done = stars > 0;
+    final node = Semantics(
+      button: true,
+      label: [
+        label,
+        if (done) store.t('$stars stars', '$stars bintang'),
+        if (current) store.t('play next', 'main berikutnya'),
+        if (locked) 'Premium',
+      ].join(' · '),
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
               children: [
-                for (final (i, id) in missions.indexed)
-                  GameTile(
-                    id: id,
-                    index: i,
-                    locked: !open,
-                    label: (store.data['catalog']['engines'] as List)
-                        .firstWhere(
-                          (e) => e['id'] == id,
-                        )['name'][store.language],
-                    onTap: () => open
-                        ? openPage(
-                            context,
-                            LessonScreen(
-                              store: store,
-                              engine: id,
-                              world: world['id'],
-                            ),
-                          )
-                        : notice(
-                            context,
-                            store.t(
-                              'Ask a parent about Premium',
-                              'Tanyakan Premium kepada orang tua',
-                            ),
-                          ),
+                Container(
+                  width: current ? 124 : 108,
+                  height: current ? 124 : 108,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: done
+                        ? const Color(0xffe3f6ef)
+                        : current
+                        ? const Color(0xffffe9a8)
+                        : Colors.white,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: done
+                          ? const Color(0xff35b6a4)
+                          : current
+                          ? const Color(0xffff9f1c)
+                          : WophDesign.ink.withValues(alpha: .12),
+                      width: current ? 7 : 5,
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x22352b49),
+                        blurRadius: 10,
+                        offset: Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Opacity(
+                    opacity: done || current ? 1 : .7,
+                    child: Art(art),
+                  ),
+                ),
+                if (locked)
+                  const Positioned(
+                    right: 0,
+                    bottom: 0,
+                    child: WophIcon(Icons.lock_rounded, size: 30),
+                  ),
+                if (current)
+                  const Positioned(
+                    left: -82,
+                    bottom: -6,
+                    child: LiveWopi(height: 92),
                   ),
               ],
-            );
-          },
+            ),
+            const SizedBox(height: 6),
+            if (done)
+              StarRow(stars: stars, size: 26)
+            else
+              SizedBox(
+                width: 150,
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: 'Fredoka', fontSize: 16),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    return current && !reduceMotion(context) ? _Pulse(child: node) : node;
+  }
+}
+
+class _Pulse extends StatefulWidget {
+  final Widget child;
+  const _Pulse({required this.child});
+  @override
+  State<_Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
+  late final c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat(reverse: true);
+  @override
+  void dispose() {
+    c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScaleTransition(
+    scale: Tween(
+      begin: 1.0,
+      end: 1.05,
+    ).animate(CurvedAnimation(parent: c, curve: Curves.easeInOut)),
+    child: widget.child,
+  );
+}
+
+class _PathDots extends StatelessWidget {
+  final double from, to;
+  const _PathDots({required this.from, required this.to});
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 46,
+    child: Stack(
+      children: [
+        for (var k = 1; k <= 3; k++)
+          Align(
+            alignment: Alignment(from + (to - from) * k / 4, -1 + k * .5),
+            child: Container(
+              width: 12,
+              height: 12,
+              decoration: BoxDecoration(
+                color: WophDesign.ink.withValues(alpha: .18),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _WorldGift extends StatelessWidget {
+  final FamilyStore store;
+  final bool done;
+  final int stars, max;
+  const _WorldGift({
+    required this.store,
+    required this.done,
+    required this.stars,
+    required this.max,
+  });
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: done
+        ? store.t('World complete', 'Dunia selesai')
+        : store.t('$stars of $max stars', '$stars dari $max bintang'),
+    excludeSemantics: true,
+    child: Column(
+      children: [
+        Container(
+          width: 110,
+          height: 110,
+          decoration: BoxDecoration(
+            color: done ? const Color(0xffffe9a8) : Colors.white,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            done ? Icons.emoji_events_rounded : Icons.card_giftcard_rounded,
+            size: 64,
+            color: done
+                ? const Color(0xffe9a100)
+                : WophDesign.ink.withValues(alpha: .35),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.star_rounded, color: Color(0xffffc533), size: 28),
+            Text(
+              '$stars / $max',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ],
         ),
       ],
     ),
@@ -745,6 +1046,8 @@ class ParentsScreen extends StatelessWidget {
               'Latihan mencerminkan usaha dan bantuan, bukan diagnosis atau skor penguasaan resmi.',
             ),
           ),
+          const SizedBox(height: 20),
+          SpeechReport(store: store),
           const SizedBox(height: 24),
           BigAction(
             store.t('Little discovery card', 'Kartu penemuan kecil'),

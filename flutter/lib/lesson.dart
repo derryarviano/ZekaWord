@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -11,6 +12,7 @@ import 'question_report.dart';
 import 'book.dart';
 import 'play_fx.dart';
 import 'speak_round.dart';
+import 'progress.dart';
 
 class ShapePainter extends CustomPainter {
   final String shape;
@@ -94,14 +96,50 @@ class _LessonState extends State<LessonScreen> {
   dynamic chosen;
   SpeakOutcome? spoken;
   bool advancing = false;
+  // Wordless hint: after a quiet pause (or two misses) a hand points at the
+  // answer. Hinted rounds count as helped and earn at most two stars.
+  Timer? hintTimer;
+  bool hinting = false;
+  int hintsUsed = 0;
+  int stickersBefore = 0;
 
-  int get roundStars => spoken != null
-      ? spoken!.stars
-      : attempts <= 1
-      ? 3
-      : attempts == 2
-      ? 2
-      : 1;
+  int get roundStars {
+    final base = spoken != null
+        ? spoken!.stars
+        : attempts <= 1
+        ? 3
+        : attempts == 2
+        ? 2
+        : 1;
+    return hintsUsed > 0 ? min(base, 2) : base;
+  }
+
+  bool get hintable =>
+      !solved &&
+      (q['type'] == 'spell' ||
+          (q['answer'] != null &&
+              q['choices'] is List &&
+              !['order', 'beats', 'speak'].contains(q['type'])));
+
+  void armHint([Duration wait = const Duration(seconds: 8)]) {
+    hintTimer?.cancel();
+    if (!hintable) return;
+    hintTimer = Timer(wait, showHint);
+  }
+
+  void showHint() {
+    if (!mounted || solved || hinting || !hintable) return;
+    setState(() {
+      hinting = true;
+      hintsUsed++;
+    });
+  }
+
+  WopiMood get mood => solved
+      ? WopiMood.cheer
+      : wrongChoices.isNotEmpty
+      ? WopiMood.think
+      : WopiMood.listen;
 
   void celebrate(String text) {
     setState(() {
@@ -137,11 +175,16 @@ class _LessonState extends State<LessonScreen> {
     super.initState();
     startedPlayMs = s.playMilliseconds;
     rounds = buildRounds();
-    WidgetsBinding.instance.addPostFrameCallback((_) => prompt());
+    stickersBefore = Progress.stickersEarned(s);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      prompt();
+      armHint();
+    });
   }
 
   @override
   void dispose() {
+    hintTimer?.cancel();
     if (!complete &&
         !persistingCompletion &&
         (answers.isNotEmpty || s.playMilliseconds > startedPlayMs)) {
@@ -366,6 +409,7 @@ class _LessonState extends State<LessonScreen> {
       return;
     }
     attempts++;
+    hintTimer?.cancel();
     final correct = value == q['answer'];
     const praise = [
       ['You did it!', 'Berhasil!'],
@@ -392,10 +436,16 @@ class _LessonState extends State<LessonScreen> {
             : s.t('Oops, try another one!', 'Ups, coba yang lain!');
       });
       s.audio.sfx('try-again');
+      if (attempts >= 2) {
+        showHint();
+      } else {
+        armHint(const Duration(seconds: 6));
+      }
     }
   }
 
   void mark() {
+    hintTimer?.cancel();
     if (!solved) {
       setState(() {
         solved = true;
@@ -432,7 +482,7 @@ class _LessonState extends State<LessonScreen> {
       if (q['assessment'] != null) 'assessment': q['assessment'],
       if (q['objectiveId'] != null) 'objectiveId': q['objectiveId'],
       'attempts': attempts,
-      'hints': 0,
+      'hints': hintsUsed,
       'at': DateTime.now().millisecondsSinceEpoch,
     });
     if (index + 1 == rounds.length) {
@@ -454,6 +504,8 @@ class _LessonState extends State<LessonScreen> {
       wrongChoices.clear();
       chosen = null;
       spoken = null;
+      hinting = false;
+      hintsUsed = 0;
       index++;
       letterPhase = 0;
       countTracing = false;
@@ -464,6 +516,7 @@ class _LessonState extends State<LessonScreen> {
       feedback = '';
       placed.clear();
     });
+    armHint();
     await prompt();
   }
 
@@ -485,7 +538,9 @@ class _LessonState extends State<LessonScreen> {
             ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                const PopIn(child: Art('wopi-professor-v1.webp', height: 240)),
+                const Center(
+                  child: LiveWopi(mood: WopiMood.cheer, height: 220),
+                ),
                 const SizedBox(height: 8),
                 StarRow(stars: stars, size: 64),
                 const SizedBox(height: 12),
@@ -527,7 +582,9 @@ class _LessonState extends State<LessonScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
+                _StickerReward(store: s, before: stickersBefore),
+                const SizedBox(height: 16),
                 BigAction(
                   s.t('Try another one', 'Coba yang lain'),
                   () => Navigator.pop(context),
@@ -578,18 +635,45 @@ class _LessonState extends State<LessonScreen> {
                 ChunkyProgress(
                   value: (index + (solved ? 1 : 0)) / rounds.length,
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  instruction,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
+                const SizedBox(height: 14),
+                // Wopi reacts in every activity; tapping Wopi or the line
+                // repeats the spoken instruction for pre-readers.
+                Row(
+                  children: [
+                    if (type != 'speak') ...[
+                      LiveWopi(
+                        mood: mood,
+                        height: 92,
+                        onTap: prompt,
+                        semanticLabel: s.t('Hear again', 'Dengarkan lagi'),
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                    Expanded(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: prompt,
+                        child: Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Text(
+                            instruction,
+                            style: Theme.of(context).textTheme.headlineMedium,
+                            textAlign: type == 'speak'
+                                ? TextAlign.center
+                                : TextAlign.start,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 if (type == 'letterjourney' && letterPhase == 0)
                   DrawingBoard(
                     key: ValueKey('${q['id']}:trace'),
                     question: q,
                     language: s.language,
+                    onStroke: strokeDone,
                     onComplete: () {
                       setState(() => letterPhase = 1);
                       prompt();
@@ -600,6 +684,7 @@ class _LessonState extends State<LessonScreen> {
                     key: ValueKey('${q['id']}:shape'),
                     question: q,
                     language: s.language,
+                    onStroke: strokeDone,
                     onComplete: () => setState(() => letterPhase = 1),
                   ),
                 if (type == 'letterjourney' && letterPhase == 1) ...[
@@ -667,6 +752,7 @@ class _LessonState extends State<LessonScreen> {
                     key: ValueKey(q['id']),
                     question: q,
                     language: s.language,
+                    onStroke: strokeDone,
                     onComplete: mark,
                     free: type == 'write',
                   ),
@@ -701,6 +787,7 @@ class _LessonState extends State<LessonScreen> {
                       ),
                     ),
                     language: s.language,
+                    onStroke: strokeDone,
                     onComplete: mark,
                   ),
                 if (type == 'order') ...ordering(),
@@ -761,34 +848,44 @@ class _LessonState extends State<LessonScreen> {
                             ? double.infinity
                             : ((MediaQuery.sizeOf(context).width - 64) / 3)
                                   .clamp(96.0, 160.0),
-                        child: Shake(
-                          trigger: wrongChoices[value] ?? 0,
-                          child: AnimatedScale(
-                            scale: isRight ? 1.08 : 1,
-                            duration: const Duration(milliseconds: 260),
-                            curve: Curves.easeOutBack,
-                            child: AnimatedOpacity(
-                              opacity: isWrong || (solved && !isRight) ? .4 : 1,
-                              duration: const Duration(milliseconds: 220),
-                              child: DecoratedBox(
-                                position: DecorationPosition.foreground,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(26),
-                                  border: Border.all(
-                                    color: isRight
-                                        ? const Color(0xff35b6a4)
-                                        : Colors.transparent,
-                                    width: 5,
+                        child: HintGlow(
+                          active: hinting && !solved && value == q['answer'],
+                          child: Shake(
+                            trigger: wrongChoices[value] ?? 0,
+                            child: AnimatedScale(
+                              scale: isRight ? 1.08 : 1,
+                              duration: const Duration(milliseconds: 260),
+                              curve: Curves.easeOutBack,
+                              child: AnimatedOpacity(
+                                opacity: isWrong || (solved && !isRight)
+                                    ? .4
+                                    : 1,
+                                duration: const Duration(milliseconds: 220),
+                                child: DecoratedBox(
+                                  position: DecorationPosition.foreground,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(26),
+                                    border: Border.all(
+                                      color: isRight
+                                          ? const Color(0xff35b6a4)
+                                          : Colors.transparent,
+                                      width: 5,
+                                    ),
                                   ),
-                                ),
-                                child: _AnswerTile(
-                                  choice: c,
-                                  enabled: isRight || (!solved && !isWrong),
-                                  hideLabel: q['hideChoiceLabels'] == true,
-                                  shape: widget.engine == 'shapes',
-                                  allowAudio: q['choiceAudio'] != false,
-                                  store: s,
-                                  onChoose: () => check(value),
+                                  child: _AnswerTile(
+                                    choice: c,
+                                    enabled: isRight || (!solved && !isWrong),
+                                    // A label under a picture gives the answer
+                                    // away when the skill is hearing a sound.
+                                    hideLabel:
+                                        q['hideChoiceLabels'] == true ||
+                                        (widget.engine == 'sound-hunt' &&
+                                            c['art'] != null),
+                                    shape: widget.engine == 'shapes',
+                                    allowAudio: q['choiceAudio'] != false,
+                                    store: s,
+                                    onChoose: () => check(value),
+                                  ),
                                 ),
                               ),
                             ),
@@ -803,6 +900,8 @@ class _LessonState extends State<LessonScreen> {
                     child: CompanionSays(
                       key: ValueKey('$index:$feedback'),
                       text: feedback,
+                      // Wopi already reacts in the header; a friend speaks.
+                      character: 'characters/mimo-3d-v2.webp',
                       tint: solved ? const Color(0xffe3f6ef) : Colors.white,
                     ),
                   ),
@@ -825,11 +924,22 @@ class _LessonState extends State<LessonScreen> {
     );
   }
 
+  void strokeDone() => s.audio.sfx('star-pop');
+
   List<Widget> spelling() {
     final word = '${q['word']}',
         letters = word.split(''),
         order = List.generate(letters.length, (i) => i)
           ..shuffle(Random(q['id'].hashCode));
+    // The hinted tile is the first unused tile showing the next letter.
+    final hinted = hinting && !solved && placed.length < letters.length
+        ? order
+              .where(
+                (j) =>
+                    !placed.contains(j) && letters[j] == letters[placed.length],
+              )
+              .firstOrNull
+        : null;
     return [
       // One slot per letter so the child sees how many are needed.
       Semantics(
@@ -876,30 +986,51 @@ class _LessonState extends State<LessonScreen> {
               (i) => SizedBox(
                 width: 76,
                 height: 88,
-                child: FilledButton.tonal(
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.all(6),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
+                child: HintGlow(
+                  active: hinted == i,
+                  child: Shake(
+                    trigger: wrongChoices[i] ?? 0,
+                    child: FilledButton.tonal(
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.all(6),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                      ),
+                      onPressed: placed.contains(i) || solved
+                          ? null
+                          : () {
+                              attempts++;
+                              if (letters[i] == letters[placed.length]) {
+                                setState(() {
+                                  placed.add(i);
+                                  hinting = false;
+                                });
+                                if (placed.length == letters.length) {
+                                  mark();
+                                } else {
+                                  s.audio.sfx('star-pop');
+                                  armHint(const Duration(seconds: 6));
+                                }
+                              } else {
+                                setState(() {
+                                  wrongChoices[i] = (wrongChoices[i] ?? 0) + 1;
+                                  feedback = s.t(
+                                    'Try another letter',
+                                    'Coba huruf lain',
+                                  );
+                                });
+                                s.audio.sfx('try-again');
+                                final misses = wrongChoices.values.fold<int>(
+                                  0,
+                                  (a, b) => a + b,
+                                );
+                                if (misses >= 2) showHint();
+                              }
+                            },
+                      child: LearningGlyph(letters[i], height: 64),
                     ),
                   ),
-                  onPressed: placed.contains(i) || solved
-                      ? null
-                      : () {
-                          attempts++;
-                          if (letters[i] == letters[placed.length]) {
-                            setState(() => placed.add(i));
-                            if (placed.length == letters.length) mark();
-                          } else {
-                            setState(
-                              () => feedback = s.t(
-                                'Try another letter',
-                                'Coba huruf lain',
-                              ),
-                            );
-                          }
-                        },
-                  child: LearningGlyph(letters[i], height: 64),
                 ),
               ),
             )
@@ -981,6 +1112,7 @@ class _LessonState extends State<LessonScreen> {
                         attempts++;
                         if (tokens[i] == tokens[placed.length]) {
                           setState(() => placed.add(i));
+                          s.audio.sfx('star-pop');
                           s.audio.speak('${tokens[i]}', s.language);
                           if (placed.length == tokens.length) mark();
                         } else {
@@ -990,6 +1122,7 @@ class _LessonState extends State<LessonScreen> {
                               'Coba kata lain',
                             ),
                           );
+                          s.audio.sfx('try-again');
                         }
                       },
               ),
@@ -1206,11 +1339,13 @@ class DrawingBoard extends StatefulWidget {
   final Json question;
   final bool free;
   final VoidCallback onComplete;
+  final VoidCallback? onStroke;
   final String language;
   const DrawingBoard({
     super.key,
     required this.question,
     required this.onComplete,
+    this.onStroke,
     this.free = false,
     this.language = 'en',
   });
@@ -1218,7 +1353,53 @@ class DrawingBoard extends StatefulWidget {
   State<DrawingBoard> createState() => _DrawingState();
 }
 
-class _DrawingState extends State<DrawingBoard> {
+class _DrawingState extends State<DrawingBoard>
+    with SingleTickerProviderStateMixin {
+  // Before each stroke a glowing dot glides along it, showing pre-readers
+  // where to start and which way to go. Off under reduce-motion.
+  late final demo = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.free || reduceMotion(context)) {
+      demo.stop();
+    } else if (!demo.isAnimating) {
+      demo.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    demo.dispose();
+    super.dispose();
+  }
+
+  /// Point at [t] (0–1) along the current stroke, while it is untouched.
+  Offset? demoAt(double t) {
+    if (widget.free || done || point > 0 || stroke >= targets.length) {
+      return null;
+    }
+    final line = targets[stroke];
+    if (line.length < 2) return null;
+    var total = 0.0;
+    for (var i = 1; i < line.length; i++) {
+      total += (line[i] - line[i - 1]).distance;
+    }
+    var left = total * Curves.easeInOut.transform(t);
+    for (var i = 1; i < line.length; i++) {
+      final seg = (line[i] - line[i - 1]).distance;
+      if (left <= seg && seg > 0) {
+        return Offset.lerp(line[i - 1], line[i], left / seg);
+      }
+      left -= seg;
+    }
+    return line.last;
+  }
+
   final lines = <List<Offset>>[];
   int stroke = 0, point = 0;
   bool done = false;
@@ -1259,6 +1440,8 @@ class _DrawingState extends State<DrawingBoard> {
         if (stroke == trackers.length) {
           done = true;
           widget.onComplete();
+        } else {
+          widget.onStroke?.call();
         }
       }
     });
@@ -1287,13 +1470,17 @@ class _DrawingState extends State<DrawingBoard> {
                 if (stroke < trackers.length) trackers[stroke].stop();
               },
               onPanUpdate: (d) => update(d.localPosition, scale),
-              child: CustomPaint(
-                painter: _DrawingPainter(
-                  lines,
-                  targets,
-                  stroke,
-                  point,
-                  widget.free ? '${widget.question['word']}' : null,
+              child: AnimatedBuilder(
+                animation: demo,
+                builder: (context, _) => CustomPaint(
+                  painter: _DrawingPainter(
+                    lines,
+                    targets,
+                    stroke,
+                    point,
+                    widget.free ? '${widget.question['word']}' : null,
+                    demo: demo.isAnimating ? demoAt(demo.value) : null,
+                  ),
                 ),
               ),
             ),
@@ -1305,7 +1492,12 @@ class _DrawingState extends State<DrawingBoard> {
         spacing: 12,
         runSpacing: 8,
         children: [
-          TextButton(
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(120, 56),
+              textStyle: const TextStyle(fontFamily: 'Fredoka', fontSize: 20),
+            ),
+            icon: const WophIcon(Icons.replay_rounded, size: 28),
             onPressed: () => setState(() {
               lines.clear();
               for (final tracker in trackers) {
@@ -1316,17 +1508,18 @@ class _DrawingState extends State<DrawingBoard> {
               done = false;
               length = 0;
             }),
-            child: Text(widget.language == 'id' ? 'Hapus' : 'Clear'),
+            label: Text(widget.language == 'id' ? 'Ulangi' : 'Again'),
           ),
           if (widget.free)
-            TextButton(
+            FilledButton.icon(
+              icon: const WophIcon(Icons.check_rounded, size: 28),
               onPressed: length < 90
                   ? null
                   : () {
                       setState(() => done = true);
                       widget.onComplete();
                     },
-              child: Text(
+              label: Text(
                 widget.language == 'id' ? 'Sudah berlatih' : 'I practised',
               ),
             ),
@@ -1340,7 +1533,15 @@ class _DrawingPainter extends CustomPainter {
   final List<List<Offset>> lines, targets;
   final int stroke, point;
   final String? word;
-  _DrawingPainter(this.lines, this.targets, this.stroke, this.point, this.word);
+  final Offset? demo;
+  _DrawingPainter(
+    this.lines,
+    this.targets,
+    this.stroke,
+    this.point,
+    this.word, {
+    this.demo,
+  });
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
@@ -1429,9 +1630,78 @@ class _DrawingPainter extends CustomPainter {
         canvas.restore();
       }
     }
+    if (demo != null) {
+      canvas.drawCircle(demo!, 20, Paint()..color = const Color(0x55ff9f1c));
+      canvas.drawCircle(demo!, 11, Paint()..color = const Color(0xffff9f1c));
+    }
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _DrawingPainter oldDelegate) => true;
+}
+
+/// Completion reward: a new sticker every few lessons, otherwise how close the
+/// next one is, drawn as dots so pre-readers can count them.
+class _StickerReward extends StatelessWidget {
+  final FamilyStore store;
+  final int before;
+  const _StickerReward({required this.store, required this.before});
+  @override
+  Widget build(BuildContext context) {
+    final now = Progress.stickersEarned(store);
+    final fresh = now > before && now > 0;
+    final left = Progress.lessonsToNextSticker(store);
+    final done = Progress.lessonsPerSticker - left;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: fresh
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                PopIn(
+                  delayMs: 900,
+                  child: Art(
+                    'words/${Progress.stickers[now - 1]}-3d-v2.webp',
+                    height: 96,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Flexible(
+                  child: Text(
+                    store.t('New sticker!', 'Stiker baru!'),
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ),
+              ],
+            )
+          : Semantics(
+              label: store.t(
+                '$left more to the next sticker',
+                '$left lagi menuju stiker berikutnya',
+              ),
+              excludeSemantics: true,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const WophIcon(Icons.card_giftcard_rounded, size: 36),
+                  const SizedBox(width: 12),
+                  for (var i = 0; i < Progress.lessonsPerSticker; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Icon(
+                        i < done ? Icons.circle : Icons.circle_outlined,
+                        size: 22,
+                        color: const Color(0xffff9f1c),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+    );
+  }
 }

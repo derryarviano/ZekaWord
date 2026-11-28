@@ -1,0 +1,56 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:woph/design.dart';
+import 'package:woph/domain.dart';
+import 'package:woph/lesson.dart';
+import 'package:woph/play_fx.dart';
+import 'package:woph/services.dart';
+import 'visual_review_test.dart' show ReviewAudio;
+
+void main() {
+  final data =
+      jsonDecode(File('assets/content.json').readAsStringSync()) as Json;
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('woph/speech'),
+          (_) async => null,
+        );
+  });
+
+  for (final engine in ['spelling', 'listen-point']) {
+    testWidgets('$engine shows a wordless hint after a quiet pause', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      final s = FamilyStore(
+        data,
+        await SharedPreferences.getInstance(),
+        FamilyApi(),
+        ReviewAudio(),
+      );
+      s.profile = {'id': 'hint', 'nickname': 'Demo', 'settings': {}};
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: WophDesign.theme,
+          home: LessonScreen(store: s, engine: engine, random: Random(4)),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(HintHand), findsNothing);
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.byType(HintHand), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 2));
+    });
+  }
+}

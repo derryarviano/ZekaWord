@@ -418,11 +418,15 @@ class CompanionSays extends StatelessWidget {
   final String text;
   final String character;
   final Color tint;
+
+  /// When set (and the character is Wopi), Wopi is animated in this mood.
+  final WopiMood? mood;
   const CompanionSays({
     super.key,
     required this.text,
     this.character = 'wopi-professor-v1.webp',
     this.tint = Colors.white,
+    this.mood,
   });
   @override
   Widget build(BuildContext context) => Semantics(
@@ -432,7 +436,11 @@ class CompanionSays extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        PopIn(child: Art(character, height: 84)),
+        PopIn(
+          child: mood != null && character.startsWith('wopi-')
+              ? LiveWopi(mood: mood!, height: 84)
+              : Art(character, height: 84),
+        ),
         const SizedBox(width: 8),
         Flexible(
           child: PopIn(
@@ -469,4 +477,240 @@ class CompanionSays extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Wopi's moods. Each maps to an approved professor expression.
+enum WopiMood { idle, listen, think, cheer }
+
+const _wopiArt = {
+  WopiMood.idle: 'wopi-professor-v1.webp',
+  WopiMood.listen: 'wopi-professor-listen-v1.webp',
+  WopiMood.think: 'wopi-professor-think-v1.webp',
+  WopiMood.cheer: 'wopi-professor-celebrate-v1.webp',
+};
+
+/// A living Wopi: breathes while idle, leans in to listen, tilts to think
+/// and jumps to cheer. Static when the device asks to reduce motion.
+class LiveWopi extends StatefulWidget {
+  final WopiMood mood;
+  final double height;
+  final VoidCallback? onTap;
+  final String? semanticLabel;
+  const LiveWopi({
+    super.key,
+    this.mood = WopiMood.idle,
+    this.height = 120,
+    this.onTap,
+    this.semanticLabel,
+  });
+  @override
+  State<LiveWopi> createState() => _LiveWopiState();
+}
+
+class _LiveWopiState extends State<LiveWopi> with TickerProviderStateMixin {
+  late final breath = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  );
+  late final jump = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 720),
+  );
+  bool still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    still = reduceMotion(context);
+    if (still) {
+      breath.stop();
+    } else if (!breath.isAnimating) {
+      breath.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant LiveWopi old) {
+    super.didUpdateWidget(old);
+    if (widget.mood != old.mood && !still) {
+      if (widget.mood == WopiMood.cheer) jump.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    breath.dispose();
+    jump.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final art = AnimatedSwitcher(
+      duration: Duration(milliseconds: still ? 0 : 220),
+      child: Art(
+        _wopiArt[widget.mood]!,
+        key: ValueKey(widget.mood),
+        height: widget.height,
+      ),
+    );
+    final body = still
+        ? art
+        : AnimatedBuilder(
+            animation: Listenable.merge([breath, jump]),
+            builder: (context, child) {
+              final b = Curves.easeInOut.transform(breath.value);
+              final j = sin(jump.value * pi) * (1 - jump.value * .3);
+              final tilt = widget.mood == WopiMood.think
+                  ? -.07
+                  : widget.mood == WopiMood.listen
+                  ? .05
+                  : 0.0;
+              return Transform.translate(
+                offset: Offset(0, -b * 4 - j * widget.height * .18),
+                child: Transform.rotate(
+                  angle: tilt,
+                  alignment: Alignment.bottomCenter,
+                  child: Transform.scale(
+                    scaleY: 1 + b * .025,
+                    scaleX: 1 - b * .012,
+                    alignment: Alignment.bottomCenter,
+                    child: child,
+                  ),
+                ),
+              );
+            },
+            child: art,
+          );
+    return Semantics(
+      label: widget.semanticLabel ?? 'Wopi',
+      button: widget.onTap != null,
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        behavior: HitTestBehavior.opaque,
+        child: body,
+      ),
+    );
+  }
+}
+
+/// A pointing hand that bobs toward its target — a wordless hint.
+class HintHand extends StatefulWidget {
+  final double size;
+  const HintHand({super.key, this.size = 56});
+  @override
+  State<HintHand> createState() => _HintHandState();
+}
+
+class _HintHandState extends State<HintHand>
+    with SingleTickerProviderStateMixin {
+  late final c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      c.stop();
+    } else if (!c.isAnimating) {
+      c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: c,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, Curves.easeInOut.transform(c.value) * 12),
+        child: child,
+      ),
+      child: Icon(
+        Icons.touch_app_rounded,
+        size: widget.size,
+        color: const Color(0xffff9f1c),
+        shadows: const [Shadow(color: Colors.white, blurRadius: 8)],
+      ),
+    ),
+  );
+}
+
+/// Soft glowing ring used to spotlight the hinted answer.
+class HintGlow extends StatefulWidget {
+  final Widget child;
+  final bool active;
+  const HintGlow({super.key, required this.child, required this.active});
+  @override
+  State<HintGlow> createState() => _HintGlowState();
+}
+
+class _HintGlowState extends State<HintGlow>
+    with SingleTickerProviderStateMixin {
+  late final c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  void sync() {
+    if (widget.active && !reduceMotion(context)) {
+      if (!c.isAnimating) c.repeat(reverse: true);
+    } else {
+      c.stop();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant HintGlow old) {
+    super.didUpdateWidget(old);
+    sync();
+  }
+
+  @override
+  void dispose() {
+    c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.active) return widget.child;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.topCenter,
+      children: [
+        AnimatedBuilder(
+          animation: c,
+          builder: (context, child) => DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(
+                color: const Color(
+                  0xffff9f1c,
+                ).withValues(alpha: .55 + c.value * .45),
+                width: 5,
+              ),
+            ),
+            child: child,
+          ),
+          child: widget.child,
+        ),
+        const Positioned(bottom: -18, right: -6, child: HintHand()),
+      ],
+    );
+  }
 }

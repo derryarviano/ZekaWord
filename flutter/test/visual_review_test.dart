@@ -97,7 +97,10 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         final page = switch (screen) {
-          'home' => HomeScreen(store: s),
+          'home' => HomeScreen(
+            store: s,
+            clock: () => DateTime(2026, 11, 28, 12),
+          ),
           'uppercase' => LessonScreen(
             store: s,
             engine: 'uppercase',

@@ -268,6 +268,11 @@ class _SpeakRoundState extends State<SpeakRound> {
           character: phase == _Phase.listening
               ? 'characters/mimo-3d-v2.webp'
               : 'wopi-professor-v1.webp',
+          mood: phase == _Phase.done
+              ? WopiMood.cheer
+              : tries > 0
+              ? WopiMood.think
+              : WopiMood.listen,
         ),
         const SizedBox(height: 6),
         if (phase == _Phase.done && verdict != null)

@@ -38,3 +38,16 @@ Authorized improvement (no flow, setting or identity removed). Full audit and sc
 - World screen uses picture tiles; spelling shows one slot per letter.
 - 104 automated checks pass (26 new matcher tests). QA builds can simulate speech with `--dart-define=WOPH_SPEECH_DEMO=true`; never ship that flag.
 - Still required: real-device recognition with children's voices (ID and EN), SFX loudness against BGM.
+
+## Engagement pass toward 8.5 — 28 November 2026
+
+- Learning path (`WorldScreen`): each world's missions are picture nodes on a winding path, with best stars per node, Wopi waiting at the next node and a trophy when the world is done. Every node stays tappable, so no activity becomes harder to reach.
+- Home has a "continue" card (world picture, stars, play button) and a sticker button. The sticker book (`lib/rewards.dart`) awards one approved word-art sticker every five finished lessons.
+- Progress, stickers and speaking statistics (`lib/progress.dart`) are derived from the practice sessions already stored and backed up. No new storage format or personal data.
+- Living Wopi (`LiveWopi`): breathes, leans in to listen, tilts to think and jumps to cheer, using the four approved professor expressions. It appears in every activity header and on the completion, home and sticker screens. Static under reduce-motion.
+- Wordless hints: after 8 s of quiet, or after two misses, a bobbing hand and glow point at the answer, for choice and spelling rounds. Hinted rounds are recorded in `hints` and earn at most two stars.
+- Game feel everywhere: a chime per finished tracing stroke, larger icon "Again" button on drawing boards, shake and sounds for wrong letters/words in spelling and ordering, sticker progress on the completion screen. Feedback bubbles use Mimo, since Wopi reacts in the header.
+- Sound Hunt hides labels under picture choices; the label gave the answer away for a listening skill.
+- Parent area shows speaking practice: words said clearly, per-word status and tier counts. Only tiers are stored, never audio or transcripts.
+- Loudness: correct-chime and celebrate lowered 3 dB, so all new SFX sit about 2 dB under narration at player volume 0.7.
+- New tests: `test/progress_test.dart` (5). Goldens for home, uppercase, spelling and parents updated.
