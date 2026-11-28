@@ -25,16 +25,15 @@
     return out;
   }
 
-  const vowel = (c) => 'aeiou'.includes(c);
-
-  // Weighted edit distance: vowel-for-vowel swaps cost half.
+  // Edit distance. Vowel swaps cost full: a discount let different words
+  // ("kapal" for mobil) pass; children's real slips are covered by folding.
   function distance(a, b) {
     let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
     for (let i = 1; i <= a.length; i++) {
       const cur = [i];
       for (let j = 1; j <= b.length; j++) {
         const x = a[i - 1], y = b[j - 1];
-        const sub = x === y ? 0 : (vowel(x) && vowel(y) ? 0.5 : 1);
+        const sub = x === y ? 0 : 1;
         cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + sub);
       }
       prev = cur;
@@ -80,7 +79,7 @@
     if (!(alternatives || []).some((a) => normalize(a))) tier = voiced ? 'miss' : 'silent';
     else {
       const short = phoneticKey(target, language).length <= 3;
-      tier = best >= 0.85 ? 'great' : best >= (short ? 0.6 : 0.55) ? 'good' : best >= 0.34 ? 'close' : 'miss';
+      tier = best >= 0.85 ? 'great' : best >= (short ? 0.6 : 0.55) ? 'good' : best >= (short ? 0.55 : 0.45) ? 'close' : 'miss';
     }
     const accepted = tier === 'great' || tier === 'good';
     return { tier, score: best, heard, accepted, stars: { great: 3, good: 2, close: 1 }[tier] || 0 };

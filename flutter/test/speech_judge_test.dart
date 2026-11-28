@@ -49,8 +49,23 @@ void main() {
     }
   });
 
-  test('a short first syllable is "close", inviting one more try', () {
-    expect(j('elephant', ['ele']).tier, SpeechTier.close);
+  group('a different word is a plain miss, never "close" twice', () {
+    final wrong = <(String, List<String>, String)>[
+      ('mobil', ['kapal'], 'id'),
+      ('kucing', ['kupu'], 'id'),
+      ('kucing', ['meja'], 'id'),
+      ('rumah', ['bola'], 'id'),
+      ('sun', ['moon'], 'en'),
+    ];
+    for (final (target, heard, lang) in wrong) {
+      test('$target <- $heard', () {
+        expect(j(target, heard, lang).tier, SpeechTier.miss);
+      });
+    }
+  });
+
+  test('a partial attempt is "close", inviting one more try', () {
+    expect(j('crocodile', ['coco']).tier, SpeechTier.close);
   });
 
   test('silence and unclear voice are distinguished', () {

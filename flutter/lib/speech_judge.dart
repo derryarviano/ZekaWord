@@ -122,9 +122,8 @@ abstract final class SpeechJudge {
     return b.toString();
   }
 
-  static bool _vowel(String c) => 'aeiou'.contains(c);
-
-  /// Weighted edit distance: vowel-for-vowel swaps cost half.
+  /// Edit distance. Vowel swaps cost full: a discount let different words
+  /// ("kapal" for mobil) pass; children's real slips are covered by folding.
   static double _distance(String a, String b) {
     final m = a.length, n = b.length;
     var prev = List<double>.generate(n + 1, (j) => j.toDouble());
@@ -132,7 +131,7 @@ abstract final class SpeechJudge {
       final cur = List<double>.filled(n + 1, 0)..[0] = i.toDouble();
       for (var j = 1; j <= n; j++) {
         final x = a[i - 1], y = b[j - 1];
-        final sub = x == y ? 0.0 : (_vowel(x) && _vowel(y) ? .5 : 1.0);
+        final sub = x == y ? 0.0 : 1.0;
         cur[j] = min(min(prev[j] + 1, cur[j - 1] + 1), prev[j - 1] + sub);
       }
       prev = cur;
@@ -197,7 +196,7 @@ abstract final class SpeechJudge {
         ? SpeechTier.great
         : best >= (short ? .6 : .55)
         ? SpeechTier.good
-        : best >= .34
+        : best >= (short ? .55 : .45)
         ? SpeechTier.close
         : SpeechTier.miss;
     return SpeechVerdict(tier, best, bestText);
