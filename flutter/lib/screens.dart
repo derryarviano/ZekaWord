@@ -521,6 +521,8 @@ class GameTile extends StatelessWidget {
         ? (['shapes', 'digits', 'tracing'].contains(id)
               ? 'category-icons/$id-v1.png'
               : 'category-icons/$id-3d-v2.webp')
+        : id == 'letters'
+        ? 'category-icons/uppercase-3d-v2.webp'
         : id == 'speech'
         ? 'wopi-professor-v1.webp'
         : id == 'word-board' || id == 'syllable-read'
@@ -573,27 +575,76 @@ class WorldScreen extends StatelessWidget {
     child: ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Art('worlds/${world['id']}-3d-v1.webp', height: 230),
-        const SizedBox(height: 20),
-        Text(world['line'][store.language]),
-        for (final id in world['missions'])
-          BigAction(
-            (store.data['catalog']['engines'] as List).firstWhere(
-              (e) => e['id'] == id,
-            )['name'][store.language],
-            () => store.access.world(world['id'], store.premium)
-                ? openPage(
-                    context,
-                    LessonScreen(store: store, engine: id, world: world['id']),
-                  )
-                : notice(
-                    context,
-                    store.t(
-                      'Ask a parent about Premium',
-                      'Tanyakan Premium kepada orang tua',
-                    ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: Art('worlds/${world['id']}-3d-v1.webp', height: 210),
+        ),
+        const SizedBox(height: 14),
+        // Pre-readers navigate by pictures: tap the line to hear it.
+        InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () =>
+              store.audio.speak(world['line'][store.language], store.language),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              children: [
+                const WophIcon(Icons.volume_up_rounded, size: 34),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    world['line'][store.language],
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
+                ),
+              ],
+            ),
           ),
+        ),
+        const SizedBox(height: 14),
+        LayoutBuilder(
+          builder: (context, c) {
+            final columns = c.maxWidth > 700 ? 4 : (c.maxWidth > 420 ? 3 : 2);
+            final missions = (world['missions'] as List).cast<String>();
+            final open = store.access.world(world['id'], store.premium);
+            return GridView.count(
+              crossAxisCount: columns,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: .82,
+              children: [
+                for (final (i, id) in missions.indexed)
+                  GameTile(
+                    id: id,
+                    index: i,
+                    locked: !open,
+                    label: (store.data['catalog']['engines'] as List)
+                        .firstWhere(
+                          (e) => e['id'] == id,
+                        )['name'][store.language],
+                    onTap: () => open
+                        ? openPage(
+                            context,
+                            LessonScreen(
+                              store: store,
+                              engine: id,
+                              world: world['id'],
+                            ),
+                          )
+                        : notice(
+                            context,
+                            store.t(
+                              'Ask a parent about Premium',
+                              'Tanyakan Premium kepada orang tua',
+                            ),
+                          ),
+                  ),
+              ],
+            );
+          },
+        ),
       ],
     ),
   );

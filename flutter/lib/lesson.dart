@@ -9,6 +9,8 @@ import 'screen_time.dart';
 import 'number_board.dart';
 import 'question_report.dart';
 import 'book.dart';
+import 'play_fx.dart';
+import 'speak_round.dart';
 
 class ShapePainter extends CustomPainter {
   final String shape;
@@ -85,36 +87,34 @@ class _LessonState extends State<LessonScreen> {
   bool persistingCompletion = false;
   final startedAt = DateTime.now().millisecondsSinceEpoch;
   String feedback = '';
-  bool listening = false;
-  Future<void> listen() async {
-    if (listening || s.profile?['settings']?['microphone'] != true) return;
-    setState(() => listening = true);
-    try {
-      await s.audio.stopNarration();
-      final result = await const MethodChannel('woph/speech')
-          .invokeMapMethod<String, dynamic>('listen', {'language': s.language})
-          .timeout(const Duration(seconds: 18));
-      if (!mounted) return;
-      setState(
-        () =>
-            feedback = result?['heard'] is String && result!['heard'].isNotEmpty
-            ? s.t(
-                'I heard: ${result['heard']}',
-                'Terdengar: ${result['heard']}',
-              )
-            : s.t('Let’s try saying it together.', 'Ayo coba ucapkan bersama.'),
-      );
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => feedback = s.t(
-            'Let’s try together. Microphone practice is not available here.',
-            'Ayo coba bersama. Latihan mikrofon belum tersedia di sini.',
-          ),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => listening = false);
+  // Game-feel state: confetti trigger, wrong choices (dimmed + shaken),
+  // the chosen correct answer, and the speaking result for this round.
+  int confetti = 0;
+  final wrongChoices = <dynamic, int>{};
+  dynamic chosen;
+  SpeakOutcome? spoken;
+  bool advancing = false;
+
+  int get roundStars => spoken != null
+      ? spoken!.stars
+      : attempts <= 1
+      ? 3
+      : attempts == 2
+      ? 2
+      : 1;
+
+  void celebrate(String text) {
+    setState(() {
+      feedback = text;
+      confetti++;
+    });
+    s.audio.sfx('correct-chime');
+    // Free drawing and book making are open-ended: let the child decide.
+    if (!['write', 'compose', 'create'].contains(q['type'])) {
+      final id = q['id'];
+      Future<void>.delayed(const Duration(milliseconds: 1700), () {
+        if (mounted && solved && q['id'] == id) next();
+      });
     }
   }
 
@@ -367,13 +367,32 @@ class _LessonState extends State<LessonScreen> {
     }
     attempts++;
     final correct = value == q['answer'];
-    setState(() {
-      solved = correct;
-      feedback = correct
-          ? s.t('You did it!', 'Berhasil!')
-          : s.t('Try again', 'Coba lagi');
-    });
-    if (correct) await s.audio.speak(feedback, s.language);
+    const praise = [
+      ['You did it!', 'Berhasil!'],
+      ['Super!', 'Hebat!'],
+      ['Yes, that’s it!', 'Ya, betul sekali!'],
+      ['Wonderful!', 'Keren!'],
+    ];
+    if (correct) {
+      final p = praise[index % praise.length];
+      setState(() {
+        solved = true;
+        chosen = value;
+      });
+      celebrate(s.t(p[0], p[1]));
+      await s.audio.speak(feedback, s.language);
+    } else {
+      setState(() {
+        wrongChoices[value] = (wrongChoices[value] ?? 0) + 1;
+        feedback = attempts >= 2
+            ? s.t(
+                'Listen again, you can do it!',
+                'Dengar lagi, kamu pasti bisa!',
+              )
+            : s.t('Oops, try another one!', 'Ups, coba yang lain!');
+      });
+      s.audio.sfx('try-again');
+    }
   }
 
   void mark() {
@@ -381,17 +400,35 @@ class _LessonState extends State<LessonScreen> {
       setState(() {
         solved = true;
         attempts = max(1, attempts);
-        feedback = s.t('Lovely practice!', 'Latihan yang bagus!');
       });
+      celebrate(s.t('Lovely practice!', 'Latihan yang bagus!'));
     }
   }
 
+  void spokenDone(SpeakOutcome o) {
+    if (solved) return;
+    setState(() {
+      spoken = o;
+      solved = true;
+      attempts = max(1, o.attempts);
+      confetti++;
+      feedback = '';
+    });
+    final id = q['id'];
+    Future<void>.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted && solved && q['id'] == id) next();
+    });
+  }
+
   Future<void> next() async {
-    if (!solved) return;
+    if (!solved || advancing) return;
+    advancing = true;
     answers.add({
       'questionId': q['id'],
       'correct': true,
-      'helped': attempts > 1,
+      'stars': roundStars,
+      if (spoken?.verdict != null) 'speech': spoken!.verdict!.toJson(),
+      'helped': spoken != null ? spoken!.helped : attempts > 1,
       if (q['assessment'] != null) 'assessment': q['assessment'],
       if (q['objectiveId'] != null) 'objectiveId': q['objectiveId'],
       'attempts': attempts,
@@ -407,10 +444,16 @@ class _LessonState extends State<LessonScreen> {
         world: widget.world,
         startedAt: startedAt,
       );
+      advancing = false;
       if (mounted) setState(() => complete = true);
+      s.audio.sfx('celebrate');
       return;
     }
+    advancing = false;
     setState(() {
+      wrongChoices.clear();
+      chosen = null;
+      spoken = null;
       index++;
       letterPhase = 0;
       countTracing = false;
@@ -427,35 +470,84 @@ class _LessonState extends State<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     if (complete) {
+      final stars = answers.isEmpty
+          ? 3
+          : (answers
+                        .map((a) => (a['stars'] as int?) ?? 3)
+                        .reduce((a, b) => a + b) /
+                    answers.length)
+                .round()
+                .clamp(1, 3);
       return PageFrame(
         title: s.t('Well done!', 'Hebat!'),
-        child: ListView(
-          padding: const EdgeInsets.all(24),
+        child: Stack(
           children: [
-            const Art('wopi-professor-v1.webp', height: 280),
-            Text(
-              s.t('You earned 5 coins', 'Kamu mendapat 5 koin'),
-              style: Theme.of(context).textTheme.headlineMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            BigAction(
-              s.t('Try another one', 'Coba yang lain'),
-              () => Navigator.pop(context),
-            ),
-            BigAction(
-              s.t('Play again', 'Main lagi'),
-              () => Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => LessonScreen(
-                    store: s,
-                    engine: widget.engine,
-                    world: widget.world,
+            ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                const PopIn(child: Art('wopi-professor-v1.webp', height: 240)),
+                const SizedBox(height: 8),
+                StarRow(stars: stars, size: 64),
+                const SizedBox(height: 12),
+                Text(
+                  stars == 3
+                      ? s.t('Amazing work!', 'Luar biasa!')
+                      : s.t('Great practice!', 'Latihan yang hebat!'),
+                  style: Theme.of(context).textTheme.headlineLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                Center(
+                  child: PopIn(
+                    delayMs: 600,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 22,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffffe9a8),
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.monetization_on_rounded,
+                            color: Color(0xffe9a100),
+                            size: 34,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            s.t('+5 coins', '+5 koin'),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 24),
+                BigAction(
+                  s.t('Try another one', 'Coba yang lain'),
+                  () => Navigator.pop(context),
+                ),
+                BigAction(
+                  s.t('Play again', 'Main lagi'),
+                  () => Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => LessonScreen(
+                        store: s,
+                        engine: widget.engine,
+                        world: widget.world,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
+            const Positioned.fill(child: ConfettiBurst(trigger: 1)),
           ],
         ),
       );
@@ -478,238 +570,255 @@ class _LessonState extends State<LessonScreen> {
             onPressed: prompt,
           ),
         ],
-        child: ListView(
-          padding: const EdgeInsets.all(20),
+        child: Stack(
           children: [
-            LinearProgressIndicator(value: index / rounds.length),
-            const SizedBox(height: 20),
-            Text(
-              instruction,
-              style: Theme.of(context).textTheme.headlineMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            if (type == 'letterjourney' && letterPhase == 0)
-              DrawingBoard(
-                key: ValueKey('${q['id']}:trace'),
-                question: q,
-                language: s.language,
-                onComplete: () {
-                  setState(() => letterPhase = 1);
-                  prompt();
-                },
-              ),
-            if (type == 'shapejourney' && letterPhase == 0)
-              DrawingBoard(
-                key: ValueKey('${q['id']}:shape'),
-                question: q,
-                language: s.language,
-                onComplete: () => setState(() => letterPhase = 1),
-              ),
-            if (type == 'letterjourney' && letterPhase == 1) ...[
-              if (q['picture'] != null)
-                Art(learningArt(q['picture']), height: 180),
-              if (q['word'] != null)
-                BigAction(
-                  '${q['word']}',
-                  () => s.audio.speak('${q['word']}', s.language),
-                  icon: Icons.volume_up_rounded,
+            ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                ChunkyProgress(
+                  value: (index + (solved ? 1 : 0)) / rounds.length,
                 ),
-              BigAction(s.t('Find the letter', 'Temukan huruf'), () {
-                setState(() => letterPhase = 2);
-                prompt();
-              }),
-            ],
-            if (type == 'transform') ...[
-              Text(
-                '${q['from']} → ${q['word']}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 40),
-              ),
-              BigAction(
-                s.t('Hear the new word', 'Dengar kata baru'),
-                () => s.audio.speak('${q['word']}', s.language),
-                icon: Icons.volume_up_rounded,
-              ),
-            ],
-            if (widget.engine == 'shapes' && letterPhase == 1)
-              Center(
-                child: CustomPaint(
-                  size: const Size(160, 160),
-                  painter: ShapePainter('${q['id']}'),
+                const SizedBox(height: 20),
+                Text(
+                  instruction,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
                 ),
-              ),
-            if (q['art'] != null) Art(learningArt(q['art']), height: 170),
-            if (q['cueArt'] != null && q['art'] == null)
-              Art(learningArt(q['cueArt']), height: 150),
-            if (q['cue'] != null)
-              BigAction(
-                q['hideCue'] == true
-                    ? s.t('Listen', 'Dengarkan')
-                    : '${q['cue']}',
-                () => s.audio.speak('${q['cue']}', s.language),
-                icon: Icons.volume_up_rounded,
-              ),
-            if (q['pages'] is List)
-              ...(q['pages'] as List).map(
-                (line) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: InkWell(
-                    onTap: () => s.audio.speak('$line', s.language),
-                    child: Text(
-                      '$line',
-                      style: const TextStyle(fontSize: 24, height: 1.5),
-                    ),
+                const SizedBox(height: 20),
+                if (type == 'letterjourney' && letterPhase == 0)
+                  DrawingBoard(
+                    key: ValueKey('${q['id']}:trace'),
+                    question: q,
+                    language: s.language,
+                    onComplete: () {
+                      setState(() => letterPhase = 1);
+                      prompt();
+                    },
                   ),
-                ),
-              ),
-            if (type == 'spell') ...spelling(),
-            if (type == 'syllable' || type == 'blend') ...syllable(type),
-            if (type == 'write' || type == 'trace')
-              DrawingBoard(
-                key: ValueKey(q['id']),
-                question: q,
-                language: s.language,
-                onComplete: mark,
-                free: type == 'write',
-              ),
-            if (type == 'twins')
-              TwinsGrid(
-                key: ValueKey(q['id']),
-                definition: q,
-                onComplete: mark,
-              ),
-            if (type == 'count' && !countTracing)
-              NumberBoard(
-                key: ValueKey(q['id']),
-                question: q,
-                store: s,
-                onComplete: () {
-                  final trace = (s.data['tracing']['digits'] as List)
-                      .where((v) => v['symbol'] == '${q['trace']}')
-                      .firstOrNull;
-                  if (trace == null) {
-                    mark();
-                  } else {
-                    setState(() => countTracing = true);
-                  }
-                },
-              ),
-            if (type == 'count' && countTracing)
-              DrawingBoard(
-                key: ValueKey('${q['id']}:trace'),
-                question: Map<String, dynamic>.from(
-                  (s.data['tracing']['digits'] as List).firstWhere(
-                    (v) => v['symbol'] == '${q['trace']}',
+                if (type == 'shapejourney' && letterPhase == 0)
+                  DrawingBoard(
+                    key: ValueKey('${q['id']}:shape'),
+                    question: q,
+                    language: s.language,
+                    onComplete: () => setState(() => letterPhase = 1),
                   ),
-                ),
-                language: s.language,
-                onComplete: mark,
-              ),
-            if (type == 'order') ...ordering(),
-            if (type == 'beats') ...[
-              Text(
-                '${q['word'] ?? ''}',
-                style: const TextStyle(fontSize: 44),
-                textAlign: TextAlign.center,
-              ),
-              BigAction(
-                '$beats',
-                solved
-                    ? null
-                    : () {
-                        setState(() => beats++);
-                        s.audio.drum();
-                      },
-                icon: Icons.music_note_rounded,
-              ),
-              TextButton(
-                onPressed: () => setState(() => beats = 0),
-                child: Text(s.t('Start again', 'Mulai lagi')),
-              ),
-              BigAction(s.t('Check', 'Periksa'), () => check(beats)),
-            ],
-            if (type == 'speak') ...[
-              if (!kIsWeb && s.profile?['settings']?['microphone'] == true)
-                BigAction(
-                  listening
-                      ? s.t('Listening…', 'Mendengarkan…')
-                      : s.t('My turn to speak', 'Giliranku berbicara'),
-                  listening ? null : listen,
-                  icon: Icons.mic_rounded,
-                ),
-              BigAction(
-                '${q[s.language] ?? q['word'] ?? q['id']}',
-                () => s.audio.speak(
-                  '${q[s.language] ?? q['word'] ?? q['id']}',
-                  s.language,
-                ),
-                icon: Icons.volume_up_rounded,
-              ),
-              Text(
-                s.t(
-                  'Listen, then try saying it together. No voice recording is saved.',
-                  'Dengarkan, lalu coba ucapkan bersama. Rekaman suara tidak disimpan.',
-                ),
-              ),
-              BigAction(s.t('I had a go', 'Aku sudah mencoba'), mark),
-            ],
-            if (type == 'compose' || type == 'create')
-              BookMaker(key: ValueKey(q['id']), store: s, onComplete: mark),
-            if ((type != 'letterjourney' || letterPhase == 2) &&
-                (type != 'shapejourney' || letterPhase == 1) &&
-                q['choices'] is List &&
-                !['spell', 'order', 'beats'].contains(type))
-              Wrap(
-                spacing: 12,
-                runSpacing: 16,
-                alignment: WrapAlignment.center,
-                children: (q['choices'] as List).map((raw) {
-                  final c = Map<String, dynamic>.from(raw),
-                      long = (q['choices'] as List).any(
-                        (v) =>
-                            v['art'] == null &&
-                            '${v['label'] ?? v['value'] ?? v['id']}'.length >
-                                18,
-                      );
-                  return SizedBox(
-                    width: long
-                        ? double.infinity
-                        : ((MediaQuery.sizeOf(context).width - 64) / 3).clamp(
-                            88.0,
-                            140.0,
-                          ),
-                    child: _AnswerTile(
-                      choice: c,
-                      enabled: !solved,
-                      hideLabel: q['hideChoiceLabels'] == true,
-                      shape: widget.engine == 'shapes',
-                      allowAudio: q['choiceAudio'] != false,
-                      store: s,
-                      onChoose: () => check(c['value'] ?? c['id']),
+                if (type == 'letterjourney' && letterPhase == 1) ...[
+                  if (q['picture'] != null)
+                    Art(learningArt(q['picture']), height: 180),
+                  if (q['word'] != null)
+                    BigAction(
+                      '${q['word']}',
+                      () => s.audio.speak('${q['word']}', s.language),
+                      icon: Icons.volume_up_rounded,
                     ),
-                  );
-                }).toList(),
-              ),
-            if (feedback.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    feedback,
+                  BigAction(s.t('Find the letter', 'Temukan huruf'), () {
+                    setState(() => letterPhase = 2);
+                    prompt();
+                  }),
+                ],
+                if (type == 'transform') ...[
+                  Text(
+                    '${q['from']} → ${q['word']}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'Fredoka', fontSize: 26),
+                    style: const TextStyle(fontSize: 40),
                   ),
-                ),
-              ),
-            if (solved)
-              BigAction(
-                s.t('Next', 'Lanjut'),
-                next,
-                icon: Icons.arrow_forward_rounded,
-              ),
-            const SizedBox(height: 20),
+                  BigAction(
+                    s.t('Hear the new word', 'Dengar kata baru'),
+                    () => s.audio.speak('${q['word']}', s.language),
+                    icon: Icons.volume_up_rounded,
+                  ),
+                ],
+                if (widget.engine == 'shapes' && letterPhase == 1)
+                  Center(
+                    child: CustomPaint(
+                      size: const Size(160, 160),
+                      painter: ShapePainter('${q['id']}'),
+                    ),
+                  ),
+                if (q['art'] != null && type != 'speak')
+                  Art(learningArt(q['art']), height: 170),
+                if (q['cueArt'] != null && q['art'] == null)
+                  Art(learningArt(q['cueArt']), height: 150),
+                if (q['cue'] != null)
+                  BigAction(
+                    q['hideCue'] == true
+                        ? s.t('Listen', 'Dengarkan')
+                        : '${q['cue']}',
+                    () => s.audio.speak('${q['cue']}', s.language),
+                    icon: Icons.volume_up_rounded,
+                  ),
+                if (q['pages'] is List)
+                  ...(q['pages'] as List).map(
+                    (line) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: InkWell(
+                        onTap: () => s.audio.speak('$line', s.language),
+                        child: Text(
+                          '$line',
+                          style: const TextStyle(fontSize: 24, height: 1.5),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (type == 'spell') ...spelling(),
+                if (type == 'syllable' || type == 'blend') ...syllable(type),
+                if (type == 'write' || type == 'trace')
+                  DrawingBoard(
+                    key: ValueKey(q['id']),
+                    question: q,
+                    language: s.language,
+                    onComplete: mark,
+                    free: type == 'write',
+                  ),
+                if (type == 'twins')
+                  TwinsGrid(
+                    key: ValueKey(q['id']),
+                    definition: q,
+                    onComplete: mark,
+                  ),
+                if (type == 'count' && !countTracing)
+                  NumberBoard(
+                    key: ValueKey(q['id']),
+                    question: q,
+                    store: s,
+                    onComplete: () {
+                      final trace = (s.data['tracing']['digits'] as List)
+                          .where((v) => v['symbol'] == '${q['trace']}')
+                          .firstOrNull;
+                      if (trace == null) {
+                        mark();
+                      } else {
+                        setState(() => countTracing = true);
+                      }
+                    },
+                  ),
+                if (type == 'count' && countTracing)
+                  DrawingBoard(
+                    key: ValueKey('${q['id']}:trace'),
+                    question: Map<String, dynamic>.from(
+                      (s.data['tracing']['digits'] as List).firstWhere(
+                        (v) => v['symbol'] == '${q['trace']}',
+                      ),
+                    ),
+                    language: s.language,
+                    onComplete: mark,
+                  ),
+                if (type == 'order') ...ordering(),
+                if (type == 'beats') ...[
+                  Text(
+                    '${q['word'] ?? ''}',
+                    style: const TextStyle(fontSize: 44),
+                    textAlign: TextAlign.center,
+                  ),
+                  BigAction(
+                    '$beats',
+                    solved
+                        ? null
+                        : () {
+                            setState(() => beats++);
+                            s.audio.drum();
+                          },
+                    icon: Icons.music_note_rounded,
+                  ),
+                  TextButton(
+                    onPressed: () => setState(() => beats = 0),
+                    child: Text(s.t('Start again', 'Mulai lagi')),
+                  ),
+                  BigAction(s.t('Check', 'Periksa'), () => check(beats)),
+                ],
+                if (type == 'speak')
+                  SpeakRound(
+                    key: ValueKey(q['id']),
+                    store: s,
+                    word: '${q[s.language] ?? q['word'] ?? q['id']}',
+                    art: q['art'],
+                    onDone: spokenDone,
+                  ),
+                if (type == 'compose' || type == 'create')
+                  BookMaker(key: ValueKey(q['id']), store: s, onComplete: mark),
+                if ((type != 'letterjourney' || letterPhase == 2) &&
+                    (type != 'shapejourney' || letterPhase == 1) &&
+                    q['choices'] is List &&
+                    !['spell', 'order', 'beats', 'speak'].contains(type))
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 16,
+                    alignment: WrapAlignment.center,
+                    children: (q['choices'] as List).map((raw) {
+                      final c = Map<String, dynamic>.from(raw),
+                          long = (q['choices'] as List).any(
+                            (v) =>
+                                v['art'] == null &&
+                                '${v['label'] ?? v['value'] ?? v['id']}'
+                                        .length >
+                                    18,
+                          );
+                      final value = c['value'] ?? c['id'],
+                          isWrong = wrongChoices.containsKey(value),
+                          isRight = solved && chosen == value;
+                      return SizedBox(
+                        width: long
+                            ? double.infinity
+                            : ((MediaQuery.sizeOf(context).width - 64) / 3)
+                                  .clamp(96.0, 160.0),
+                        child: Shake(
+                          trigger: wrongChoices[value] ?? 0,
+                          child: AnimatedScale(
+                            scale: isRight ? 1.08 : 1,
+                            duration: const Duration(milliseconds: 260),
+                            curve: Curves.easeOutBack,
+                            child: AnimatedOpacity(
+                              opacity: isWrong || (solved && !isRight) ? .4 : 1,
+                              duration: const Duration(milliseconds: 220),
+                              child: DecoratedBox(
+                                position: DecorationPosition.foreground,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(26),
+                                  border: Border.all(
+                                    color: isRight
+                                        ? const Color(0xff35b6a4)
+                                        : Colors.transparent,
+                                    width: 5,
+                                  ),
+                                ),
+                                child: _AnswerTile(
+                                  choice: c,
+                                  enabled: isRight || (!solved && !isWrong),
+                                  hideLabel: q['hideChoiceLabels'] == true,
+                                  shape: widget.engine == 'shapes',
+                                  allowAudio: q['choiceAudio'] != false,
+                                  store: s,
+                                  onChoose: () => check(value),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                if (feedback.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: CompanionSays(
+                      key: ValueKey('$index:$feedback'),
+                      text: feedback,
+                      tint: solved ? const Color(0xffe3f6ef) : Colors.white,
+                    ),
+                  ),
+                if (solved)
+                  PopIn(
+                    delayMs: 300,
+                    child: BigAction(
+                      s.t('Next', 'Lanjut'),
+                      next,
+                      icon: Icons.arrow_forward_rounded,
+                    ),
+                  ),
+                const SizedBox(height: 20),
+              ],
+            ),
+            Positioned.fill(child: ConfettiBurst(trigger: confetti)),
           ],
         ),
       ),
@@ -722,10 +831,40 @@ class _LessonState extends State<LessonScreen> {
         order = List.generate(letters.length, (i) => i)
           ..shuffle(Random(q['id'].hashCode));
     return [
-      Text(
-        placed.map((i) => letters[i]).join(),
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 48),
+      // One slot per letter so the child sees how many are needed.
+      Semantics(
+        label: placed.map((i) => letters[i]).join(),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (var k = 0; k < letters.length; k++)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                width: 58,
+                height: 70,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: k < placed.length
+                      ? const Color(0xffe3f6ef)
+                      : Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: k == placed.length && !solved
+                        ? WophDesign.purple
+                        : WophDesign.ink.withValues(alpha: .15),
+                    width: k == placed.length && !solved ? 4 : 2,
+                  ),
+                ),
+                child: k < placed.length
+                    ? PopIn(
+                        child: LearningGlyph(letters[placed[k]], height: 48),
+                      )
+                    : null,
+              ),
+          ],
+        ),
       ),
       const SizedBox(height: 24),
       Wrap(
@@ -904,11 +1043,27 @@ class _AnswerTile extends StatelessWidget {
             if (label.length == 1)
               LearningGlyph(label)
             else if (!hideLabel)
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 23, fontFamily: 'Andika'),
-              ),
+              // Short labels shrink to fit narrow phones instead of breaking.
+              long
+                  ? Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 23,
+                        fontFamily: 'Andika',
+                      ),
+                    )
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: 23,
+                          fontFamily: 'Andika',
+                        ),
+                      ),
+                    ),
           ],
         ),
       ),
@@ -933,7 +1088,11 @@ class _AnswerTile extends StatelessWidget {
               hear,
             ],
           )
-        : Column(mainAxisSize: MainAxisSize.min, children: [button, ?hear]);
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [button, ?hear],
+          );
   }
 }
 

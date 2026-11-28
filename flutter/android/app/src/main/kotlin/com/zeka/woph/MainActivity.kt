@@ -37,6 +37,8 @@ class MainActivity : FlutterActivity() {
     }
     private var recognizer: SpeechRecognizer? = null
     private var recognitionResult: MethodChannel.Result? = null
+    private var voicedFrames = 0
+    private val partials = mutableListOf<String>()
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger,"woph/share").setMethodCallHandler { call,result ->
@@ -92,22 +94,31 @@ class MainActivity : FlutterActivity() {
                 narrator?.stop()
                 recognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
                 recognitionResult=result
+                voicedFrames=0;partials.clear()
                 fun finish(value:Map<String,Any>) { if(recognitionResult!==result)return;val pending=recognitionResult;recognitionResult=null;recognizer?.destroy();recognizer=null;pending?.success(value) }
                 recognizer?.setRecognitionListener(object:RecognitionListener{
                     override fun onReadyForSpeech(params:Bundle?) {}
                     override fun onBeginningOfSpeech() {}
-                    override fun onRmsChanged(rmsdB:Float) {}
+                    override fun onRmsChanged(rmsdB:Float) { if(rmsdB>6f) voicedFrames++ }
                     override fun onBufferReceived(buffer:ByteArray?) {}
                     override fun onEndOfSpeech() {}
-                    override fun onError(error:Int) { finish(mapOf("available" to true,"error" to error)) }
-                    override fun onResults(results:Bundle?) { finish(mapOf("available" to true,"heard" to (results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: ""))) }
-                    override fun onPartialResults(partialResults:Bundle?) {}
+                    override fun onError(error:Int) { finish(mapOf("available" to true,"error" to error,"voiced" to (voicedFrames>8),"alternatives" to partials.toList())) }
+                    override fun onResults(results:Bundle?) { val all=(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION) ?: arrayListOf<String>())+partials; finish(mapOf("available" to true,"heard" to (all.firstOrNull() ?: ""),"alternatives" to all.distinct(),"voiced" to (voicedFrames>8))) }
+                    override fun onPartialResults(partialResults:Bundle?) { partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.filter { it.isNotBlank() }?.let { partials.addAll(it) } }
                     override fun onEvent(eventType:Int,params:Bundle?) {}
                 })
                 recognizer?.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE,if(call.argument<String>("language")=="id") "id-ID" else "en-US")
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                     putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true)
+                    // Children speak slowly and pause mid-word: ask for several guesses,
+                    // partial results and a longer silence window. Audio is never retained.
+                    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,5)
+                    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true)
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,1800L)
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,1500L)
+                    val target=call.argument<String>("target")
+                    if(Build.VERSION.SDK_INT>=33 && !target.isNullOrBlank()) putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS,arrayListOf(target))
                 })
                 Handler(Looper.getMainLooper()).postDelayed({if(recognitionResult===result){recognizer?.cancel();finish(mapOf("timeout" to true))}},15000)
             }

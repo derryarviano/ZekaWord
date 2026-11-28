@@ -70,7 +70,7 @@ class ApiException implements Exception {
 }
 
 class WophAudio {
-  final _voice = AudioPlayer(), _music = AudioPlayer();
+  final _voice = AudioPlayer(), _music = AudioPlayer(), _sfx = AudioPlayer();
   final Json clips = {};
   int _speechSerial = 0;
   int get speechSerial => _speechSerial;
@@ -158,6 +158,18 @@ class WophAudio {
     await _voice.play(AssetSource('art/audio/sfx/drum-dung-v1.mp3'));
   }
 
+  /// Short feedback sounds on their own player so narration is not cut off.
+  /// Names: correct-chime, try-again, star-pop, mic-on, celebrate.
+  Future<void> sfx(String name) async {
+    try {
+      await _sfx.stop();
+      await _sfx.setVolume(.7);
+      await _sfx.play(AssetSource('art/audio/sfx/$name-v1.mp3'));
+    } catch (_) {
+      /* Feedback sounds are decorative. */
+    }
+  }
+
   Future<void> stopNarration() async {
     _speechSerial++;
     await _voice.stop();
@@ -173,6 +185,7 @@ class WophAudio {
   Future<void> dispose() async {
     await _voice.dispose();
     await _music.dispose();
+    await _sfx.dispose();
   }
 }
 

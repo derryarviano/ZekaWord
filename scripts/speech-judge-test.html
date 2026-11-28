@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>speech-judge test</title><pre id="out"></pre>
+<script src="../app/speech-judge.js"></script>
+<script>
+const J=WophSpeechJudge, out=[];let pass=0,fail=0;
+const ok=(name,cond,info)=>{cond?pass++:fail++;if(!cond)out.push('FAIL '+name+' '+(info||''));};
+const acc=[['cat',['cat'],'en'],['cat',['kat'],'en'],['cat',['cap'],'en'],['bus',['bass'],'en'],['bus',['puss'],'en'],['rabbit',['wabbit'],'en'],['three',['free'],'en'],['fish',['fis'],'en'],['banana',['nana'],'en'],['elephant',['elepan'],'en'],['kucing',['kuci'],'id'],['kucing',['ucing'],'id'],['matahari',['mata hari'],'id'],['matahari',['matali'],'id'],['rumah',['lumah'],'id'],['gelas',['kelas'],'id'],['sepeda',['sepeda motor'],'id'],['cup',['a cup please','cop'],'en']];
+for(const [t,h,l] of acc){const v=J.judge(t,h,l);ok('accept '+t+'<-'+h,v.accepted,v.tier+' '+v.score.toFixed(2));}
+const rej=[['cat',['sun'],'en'],['bus',['dog'],'en'],['sun',['bus'],'en'],['kucing',['meja'],'id'],['matahari',['bulan'],'id']];
+for(const [t,h,l] of rej){const v=J.judge(t,h,l);ok('reject '+t+'<-'+h,!v.accepted,v.tier);}
+ok('close ele',J.judge('elephant',['ele'],'en').tier==='close');
+ok('silent',J.judge('cat',[],'en').tier==='silent');
+ok('miss voiced',J.judge('cat',[''],'en',true).tier==='miss');
+ok('3 stars',J.judge('apple',['Apple!'],'en').stars===3);
+document.getElementById('out').textContent=out.concat(['PASS '+pass+' FAIL '+fail]).join('\n');
+</script>

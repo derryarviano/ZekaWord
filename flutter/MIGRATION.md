@@ -27,3 +27,14 @@ Content is exported by `node scripts/export-flutter-content.cjs`. No `.env`, sig
 - No physical Android device is currently attached. Device billing, real audio/microphone, restore/import and upgrade validation remain required before switching the public package to Flutter.
 - Android debug preview compiled successfully from the F: source: `output/WOPH-Flutter-Preview-v13-20261127.apk`, 259,203,862 bytes, SHA-256 `23be751b97babcf4ead8146e91316a3bda6867b5db70da8171effc7e8fcb7929`. Package `com.zeka.woph.flutterpreview`, version 0.4.0 (13), min SDK 26, target SDK 36. This debug APK is not a Play production artifact.
 - APK archive inspection found no `.env`, private-key containers or keystores; 3,170 MP3 clips are bundled. Static analysis completed with no issues.
+
+## UX improvement pass — 28 November 2026
+
+Authorized improvement (no flow, setting or identity removed). Full audit and scoring: `docs/ux-audit-2026-11-28.md`.
+
+- Speaking practice now judges on-device transcripts with a child-tolerant matcher (`lib/speech_judge.dart`) and a never-stuck flow (`lib/speak_round.dart`): great/good accepted, "close" accepted on the second try, "say it together" after three tries. Only text alternatives are compared; no audio is stored or uploaded.
+- Native recognizer requests 5 alternatives, partial results, voice-activity (RMS), a 1.8 s silence window and target biasing on Android 13+.
+- Game feel: confetti, shake/dim on wrong choices, highlighted correct choice, varied praise, auto-advance, chunky progress, star-based completion, five original synthesized SFX (allowlisted in the export script).
+- World screen uses picture tiles; spelling shows one slot per letter.
+- 104 automated checks pass (26 new matcher tests). QA builds can simulate speech with `--dart-define=WOPH_SPEECH_DEMO=true`; never ship that flag.
+- Still required: real-device recognition with children's voices (ID and EN), SFX loudness against BGM.

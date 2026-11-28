@@ -47,6 +47,7 @@ import android.view.WindowInsetsController;
 
 import android.widget.FrameLayout;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -64,6 +65,9 @@ public class MainActivity extends Activity {
     private BillingBridge billing;
 
     private String pendingLanguage="en";
+    private String pendingTarget=null;
+    private int voicedFrames=0;
+    private final ArrayList<String> partials=new ArrayList<>();
 
     private boolean ttsReady=false;
 
@@ -177,6 +181,8 @@ public class MainActivity extends Activity {
     private void js(String code){runOnUiThread(()->{if(web!=null)web.evaluateJavascript(code,null);});}
 
     private void speechEvent(String status,String text){try{JSONObject o=new JSONObject();o.put("status",status);if(text!=null)o.put("text",text);js("window.wophSpeech&&window.wophSpeech("+o+")");}catch(Exception ignored){}}
+    // Sends every recognizer guess plus partials so the web judge can be forgiving with children's speech. Text only; audio is never retained.
+    private void speechResult(ArrayList<String> words){try{ArrayList<String> all=new ArrayList<>();if(words!=null)all.addAll(words);for(String p:partials)if(!all.contains(p))all.add(p);JSONObject o=new JSONObject();o.put("status","result");o.put("text",all.isEmpty()?"":all.get(0));o.put("alternatives",new JSONArray(all));o.put("voiced",voicedFrames>8);js("window.wophSpeech&&window.wophSpeech("+o+")");}catch(Exception ignored){}}
 
     private void billingEvent(JSONObject result){js("window.wophNativeBilling&&window.wophNativeBilling("+result+")");}
 
@@ -184,35 +190,38 @@ public class MainActivity extends Activity {
 
     private void stopRecognizer(){if(recognizer!=null){recognizer.cancel();recognizer.destroy();recognizer=null;}}
 
-    private void listenLocal(String language){
+    private void listenLocal(String language,String target){
 
         if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){speechEvent("unavailable",null);return;}
 
-        if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){pendingLanguage=language;requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},40);return;}
+        if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){pendingLanguage=language;pendingTarget=target;requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},40);return;}
 
-        stopRecognizer();loudSamples=0;recognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+        stopRecognizer();loudSamples=0;voicedFrames=0;partials.clear();recognizer=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
 
         recognizer.setRecognitionListener(new RecognitionListener(){
 
-            public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float rms){if(rms>12)loudSamples++;}public void onBufferReceived(byte[] bytes){} // Never retain audio buffers.
+            public void onReadyForSpeech(Bundle p){}public void onBeginningOfSpeech(){}public void onRmsChanged(float rms){if(rms>12)loudSamples++;if(rms>6)voicedFrames++;}public void onBufferReceived(byte[] bytes){} // Never retain audio buffers.
 
             public void onEndOfSpeech(){speechEvent("processing",null);}
 
             public void onError(int e){String status=e==SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS?"denied":e==SpeechRecognizer.ERROR_NETWORK||e==SpeechRecognizer.ERROR_NETWORK_TIMEOUT?"network":e==SpeechRecognizer.ERROR_SPEECH_TIMEOUT?"noinput":loudSamples>20?"noise":"unreadable";speechEvent(status,null);stopRecognizer();}
 
-            public void onResults(Bundle b){ArrayList<String> words=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);speechEvent("result",words!=null&&!words.isEmpty()?words.get(0):"");stopRecognizer();}
+            public void onResults(Bundle b){speechResult(b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION));stopRecognizer();}
 
-            public void onPartialResults(Bundle b){}public void onEvent(int event,Bundle b){}
+            public void onPartialResults(Bundle b){ArrayList<String> words=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(words!=null)for(String w:words)if(w!=null&&!w.trim().isEmpty()&&!partials.contains(w))partials.add(w);}public void onEvent(int event,Bundle b){}
 
         });
 
-        Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,language.equals("en")?"en-US":"id-ID");intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,1);
+        Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,language.equals("en")?"en-US":"id-ID");intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,5);
+        // Children pause mid-word: allow a longer silence window, and bias towards the target word on Android 13+.
+        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,1800L);intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,1500L);
+        if(Build.VERSION.SDK_INT>=33&&target!=null&&!target.trim().isEmpty()){ArrayList<String> bias=new ArrayList<>();bias.add(target);intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS,bias);}
 
         try{recognizer.startListening(intent);}catch(Exception e){stopRecognizer();speechEvent("unavailable",null);}
 
     }
 
-    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){super.onRequestPermissionsResult(code,permissions,results);if(code==40){if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)listenLocal(pendingLanguage);else speechEvent("denied",null);}}
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){super.onRequestPermissionsResult(code,permissions,results);if(code==40){if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)listenLocal(pendingLanguage,pendingTarget);else speechEvent("denied",null);}}
 
     private void audioEvent(String id,String status){js("window.wophNativeAudioEvent&&window.wophNativeAudioEvent("+JSONObject.quote(id)+","+JSONObject.quote(status)+")");}
 
@@ -236,7 +245,8 @@ public class MainActivity extends Activity {
 
     public class NativeBridge {
 
-        @JavascriptInterface public void listen(String language){runOnUiThread(()->listenLocal(language));}
+        @JavascriptInterface public void listen(String language){runOnUiThread(()->listenLocal(language,null));}
+        @JavascriptInterface public void listen(String language,String target){runOnUiThread(()->listenLocal(language,target));}
 
         @JavascriptInterface public void stopListening(){runOnUiThread(()->stopRecognizer());}
 

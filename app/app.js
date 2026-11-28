@@ -457,7 +457,7 @@ function initializeMatch(a){let selected=null;const target=document.querySelecto
 
 }
 
-function initializeSpeech(){state.speech='example';const mic=document.querySelector('[data-action="record"]');mic.disabled=true;playExample();cleanup=()=>{window.AndroidWoph?.stopListening();window.wophSpeech=null}}
+function initializeSpeech(){state.speech='example';state.speechClose=0;const mic=document.querySelector('[data-action="record"]');mic.disabled=true;playExample();cleanup=()=>{window.AndroidWoph?.stopListening();window.wophSpeech=null}}
 
 function playExample(){const w=currentWord(),mic=document.querySelector('[data-action="record"]');if(mic)mic.disabled=true;state.speech='example';setStatus(t('Wopi mencontohkan. Dengarkan dulu.','Wopi is showing you. Listen first.'));playText(w.word,w.audioWord,()=>{if(state.screen!=='game')return;state.speech='ready';if(mic)mic.disabled=false;setStatus(t('Sekarang giliranmu. Ketuk tombol, lalu ucapkan katanya.','Your turn. Tap the button, then say the word.'))})}
 
@@ -477,15 +477,18 @@ function record(){if(state.speech==='example'||state.speech==='listening')return
 
    if(payload.status==='result'){
 
-      const recognized=String(payload.text||'').normalize('NFD').replace(/[^a-z ]/gi,'').toLowerCase().trim();const target=currentWord().word.toLowerCase();
+      // Child-tolerant judging (speech-judge.js). Older APKs send only `text`; newer ones send up to five `alternatives`.
+      const w=currentWord(),alternatives=Array.isArray(payload.alternatives)&&payload.alternatives.length?payload.alternatives:[payload.text||''];
+      const v=window.WophSpeechJudge.judge(w.word,alternatives,language(),payload.voiced===true);
+      if(v.accepted||(v.tier==='close'&&++state.speechClose>=2)){setStatus(v.tier==='great'?t('Wah, jelas sekali!','Wow, crystal clear!'):v.tier==='good'?t('Hebat! Wopi dengar kamu!','Great! I heard you!'):t('Berani mencoba! Kamu makin pintar!','Brave try! You’re getting there!'));complete({mode:'word-recognized',speech:{tier:v.tier,score:Math.round(v.score*100)}});return}
 
-      if(recognized.split(/\s+/).includes(target)){setStatus(t('Aku mendengar katanya!','I heard the word!'));complete({mode:'word-recognized'});return}
+      state.attempts++;if(state.attempts>=3)fallback(t('Kita bantu lewat gambar, yuk.','Let’s help with pictures.'));else{setStatus(v.tier==='close'?t('Hampir! Dengarkan sekali lagi, ya.','So close! Listen once more.'):t('Hmm, ayo dengarkan lalu coba lagi!','Hmm, listen and try that word again!'));playText(w.word,w.audioWord)}
 
-      state.attempts++;if(state.attempts>=2)fallback(t('Aku belum mendengar dengan jelas. Kita bantu lewat gambar, yuk.','I couldn’t hear clearly. Let’s help with pictures.'));else{setStatus(t('Aku belum mendengar dengan jelas. Dengarkan lagi, lalu coba.','I couldn’t hear clearly. Listen again, then try.'));playText(currentWord().word,currentWord().audioWord)}
+   }else if((payload.status==='noinput'||payload.status==='unreadable')&&state.attempts<2){state.attempts++;setStatus(payload.status==='noinput'?t('Wopi belum dengar. Coba suara yang lebih keras!','I didn’t hear you. Try a big voice!'):t('Hmm, ayo coba sekali lagi!','Hmm, let’s try once more!'))
 
    }else{const messages={denied:t('Izin mikrofon ditolak. Kita gunakan gambar.','Microphone permission was denied. Let’s use pictures.'),unavailable:t('Pengenalan lokal belum tersedia. Kita gunakan gambar.','On-device recognition is unavailable. Let’s use pictures.'),noise:t('Suasananya cukup ramai. Kita gunakan gambar atau coba di tempat tenang.','It sounds noisy. Use pictures or try somewhere quiet.'),network:t('Layanan suara terputus. Kita gunakan gambar.','Voice service interrupted. Let’s use pictures.'),noinput:t('Aku belum mendengar suara. Coba lagi atau pilih gambar.','I haven’t heard a voice. Try again or choose a picture.')};state.attempts++;fallback(messages[payload.status]||t('Suara belum terbaca. Kita gunakan gambar.','I couldn’t read the sound. Let’s use pictures.'))}
 
- };window.AndroidWoph.listen(language());
+ };const target=currentWord().word;try{window.AndroidWoph.listen(language(),target)}catch(e){window.AndroidWoph.listen(language())} // Older APKs only expose listen(language).
 
 }
 

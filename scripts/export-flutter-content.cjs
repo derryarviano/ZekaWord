@@ -47,7 +47,7 @@ const selected=files.filter(f=>{const rel=path.relative(assetRoot,f).replaceAll(
  if(rel.endsWith('.png')&&fs.existsSync(f.slice(0,-4)+'.webp'))return false;
  if(rel==='pet-2d/hamster-expressions-v1.png'||rel.endsWith('.ttf')&&!['fonts/fredoka-variable.ttf','fonts/Andika-Regular.ttf','fonts/Andika-Bold.ttf'].includes(rel))return false;
  if(rel.startsWith('audio/narrator/')&&rel.endsWith('.mp3')&&!narration.has(path.basename(f)))return false;
- if(rel.startsWith('audio/')&&rel.endsWith('.mp3')&&!rel.startsWith('audio/narrator/')&&!['audio/woph-home-bgm-v2.mp3','audio/sfx/drum-dung-v1.mp3'].includes(rel))return false;
+ if(rel.startsWith('audio/')&&rel.endsWith('.mp3')&&!rel.startsWith('audio/narrator/')&&!['audio/woph-home-bgm-v2.mp3','audio/sfx/drum-dung-v1.mp3','audio/sfx/correct-chime-v1.mp3','audio/sfx/try-again-v1.mp3','audio/sfx/star-pop-v1.mp3','audio/sfx/mic-on-v1.mp3','audio/sfx/celebrate-v1.mp3'].includes(rel))return false;
  return true;
 });
 let bytes=0;for(const f of selected){const rel=path.relative(assetRoot,f),dest=path.join(out,'art',rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(f,dest);bytes+=fs.statSync(f).size}
