@@ -51,3 +51,15 @@ Authorized improvement (no flow, setting or identity removed). Full audit and sc
 - Parent area shows speaking practice: words said clearly, per-word status and tier counts. Only tiers are stored, never audio or transcripts.
 - Loudness: correct-chime and celebrate lowered 3 dB, so all new SFX sit about 2 dB under narration at player volume 0.7.
 - New tests: `test/progress_test.dart` (5). Goldens for home, uppercase, spelling and parents updated.
+
+## Motion and graphics pass — 29 November 2026
+
+Gated by purpose (feedback, state change, rare celebration). Rejected: louder page transitions (tens of times a day) and ambient motion on home (distracting, battery).
+- World map (`lib/world_path.dart`): a painted sandy road through the missions, gold up to the next node, chunky 3D nodes that press down, Wopi standing at the next node and hopping there along the road (900 ms arc) after a lesson.
+- New stars on the map pop in one by one with a soft sound; stars already seen stay still (`StarRow.animateFrom`).
+- Completion: slow sun rays behind cheering Wopi (`SunRays`, one turn per 24 s), one pop sound per earned star; a new sticker appears inside sun rays.
+- Home: coins count up after a lesson (`CountUp`), and newly lit daily suns pop; nothing animates on later rebuilds.
+- Press feedback (scale 0.97) on activity tiles and answer tiles.
+- Everything collapses to its final state under reduce-motion.
+- Fix found in browser review: `SunRays` used an `OverflowBox` that took infinite height inside lists and blanked the completion screen; the rays now fill the child's box. Covered by `test/world_path_test.dart`.
+- Verified in a web build at 412×860: map, completion screen, star update. Wopi's hop between nodes is not yet seen on a device.

@@ -497,6 +497,15 @@ class _LessonState extends State<LessonScreen> {
       advancing = false;
       if (mounted) setState(() => complete = true);
       s.audio.sfx('celebrate');
+      // A pop for each earned star, timed with the StarRow animation.
+      if (mounted && !reduceMotion(context)) {
+        for (var k = 0; k < completionStars; k++) {
+          Future<void>.delayed(
+            Duration(milliseconds: 380 + 200 * k),
+            () => mounted ? s.audio.sfx('star-pop') : null,
+          );
+        }
+      }
       return;
     }
     advancing = false;
@@ -520,17 +529,17 @@ class _LessonState extends State<LessonScreen> {
     await prompt();
   }
 
+  int get completionStars => answers.isEmpty
+      ? 3
+      : (answers.map((a) => (a['stars'] as int?) ?? 3).reduce((a, b) => a + b) /
+                answers.length)
+            .round()
+            .clamp(1, 3);
+
   @override
   Widget build(BuildContext context) {
     if (complete) {
-      final stars = answers.isEmpty
-          ? 3
-          : (answers
-                        .map((a) => (a['stars'] as int?) ?? 3)
-                        .reduce((a, b) => a + b) /
-                    answers.length)
-                .round()
-                .clamp(1, 3);
+      final stars = completionStars;
       return PageFrame(
         title: s.t('Well done!', 'Hebat!'),
         child: Stack(
@@ -539,7 +548,10 @@ class _LessonState extends State<LessonScreen> {
               padding: const EdgeInsets.all(24),
               children: [
                 const Center(
-                  child: LiveWopi(mood: WopiMood.cheer, height: 220),
+                  child: SunRays(
+                    size: 340,
+                    child: LiveWopi(mood: WopiMood.cheer, height: 220),
+                  ),
                 ),
                 const SizedBox(height: 8),
                 StarRow(stars: stars, size: 64),
@@ -1157,47 +1169,50 @@ class _AnswerTile extends StatelessWidget {
       enabled: enabled,
       excludeSemantics: true,
       onTap: enabled ? onChoose : null,
-      child: FilledButton.tonal(
-        onPressed: enabled ? onChoose : null,
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(72, 96),
-          padding: const EdgeInsets.all(8),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (shape)
-              CustomPaint(
-                size: const Size(70, 70),
-                painter: ShapePainter('${choice['value']}'),
-              ),
-            if (choice['art'] != null)
-              Art(learningArt(choice['art']), height: 90),
-            if (label.length == 1)
-              LearningGlyph(label)
-            else if (!hideLabel)
-              // Short labels shrink to fit narrow phones instead of breaking.
-              long
-                  ? Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 23,
-                        fontFamily: 'Andika',
-                      ),
-                    )
-                  : FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
+      child: PressFeedback(
+        enabled: enabled,
+        child: FilledButton.tonal(
+          onPressed: enabled ? onChoose : null,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(72, 96),
+            padding: const EdgeInsets.all(8),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (shape)
+                CustomPaint(
+                  size: const Size(70, 70),
+                  painter: ShapePainter('${choice['value']}'),
+                ),
+              if (choice['art'] != null)
+                Art(learningArt(choice['art']), height: 90),
+              if (label.length == 1)
+                LearningGlyph(label)
+              else if (!hideLabel)
+                // Short labels shrink to fit narrow phones instead of breaking.
+                long
+                    ? Text(
                         label,
-                        maxLines: 1,
+                        textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 23,
                           fontFamily: 'Andika',
                         ),
+                      )
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: const TextStyle(
+                            fontSize: 23,
+                            fontFamily: 'Andika',
+                          ),
+                        ),
                       ),
-                    ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1663,11 +1678,14 @@ class _StickerReward extends StatelessWidget {
           ? Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                PopIn(
-                  delayMs: 900,
-                  child: Art(
-                    'words/${Progress.stickers[now - 1]}-3d-v2.webp',
-                    height: 96,
+                SunRays(
+                  size: 170,
+                  child: PopIn(
+                    delayMs: 1100,
+                    child: Art(
+                      'words/${Progress.stickers[now - 1]}-3d-v2.webp',
+                      height: 96,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 14),

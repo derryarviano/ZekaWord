@@ -207,7 +207,16 @@ class PopIn extends StatelessWidget {
 class StarRow extends StatelessWidget {
   final int stars;
   final double size;
-  const StarRow({super.key, required this.stars, this.size = 46});
+
+  /// Stars from this index on pop in; null shows the row without motion
+  /// (for example stars the child has already seen).
+  final int? animateFrom;
+  const StarRow({
+    super.key,
+    required this.stars,
+    this.size = 46,
+    this.animateFrom = 0,
+  });
   @override
   Widget build(BuildContext context) => Semantics(
     label: '$stars / 3',
@@ -217,18 +226,22 @@ class StarRow extends StatelessWidget {
         for (var i = 0; i < 3; i++)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: size * .08),
-            child: PopIn(
-              delayMs: 180 * i,
-              child: Icon(
-                Icons.star_rounded,
-                size: i == 1 ? size * 1.25 : size,
-                color: i < stars
-                    ? const Color(0xffffb81c)
-                    : WophDesign.ink.withValues(alpha: .15),
-                shadows: i < stars
-                    ? const [Shadow(color: Color(0x66ff8a00), blurRadius: 8)]
-                    : null,
-              ),
+            child: Builder(
+              builder: (context) {
+                final star = Icon(
+                  Icons.star_rounded,
+                  size: i == 1 ? size * 1.25 : size,
+                  color: i < stars
+                      ? const Color(0xffffb81c)
+                      : WophDesign.ink.withValues(alpha: .15),
+                  shadows: i < stars
+                      ? const [Shadow(color: Color(0x66ff8a00), blurRadius: 8)]
+                      : null,
+                );
+                final from = animateFrom;
+                if (from == null || i < from) return star;
+                return PopIn(delayMs: 350 + 200 * (i - from), child: star);
+              },
             ),
           ),
       ],
@@ -713,4 +726,107 @@ class _HintGlowState extends State<HintGlow>
       ],
     );
   }
+}
+
+/// Soft sun rays turning slowly behind a reward (one turn per 24 s).
+/// Reserved for rare moments: finishing a lesson or a whole world.
+class SunRays extends StatefulWidget {
+  final Widget child;
+  final double size;
+  const SunRays({super.key, required this.child, this.size = 260});
+  @override
+  State<SunRays> createState() => _SunRaysState();
+}
+
+class _SunRaysState extends State<SunRays> with SingleTickerProviderStateMixin {
+  late final c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 24),
+  );
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      c.stop();
+    } else if (!c.isAnimating) {
+      c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    c.dispose();
+    super.dispose();
+  }
+
+  @override
+  // The rays fill the child's box and overflow it; the Stack takes the
+  // child's size, so this works inside scrolling (unbounded) layouts.
+  Widget build(BuildContext context) => Stack(
+    alignment: Alignment.center,
+    clipBehavior: Clip.none,
+    children: [
+      Positioned.fill(
+        child: IgnorePointer(
+          child: OverflowBox(
+            minWidth: widget.size,
+            minHeight: widget.size,
+            maxWidth: widget.size,
+            maxHeight: widget.size,
+            child: RotationTransition(
+              turns: c,
+              child: CustomPaint(
+                size: Size.square(widget.size),
+                painter: _RaysPainter(),
+              ),
+            ),
+          ),
+        ),
+      ),
+      widget.child,
+    ],
+  );
+}
+
+class _RaysPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero), r = size.shortestSide / 2;
+    final shader = RadialGradient(
+      colors: [const Color(0xaaffd45c), const Color(0x00ffd45c)],
+    ).createShader(Rect.fromCircle(center: c, radius: r));
+    final paint = Paint()..shader = shader;
+    const rays = 12;
+    for (var i = 0; i < rays; i++) {
+      final a = i * 2 * pi / rays, w = pi / rays * .55;
+      canvas.drawPath(
+        Path()
+          ..moveTo(c.dx, c.dy)
+          ..lineTo(c.dx + cos(a - w) * r, c.dy + sin(a - w) * r)
+          ..lineTo(c.dx + cos(a + w) * r, c.dy + sin(a + w) * r)
+          ..close(),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// A number that counts from [from] to [value] (for coins after a lesson).
+class CountUp extends StatelessWidget {
+  final int value, from;
+  final TextStyle? style;
+  const CountUp({super.key, required this.value, int? from, this.style})
+    : from = from ?? value;
+  @override
+  Widget build(BuildContext context) => reduceMotion(context) || from == value
+      ? Text('$value', style: style)
+      : TweenAnimationBuilder<double>(
+          tween: Tween(begin: from.toDouble(), end: value.toDouble()),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutCubic,
+          builder: (_, v, _) => Text('${v.round()}', style: style),
+        );
 }

@@ -279,10 +279,21 @@ class SpeechReport extends StatelessWidget {
 }
 
 /// Today's goal as three suns that light up — countable without reading.
+const _sun = Icon(Icons.wb_sunny_rounded, size: 34, color: Color(0xffff9f1c));
+
 class DailyGoal extends StatelessWidget {
   final FamilyStore store;
   final DateTime now;
-  const DailyGoal({super.key, required this.store, required this.now});
+
+  /// Suns from this index on were lit since the child last saw home and
+  /// pop in; null shows them still.
+  final int? litFrom;
+  const DailyGoal({
+    super.key,
+    required this.store,
+    required this.now,
+    this.litFrom,
+  });
   @override
   Widget build(BuildContext context) {
     final done = Progress.lessonsToday(store, now);
@@ -300,13 +311,12 @@ class DailyGoal extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 4),
               child: i < done
-                  ? const PopIn(
-                      child: Icon(
-                        Icons.wb_sunny_rounded,
-                        size: 34,
-                        color: Color(0xffff9f1c),
-                      ),
-                    )
+                  ? (litFrom != null && i >= litFrom!
+                        ? PopIn(
+                            delayMs: 300 + 250 * (i - litFrom!),
+                            child: _sun,
+                          )
+                        : _sun)
                   : Icon(
                       Icons.wb_sunny_outlined,
                       size: 30,
