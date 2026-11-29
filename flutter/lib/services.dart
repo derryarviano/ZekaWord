@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:audioplayers/audioplayers.dart';
 import 'domain.dart';
+import 'progress.dart';
 
 class FamilyApi {
   static const origin = 'https://woph.zeka.co.id';
@@ -281,7 +282,7 @@ class FamilyStore extends ChangeNotifier {
   }
 
   String t(String en, String id) => language == 'id' ? id : en;
-  String nextActivity() {
+  String nextActivity({DateTime? now}) {
     final familiar = profile?['settings']?['letterFamiliarity'];
     final order = familiar == null || familiar == 'not-yet'
         ? [
@@ -335,6 +336,15 @@ class FamilyStore extends ChangeNotifier {
     final available = order
         .where((id) => access.activity(id, premium))
         .toList();
+    // Every third lesson of the day revisits something the child found hard,
+    // so practice mixes new material with review.
+    final today = Progress.lessonsToday(this, now ?? DateTime.now());
+    if (today % 3 == 2) {
+      final review = Progress.needsPractice(
+        this,
+      ).where(available.contains).firstOrNull;
+      if (review != null) return review;
+    }
     available.sort((a, b) {
       final compared = (recent[a] ?? 0).compareTo(recent[b] ?? 0);
       return compared != 0

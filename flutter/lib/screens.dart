@@ -142,7 +142,28 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     s.audio.setHome(true);
+    // First visit: a hand points at the play button and Wopi says where to
+    // tap — the wordless "big arrow" pre-readers need on day one.
+    coach =
+        s.preferences.getBool(_coachKey) != true &&
+        !s.sessions.any((r) => r['profileId'] == s.profileId);
+    if (coach) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && coach) {
+          s.audio.speak(
+            s.t(
+              'Hello! Tap the big play button to start.',
+              'Halo! Ketuk tombol main yang besar untuk mulai.',
+            ),
+            s.language,
+          );
+        }
+      });
+    }
   }
+
+  static const _coachKey = 'home-coach-done-v1';
+  bool coach = false;
 
   @override
   void dispose() {
@@ -160,6 +181,10 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> activity(String id) async {
+    if (coach) {
+      setState(() => coach = false);
+      s.preferences.setBool(_coachKey, true);
+    }
     if (!s.access.activity(id, s.premium)) {
       await parent();
       return;
@@ -325,10 +350,13 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
                                 ).textTheme.headlineMedium,
                               ),
                               const SizedBox(height: 12),
-                              BigAction(
-                                s.t('Let’s discover', 'Ayo temukan'),
-                                () => activity(s.nextActivity()),
-                                icon: Icons.play_arrow_rounded,
+                              HintGlow(
+                                active: coach,
+                                child: BigAction(
+                                  s.t('Let’s discover', 'Ayo temukan'),
+                                  () => activity(s.nextActivity()),
+                                  icon: Icons.play_arrow_rounded,
+                                ),
                               ),
                               const SizedBox(height: 6),
                               DailyGoal(
@@ -753,6 +781,8 @@ class ParentsScreen extends StatelessWidget {
               'Latihan mencerminkan usaha dan bantuan, bukan diagnosis atau skor penguasaan resmi.',
             ),
           ),
+          const SizedBox(height: 20),
+          SkillMap(store: store),
           const SizedBox(height: 20),
           SpeechReport(store: store),
           const SizedBox(height: 24),

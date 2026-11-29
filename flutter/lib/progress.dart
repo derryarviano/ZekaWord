@@ -38,6 +38,81 @@ abstract final class Progress {
     'hat',
   ];
 
+  /// Skill areas as grouped on home, used for the parent skill map.
+  static const areas = <String, List<String>>{
+    'sounds': [
+      'uppercase',
+      'lowercase',
+      'twins',
+      'sound-hunt',
+      'blending',
+      'syllables',
+    ],
+    'words': [
+      'syllable-read',
+      'spelling',
+      'reader',
+      'transform',
+      'sentences',
+      'comprehension',
+      'my-book',
+      'read-picture',
+      'story-first',
+    ],
+    'hands': [
+      'word-board',
+      'tracing',
+      'speech',
+      'shapes',
+      'digits',
+      'listen-point',
+      'word-endings',
+    ],
+  };
+
+  /// Average stars of the last three finished lessons per activity, in the
+  /// current language (a world mission counts as its activity).
+  static Map<String, double> recentStars(FamilyStore s) {
+    final rows = _completed(s).toList()
+      ..sort(
+        (a, b) => ((b['completedAt'] ?? 0) as num).compareTo(
+          (a['completedAt'] ?? 0) as num,
+        ),
+      );
+    final picked = <String, List<int>>{};
+    for (final r in rows) {
+      final list = picked.putIfAbsent('${r['activityId']}', () => []);
+      if (list.length < 3) list.add(sessionStars(r));
+    }
+    return {
+      for (final e in picked.entries)
+        e.key: e.value.reduce((a, b) => a + b) / e.value.length,
+    };
+  }
+
+  /// Activities worth revisiting, weakest first: recent average under 2.5
+  /// stars means the child needed tries or hints.
+  static List<String> needsPractice(FamilyStore s) {
+    final weak = recentStars(s).entries.where((e) => e.value < 2.5).toList()
+      ..sort((a, b) => a.value.compareTo(b.value));
+    return [for (final e in weak) e.key];
+  }
+
+  /// How far the child has explored an area and how well it went.
+  static ({int played, int total, double stars}) area(
+    FamilyStore s,
+    String area,
+  ) {
+    final ids = areas[area] ?? const [];
+    final recent = recentStars(s);
+    final played = ids.where(recent.containsKey).toList();
+    final stars = played.isEmpty
+        ? 0.0
+        : played.map((id) => recent[id]!).reduce((a, b) => a + b) /
+              played.length;
+    return (played: played.length, total: ids.length, stars: stars);
+  }
+
   static Iterable<Json> _completed(FamilyStore s, {bool anyLanguage = false}) =>
       s.sessions.where(
         (r) =>

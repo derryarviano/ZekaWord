@@ -335,3 +335,127 @@ class DailyGoal extends StatelessWidget {
     );
   }
 }
+
+/// Child-facing activity name in the current language.
+String activityName(FamilyStore s, String id) {
+  const own = {
+    'uppercase': ['Uppercase', 'Huruf besar'],
+    'lowercase': ['Lowercase', 'Huruf kecil'],
+    'twins': ['Twin Connect', 'Pasangan huruf'],
+    'shapes': ['Shape Studio', 'Studio bentuk'],
+    'digits': ['Number Hop', 'Lompat angka'],
+  };
+  final pair = own[id];
+  if (pair != null) return s.t(pair[0], pair[1]);
+  for (final e in s.data['catalog']['engines'] as List) {
+    if (e['id'] == id) return '${e['name'][s.language]}';
+  }
+  return id;
+}
+
+/// Parent skill map: how much of each area the child has explored, how it
+/// went (recent stars) and which activities are worth revisiting.
+class SkillMap extends StatelessWidget {
+  final FamilyStore store;
+  const SkillMap({super.key, required this.store});
+  @override
+  Widget build(BuildContext context) {
+    final s = store;
+    final titles = {
+      'sounds': s.t('Sounds & Letters', 'Bunyi & Huruf'),
+      'words': s.t('Words & Stories', 'Kata & Cerita'),
+      'hands': s.t('Little Hands, Little Voices', 'Tangan Kecil, Suara Kecil'),
+    };
+    final practice = Progress.needsPractice(s).take(4).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          s.t('Skill map', 'Peta kemampuan'),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 8),
+        for (final e in titles.entries) ...[
+          Builder(
+            builder: (context) {
+              final a = Progress.area(s, e.key);
+              return Semantics(
+                label: s.t(
+                  '${e.value}: ${a.played} of ${a.total} activities tried, '
+                      '${a.stars.toStringAsFixed(1)} stars on average',
+                  '${e.value}: ${a.played} dari ${a.total} kegiatan dicoba, '
+                      'rata-rata ${a.stars.toStringAsFixed(1)} bintang',
+                ),
+                excludeSemantics: true,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              e.value,
+                              style: const TextStyle(
+                                fontFamily: 'Fredoka',
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
+                          Text('${a.played}/${a.total}'),
+                          const SizedBox(width: 10),
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 20,
+                            color: Color(0xffffb81c),
+                          ),
+                          Text(
+                            a.played == 0 ? '–' : a.stars.toStringAsFixed(1),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: a.total == 0 ? 0 : a.played / a.total,
+                          minHeight: 10,
+                          backgroundColor: WophDesign.ink.withValues(
+                            alpha: .08,
+                          ),
+                          color: const Color(0xff4cc9b5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+        if (practice.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            s.t(
+              'Worth playing again (Wopi mixes these into “Let’s discover”):',
+              'Bagus dimainkan lagi (Wopi menyelipkannya di “Ayo temukan”):',
+            ),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final id in practice)
+                Chip(
+                  avatar: const Icon(Icons.replay_rounded, size: 18),
+                  label: Text(activityName(s, id)),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}

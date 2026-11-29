@@ -980,8 +980,13 @@ class _LessonState extends State<LessonScreen> {
                   ),
                 ),
                 child: k < placed.length
-                    ? PopIn(
-                        child: LearningGlyph(letters[placed[k]], height: 48),
+                    ? GestureDetector(
+                        // Tap a placed letter to hear it again.
+                        onTap: () =>
+                            s.audio.speak(letters[placed[k]], s.language),
+                        child: PopIn(
+                          child: LearningGlyph(letters[placed[k]], height: 48),
+                        ),
                       )
                     : null,
               ),
@@ -1021,7 +1026,9 @@ class _LessonState extends State<LessonScreen> {
                                 if (placed.length == letters.length) {
                                   mark();
                                 } else {
+                                  // The letter says itself as it lands.
                                   s.audio.sfx('star-pop');
+                                  s.audio.speak(letters[i], s.language);
                                   armHint(const Duration(seconds: 6));
                                 }
                               } else {

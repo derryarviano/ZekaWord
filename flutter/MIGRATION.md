@@ -63,3 +63,12 @@ Gated by purpose (feedback, state change, rare celebration). Rejected: louder pa
 - Everything collapses to its final state under reduce-motion.
 - Fix found in browser review: `SunRays` used an `OverflowBox` that took infinite height inside lists and blanked the completion screen; the rays now fill the child's box. Covered by `test/world_path_test.dart`.
 - Verified in a web build at 412×860: map, completion screen, star update. Wopi's hop between nodes is not yet seen on a device.
+
+## Benchmark pass — 29 November 2026
+
+Compared with Khan Academy Kids, Lingokids, Duolingo ABC and others; see `docs/benchmark-2026-11-29.md`.
+- Adaptive "Let's discover": every third lesson of the day revisits the weakest recent activity (last three lessons averaging under 2.5 stars). `nextActivity({now})` takes an injectable clock.
+- First-run coach on home: a hint hand on the play button and a spoken invitation, until the child starts a first activity (`home-coach-done-v1` preference).
+- Talking letters: in spelling, each correct letter is spoken as it lands, and placed letters can be tapped to hear again. Recorded clips cover 20/26 EN and 17/26 ID letters; other letters use device TTS on Android and stay silent on web.
+- Parent skill map (`SkillMap`): exploration and recent stars per area, plus activities worth replaying.
+- Tests: review mixing, weak-activity ranking, skill areas, coach visibility. 124 pass; home and parents goldens updated.

@@ -82,6 +82,33 @@ void main() {
     expect(Progress.lessonsToNextSticker(s), 4);
   });
 
+  test('weak activities are found from the last three lessons', () {
+    s.sessions.addAll([
+      session('spelling', stars: [1, 2, 1], at: 3),
+      session('spelling', stars: [2, 2, 2], at: 1),
+      session('tracing', stars: [3, 3, 3], at: 2),
+      session('twins', stars: [2, 2, 2], at: 4),
+      session('lowercase', stars: [1, 1, 1], at: 5),
+    ]);
+    expect(Progress.recentStars(s)['spelling'], 1.5);
+    expect(Progress.needsPractice(s), ['lowercase', 'spelling', 'twins']);
+    final sounds = Progress.area(s, 'sounds');
+    expect(sounds.played, 2);
+    expect(sounds.total, Progress.areas['sounds']!.length);
+  });
+
+  test('every third lesson of the day is a review of a weak activity', () {
+    final now = DateTime(2026, 11, 29, 15);
+    final today = DateTime(2026, 11, 29, 9).millisecondsSinceEpoch;
+    s.sessions.addAll([
+      session('spelling', stars: [1, 1, 1], at: today),
+      session('tracing', at: today + 1),
+    ]);
+    expect(s.nextActivity(now: now), 'spelling');
+    s.sessions.add(session('shapes', at: today + 2));
+    expect(s.nextActivity(now: now), isNot('spelling'));
+  });
+
   test('daily goal counts only lessons finished today', () {
     final now = DateTime(2026, 11, 28, 15);
     final today = DateTime(2026, 11, 28, 9).millisecondsSinceEpoch;

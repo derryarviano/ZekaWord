@@ -9,6 +9,7 @@ import 'package:woph/design.dart';
 import 'package:woph/domain.dart';
 import 'package:woph/lesson.dart';
 import 'package:woph/play_fx.dart';
+import 'package:woph/screens.dart';
 import 'package:woph/services.dart';
 import 'visual_review_test.dart' show ReviewAudio;
 
@@ -21,6 +22,44 @@ void main() {
           const MethodChannel('woph/speech'),
           (_) async => null,
         );
+  });
+
+  testWidgets('home points at the play button only before the first lesson', (
+    tester,
+  ) async {
+    for (final played in [false, true]) {
+      SharedPreferences.setMockInitialValues({});
+      final s = FamilyStore(
+        data,
+        await SharedPreferences.getInstance(),
+        FamilyApi(),
+        ReviewAudio(),
+      );
+      s.profile = {'id': 'coach', 'nickname': 'Demo', 'settings': {}};
+      if (played) {
+        s.sessions.add({
+          'profileId': 'coach',
+          'language': s.language,
+          'activityId': 'speech',
+          'status': 'completed',
+          'completedAt': 1,
+          'answers': [],
+        });
+      }
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: WophDesign.theme,
+          home: HomeScreen(
+            key: ValueKey(played),
+            store: s,
+            clock: () => DateTime(2026, 11, 29, 12),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(HintHand), played ? findsNothing : findsOneWidget);
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   for (final engine in ['spelling', 'listen-point']) {
