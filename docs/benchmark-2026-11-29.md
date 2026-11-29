@@ -57,5 +57,5 @@ Penilaian sendiri dan belum diuji pengguna. Selisih 0,2 menuju 8,5 bergantung pa
 2. **Lengkapi rekaman suara huruf**: 6 huruf EN dan 9 huruf ID yang belum ada. Tambahkan rekaman bunyi fonik (/b/, bukan "bi").
 3. **Animasi karakter Wopi** (Rive): mulut bergerak saat narasi, mata berkedip, reaksi.
 4. **Lagu pendek per dunia** (30–60 detik): pola utama Lingokids. Butuh komposer dan hak cipta yang jelas.
-5. **Tingkat kesulitan di dalam aktivitas**: misalnya pilihan 2 → 3 → 4 gambar sesuai bintang anak. Ini lanjutan dari jalur adaptif.
+5. **Tingkat kesulitan di dalam aktivitas** — SELESAI 29 Nov: 2 pilihan untuk anak yang kesulitan, 4 pilihan untuk anak yang mahir, langsung menyesuaikan di dalam sesi.
 6. **Ringkasan mingguan untuk orang tua** lewat email (layanan email sudah ada di backend).

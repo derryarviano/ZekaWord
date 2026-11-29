@@ -62,6 +62,56 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  for (final (label, stars, expected) in [
+    ('new child', <int>[], 3),
+    ('struggling child', [1, 1, 2], 2),
+    ('confident child', [3, 3, 3], 4),
+  ]) {
+    testWidgets('listen-point shows $expected choices for a $label', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      final s = FamilyStore(
+        data,
+        await SharedPreferences.getInstance(),
+        FamilyApi(),
+        ReviewAudio(),
+      );
+      s.profile = {'id': 'level', 'nickname': 'Demo', 'settings': {}};
+      if (stars.isNotEmpty) {
+        s.sessions.add({
+          'profileId': 'level',
+          'language': s.language,
+          'activityId': 'listen-point',
+          'status': 'completed',
+          'completedAt': 1,
+          'answers': [
+            for (final v in stars) {'stars': v},
+          ],
+        });
+      }
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: WophDesign.theme,
+          home: LessonScreen(
+            store: s,
+            engine: 'listen-point',
+            random: Random(4),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(HintGlow), findsNWidgets(expected));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 9));
+    });
+  }
+
   for (final engine in ['spelling', 'listen-point']) {
     testWidgets('$engine shows a wordless hint after a quiet pause', (
       tester,

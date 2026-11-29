@@ -96,6 +96,68 @@ class _LessonState extends State<LessonScreen> {
   dynamic chosen;
   SpeakOutcome? spoken;
   bool advancing = false;
+
+  // Adaptive difficulty for picture/letter choices: 2 when the child is
+  // struggling (errorless-leaning scaffold), 4 as a stretch when the last
+  // lessons went very well, otherwise the authored set. Rounds keep the set
+  // they started with, so choices never change under the child's finger.
+  late int choiceLevel = startLevel;
+  int firstTryStreak = 0;
+  final _shownChoices = <int, List>{};
+
+  int get startLevel {
+    final recent = Progress.recentStars(s)[widget.engine];
+    if (recent == null) return 0;
+    if (recent < 2) return 2;
+    if (recent >= 2.8) return 4;
+    return 0;
+  }
+
+  /// Choices for the current round at the current level, decided once.
+  List get choices => _shownChoices.putIfAbsent(index, () {
+    final all = List.of(q['choices'] as List);
+    final answer = q['answer'];
+    if (answer == null || widget.engine == 'shapes') return all;
+    dynamic valueOf(dynamic c) => c is Map ? (c['value'] ?? c['id']) : c;
+    final key = '${q['id']}'.hashCode;
+    if (choiceLevel == 2 && all.length > 2) {
+      final others = all.where((c) => valueOf(c) != answer).toList();
+      final keep = {answer, valueOf(others[key.abs() % others.length])};
+      return all.where((c) => keep.contains(valueOf(c))).toList();
+    }
+    if (choiceLevel == 4 && all.length == 3) {
+      final have = all.map(valueOf).toSet();
+      final pictured = all.every((c) => c is Map && c['art'] != null);
+      final pool = [
+        for (final r in rounds)
+          for (final c in (r['choices'] as List? ?? const []))
+            if (!have.contains(valueOf(c)) &&
+                (!pictured || (c is Map && c['art'] != null)))
+              c,
+      ];
+      if (pool.isNotEmpty) {
+        final extra = pool[key.abs() % pool.length];
+        return [...all]..insert(key.abs() % 4, extra);
+      }
+    }
+    return all;
+  });
+
+  /// After each round: step down after a hard round, back up after two
+  /// first-try answers in a row.
+  void adaptLevel() {
+    if (attempts >= 3 || hintsUsed > 0) {
+      firstTryStreak = 0;
+      if (choiceLevel != 2) choiceLevel = 2;
+    } else if (attempts == 1) {
+      firstTryStreak++;
+      if (choiceLevel == 2 && firstTryStreak >= 2) {
+        choiceLevel = 0;
+        firstTryStreak = 0;
+      }
+    }
+  }
+
   // Wordless hint: after a quiet pause (or two misses) a hand points at the
   // answer. Hinted rounds count as helped and earn at most two stars.
   Timer? hintTimer;
@@ -483,6 +545,7 @@ class _LessonState extends State<LessonScreen> {
       if (q['objectiveId'] != null) 'objectiveId': q['objectiveId'],
       'attempts': attempts,
       'hints': hintsUsed,
+      if (q['choices'] is List) 'choices': choices.length,
       'at': DateTime.now().millisecondsSinceEpoch,
     });
     if (index + 1 == rounds.length) {
@@ -509,6 +572,7 @@ class _LessonState extends State<LessonScreen> {
       return;
     }
     advancing = false;
+    adaptLevel();
     setState(() {
       wrongChoices.clear();
       chosen = null;
@@ -843,9 +907,9 @@ class _LessonState extends State<LessonScreen> {
                     spacing: 12,
                     runSpacing: 16,
                     alignment: WrapAlignment.center,
-                    children: (q['choices'] as List).map((raw) {
+                    children: choices.map((raw) {
                       final c = Map<String, dynamic>.from(raw),
-                          long = (q['choices'] as List).any(
+                          long = choices.any(
                             (v) =>
                                 v['art'] == null &&
                                 '${v['label'] ?? v['value'] ?? v['id']}'
@@ -858,7 +922,10 @@ class _LessonState extends State<LessonScreen> {
                       return SizedBox(
                         width: long
                             ? double.infinity
-                            : ((MediaQuery.sizeOf(context).width - 64) / 3)
+                            // Four choices sit in a 2×2 grid; two or three
+                            // in one row.
+                            : ((MediaQuery.sizeOf(context).width - 64) /
+                                      (choices.length == 4 ? 2 : 3))
                                   .clamp(96.0, 160.0),
                         child: HintGlow(
                           active: hinting && !solved && value == q['answer'],

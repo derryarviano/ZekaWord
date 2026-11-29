@@ -72,3 +72,10 @@ Compared with Khan Academy Kids, Lingokids, Duolingo ABC and others; see `docs/b
 - Talking letters: in spelling, each correct letter is spoken as it lands, and placed letters can be tapped to hear again. Recorded clips cover 20/26 EN and 17/26 ID letters; other letters use device TTS on Android and stay silent on web.
 - Parent skill map (`SkillMap`): exploration and recent stars per area, plus activities worth replaying.
 - Tests: review mixing, weak-activity ranking, skill areas, coach visibility. 124 pass; home and parents goldens updated.
+
+## Adaptive difficulty — 29 November 2026
+
+- Choice rounds adapt per child: 2 choices (answer plus one distractor) when the last three lessons of that activity average under 2 stars, or right after a round needing 3+ tries or a hint; back to the authored set after two first-try answers in a row; a fourth picture (2×2 grid) when the last lessons average 2.8+ stars. Each round keeps the set it started with. Shapes keep their authored set.
+- Each answer records `choices` (how many were shown) next to attempts and hints.
+- Tests: three start levels (new, struggling, confident) and a golden for the 2×2 layout (`*-choices-four.png`). Verified in the web build: a hard round in Sound Hunt is followed by a two-choice round.
+- Not done: missing letter recordings. Every clip needs a rights entry in `config/audio-rights.json` (`distributionApproved` + `licenseEvidence`) or the release audit blocks it, so new clips need the owner's approval of their voice source.

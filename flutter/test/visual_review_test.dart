@@ -71,6 +71,7 @@ void main() {
       'parents',
       'auth',
       'premium',
+      'choices-four',
     ]) {
       testWidgets('visual ${size.key}/$screen', (tester) async {
         SharedPreferences.setMockInitialValues({});
@@ -96,7 +97,26 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
+        if (screen == 'choices-four') {
+          // A confident child gets a fourth picture as a stretch.
+          s.sessions.add({
+            'profileId': 'visual-review',
+            'language': 'en',
+            'activityId': 'listen-point',
+            'status': 'completed',
+            'completedAt': 1,
+            'answers': [
+              {'stars': 3},
+              {'stars': 3},
+            ],
+          });
+        }
         final page = switch (screen) {
+          'choices-four' => LessonScreen(
+            store: s,
+            engine: 'listen-point',
+            random: Random(4),
+          ),
           'home' => HomeScreen(
             store: s,
             clock: () => DateTime(2026, 11, 28, 12),
