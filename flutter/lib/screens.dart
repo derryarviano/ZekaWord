@@ -786,6 +786,7 @@ class ParentsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           SpeechReport(store: store),
           const SizedBox(height: 24),
+          SummaryEmailButton(store: store),
           BigAction(
             store.t('Little discovery card', 'Kartu penemuan kecil'),
             () => openPage(context, AchievementScreen(store: store)),

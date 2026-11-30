@@ -459,3 +459,118 @@ class SkillMap extends StatelessWidget {
     );
   }
 }
+
+/// "Email me this week's summary": shown only when the server says the
+/// feature is enabled for this account (off by default). Sends aggregate
+/// counts built on this device to the account's own address.
+class SummaryEmailButton extends StatefulWidget {
+  final FamilyStore store;
+  const SummaryEmailButton({super.key, required this.store});
+  @override
+  State<SummaryEmailButton> createState() => _SummaryEmailButtonState();
+}
+
+class _SummaryEmailButtonState extends State<SummaryEmailButton> {
+  FamilyStore get s => widget.store;
+  bool enabled = false, sending = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (s.account == null) return;
+    s.api
+        .call('parent/summary/status')
+        .then((v) {
+          if (mounted) setState(() => enabled = v['enabled'] == true);
+        })
+        .catchError((_) {});
+  }
+
+  Future<bool> unlock() async {
+    final controller = TextEditingController();
+    final password = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          s.t('Confirm with your password', 'Konfirmasi dengan kata sandi'),
+        ),
+        content: TextField(
+          controller: controller,
+          obscureText: true,
+          autofocus: true,
+          decoration: InputDecoration(labelText: s.t('Password', 'Kata sandi')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(s.t('Back', 'Kembali')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: Text(s.t('Continue', 'Lanjut')),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (password == null || password.isEmpty) return false;
+    try {
+      await s.api.call('parent/unlock', {'password': password});
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> send({bool retried = false}) async {
+    setState(() => sending = true);
+    String message;
+    try {
+      await s.api.call('parent/summary/send', {
+        'summary': Progress.weeklySummary(s, DateTime.now()),
+      });
+      message = s.t(
+        'Sent to ${s.account?['email'] ?? 'your email'}.',
+        'Terkirim ke ${s.account?['email'] ?? 'email Anda'}.',
+      );
+    } on ApiException catch (e) {
+      if (e.status == 403 && !retried && '$e'.contains('Parent gate')) {
+        if (mounted) setState(() => sending = false);
+        if (await unlock()) return send(retried: true);
+        return;
+      }
+      message = e.status == 429
+          ? s.t(
+              'A summary was already sent today.',
+              'Ringkasan sudah dikirim hari ini.',
+            )
+          : s.t(
+              'Could not send. Please try again later.',
+              'Belum terkirim. Coba lagi nanti.',
+            );
+    } catch (_) {
+      message = s.t(
+        'Could not send. Please try again later.',
+        'Belum terkirim. Coba lagi nanti.',
+      );
+    }
+    if (!mounted) return;
+    setState(() => sending = false);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled) return const SizedBox.shrink();
+    return BigAction(
+      s.t(
+        'Email me this week\'s summary',
+        'Kirim ringkasan minggu ini ke email saya',
+      ),
+      sending ? null : send,
+      icon: Icons.mail_rounded,
+    );
+  }
+}

@@ -30,6 +30,8 @@ import recovery_guard
 
 import parental_consent
 
+import parent_summary
+
 from proxy_identity import client_ip
 
 from subscription_policy import validate_subscription
@@ -90,7 +92,7 @@ def initialize():
 
     with connect() as db:
 
-        db.executescript((ROOT/'backend/migrations/001_initial.sql').read_text());family_backup.initialize(db);parental_consent.initialize(db);subscription_sync.initialize(db)
+        db.executescript((ROOT/'backend/migrations/001_initial.sql').read_text());family_backup.initialize(db);parental_consent.initialize(db);subscription_sync.initialize(db);parent_summary.initialize(db)
 
         db.execute('DELETE FROM billing_tokens WHERE expires<=?',(time.time()-subscription_sync.RETENTION,))
 
@@ -119,6 +121,24 @@ def send_reset(email,token):
             smtp.send_message(msg)
 
     except (OSError,smtplib.SMTPException):raise APIError(503,'Email belum dapat dikirim. Silakan coba lagi nanti.')
+
+def send_summary(email,summary):
+
+    host=os.getenv('WOPH_SMTP_HOST');sender=os.getenv('WOPH_SMTP_FROM')
+
+    if not host or not sender:raise APIError(503,'Email is not configured')
+
+    msg=EmailMessage();msg['From']=sender;msg['To']=email;parent_summary.compose(msg,summary)
+
+    try:
+
+        with smtplib.SMTP_SSL(host,int(os.getenv('WOPH_SMTP_PORT','465')),timeout=12,context=ssl.create_default_context()) as smtp:
+
+            if os.getenv('WOPH_SMTP_USER'):smtp.login(os.environ['WOPH_SMTP_USER'],os.environ['WOPH_SMTP_PASSWORD'])
+
+            smtp.send_message(msg)
+
+    except (OSError,smtplib.SMTPException):raise APIError(503,'Email could not be sent. Please try again later.')
 
 def content_row(db,version=None):
 
@@ -412,6 +432,10 @@ class Handler(SimpleHTTPRequestHandler):
 
             return self.json(parental_consent.status(db,a['id'],MODE=='production',True))
 
+        if path=='/api/parent/summary/status':
+
+            return self.json({'enabled':parent_summary.allowed(a['email'])})
+
         if path in ['/api/backup/status','/api/backup/latest']:
 
             self.account(db,parent=True)
@@ -633,6 +657,32 @@ class Handler(SimpleHTTPRequestHandler):
                 if not db.execute('SELECT 1 FROM verified_accounts WHERE account_id=?',(a['id'],)).fetchone():raise APIError(403,'Verify your parent email first')
 
             return self.json(family_backup.save(db,a['id'],d.get('snapshot'),d.get('expectedRevision'),family_backup.key(DB,MODE)))
+
+        if path=='/api/parent/summary/send':
+
+            # Parent-pressed only: aggregate counts built on the device, sent to the
+            # account's own address. Off unless WOPH_PARENT_SUMMARY allows it.
+            self.account(db,parent=True)
+
+            if not parent_summary.allowed(a['email']):raise APIError(403,'Weekly summary email is not enabled')
+
+            if MODE=='production' and not db.execute('SELECT 1 FROM verified_accounts WHERE account_id=?',(a['id'],)).fetchone():raise APIError(403,'Verify your parent email first')
+
+            nicknames={r['nickname'] for r in db.execute('SELECT nickname FROM profiles WHERE account_id=?',(a['id'],))}
+
+            try:
+
+                summary=parent_summary.validate(d.get('summary'),nicknames);parent_summary.claim(db,a['id'])
+
+            except parent_summary.SummaryError as error:raise APIError(error.status,error.message)
+
+            try:send_summary(a['email'],summary)
+
+            except APIError:
+
+                db.execute('DELETE FROM parent_summary_log WHERE account_id=?',(a['id'],));raise
+
+            return self.json({'ok':True})
 
         if path=='/api/logout':
 

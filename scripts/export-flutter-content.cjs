@@ -40,7 +40,7 @@ fs.writeFileSync(path.join(out,'content.json'),JSON.stringify(data));
 const assetRoot=path.join(root,'prototype/assets'),files=[];
 function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())walk(p);else if((/\.(webp|png|svg|jpg|jpeg|ttf|mp3|json|txt)$/i.test(entry.name)||entry.name==='LICENSE')&&!/(?:staging|archive|models|source)/i.test(path.relative(assetRoot,p)))files.push(p)}}walk(assetRoot);
 // PNG source twins are not runtime assets when an approved WebP exists.
-const narration=new Set();for(const name of ['manifest','expanded-manifest','guide-manifest','piper-preview-manifest']){
+const narration=new Set();for(const name of ['manifest','expanded-manifest','guide-manifest','piper-preview-manifest','letters-manifest']){
  for(const value of Object.values(JSON.parse(fs.readFileSync(path.join(assetRoot,'audio/narrator',name+'.json')))))if(typeof value==='string'&&/^[-a-z0-9]+\.mp3$/.test(value))narration.add(value);
 }
 const selected=files.filter(f=>{const rel=path.relative(assetRoot,f).replaceAll('\\','/');

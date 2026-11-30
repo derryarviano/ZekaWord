@@ -172,6 +172,51 @@ abstract final class Progress {
     }).length;
   }
 
+  /// The parent-requested weekly email body: aggregate counts only (no
+  /// answers, transcripts or audio), matching backend/parent_summary.py.
+  static Json weeklySummary(FamilyStore s, DateTime now) {
+    final since = now.subtract(const Duration(days: 7)).millisecondsSinceEpoch;
+    final week = s.sessions.where(
+      (r) =>
+          r['profileId'] == s.profileId &&
+          ((r['completedAt'] ?? r['startedAt'] ?? 0) as num) >= since,
+    );
+    final lessons = week.where((r) => r['status'] == 'completed').length;
+    final minutes =
+        week.fold<int>(
+          0,
+          (n, r) => n + ((r['durationMs'] as num?) ?? 0).toInt(),
+        ) ~/
+        60000;
+    String name(String id) {
+      for (final e in s.data['catalog']['engines'] as List) {
+        if (e['id'] == id) return '${e['name'][s.language]}';
+      }
+      return id;
+    }
+
+    return {
+      'schema': 1,
+      'language': s.language,
+      'children': [
+        {
+          'nickname': s.nickname,
+          'lessons': lessons.clamp(0, 500),
+          'minutes': minutes.clamp(0, 7 * 24 * 60),
+          'areas': {
+            for (final a in areas.keys)
+              a: double.parse(area(s, a).stars.toStringAsFixed(1)),
+          },
+          'fluentWords': fluentWords(s).length.clamp(0, 500),
+          'replay': [
+            for (final id in needsPractice(s).take(4))
+              name(id).length > 40 ? name(id).substring(0, 40) : name(id),
+          ],
+        },
+      ],
+    };
+  }
+
   static int lessonsDone(FamilyStore s) =>
       _completed(s, anyLanguage: true).length;
   static int stickersEarned(FamilyStore s) =>

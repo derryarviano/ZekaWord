@@ -109,6 +109,35 @@ void main() {
     expect(s.nextActivity(now: now), isNot('spelling'));
   });
 
+  test('weekly summary carries aggregate fields only', () {
+    final now = DateTime(2026, 11, 30, 12);
+    final day = DateTime(2026, 11, 28, 9).millisecondsSinceEpoch;
+    s.sessions.addAll([
+      {
+        ...session('spelling', stars: [1, 1, 2], at: day),
+        'durationMs': 180000,
+      },
+      {...session('speech', at: day + 1), 'durationMs': 120000},
+      // Older than a week: not counted.
+      session('tracing', at: DateTime(2026, 11, 1).millisecondsSinceEpoch),
+    ]);
+    final summary = Progress.weeklySummary(s, now);
+    expect(summary.keys.toSet(), {'schema', 'language', 'children'});
+    final child = (summary['children'] as List).single as Map;
+    expect(child.keys.toSet(), {
+      'nickname',
+      'lessons',
+      'minutes',
+      'areas',
+      'fluentWords',
+      'replay',
+    });
+    expect(child['lessons'], 2);
+    expect(child['minutes'], 5);
+    expect((child['areas'] as Map).keys.toSet(), {'sounds', 'words', 'hands'});
+    expect(child['replay'], isNotEmpty);
+  });
+
   test('daily goal counts only lessons finished today', () {
     final now = DateTime(2026, 11, 28, 15);
     final today = DateTime(2026, 11, 28, 9).millisecondsSinceEpoch;

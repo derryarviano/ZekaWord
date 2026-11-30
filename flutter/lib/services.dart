@@ -83,6 +83,8 @@ class WophAudio {
       'manifest',
       'guide-manifest',
       'expanded-manifest',
+      // Letter names filled in by scripts/build-azure-letters.py.
+      'letters-manifest',
     ]) {
       clips.addAll(
         jsonDecode(
