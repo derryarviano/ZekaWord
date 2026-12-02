@@ -101,6 +101,7 @@ class _WelcomeState extends State<WelcomeScreen> {
         TextButton(
           onPressed: () {
             store.language = store.language == 'en' ? 'id' : 'en';
+            store.preferences.setString('language', store.language);
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (_) => WelcomeScreen(store: store)),
@@ -186,7 +187,7 @@ class _HomeState extends State<HomeScreen> with WidgetsBindingObserver {
       s.preferences.setBool(_coachKey, true);
     }
     if (!s.access.activity(id, s.premium)) {
-      await parent();
+      if (await askGrownUp(context, s) && mounted) await parent();
       return;
     }
     await s.audio.setHome(false);
@@ -755,6 +756,11 @@ class ParentsScreen extends StatelessWidget {
     final rows = store.sessions
             .where((s) => s['profileId'] == store.profileId)
             .toList(),
+        // Count finished lessons, the same unit as the skill map below;
+        // minutes still include unfinished play.
+        finished = rows
+            .where((r) => r['status'] == 'completed')
+            .length,
         minutes =
             rows.fold<int>(0, (n, r) => n + (r['durationMs'] as int)) ~/ 60000;
     return PageFrame(
@@ -770,8 +776,8 @@ class ParentsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             store.t(
-              '${rows.length} activities · $minutes minutes',
-              '${rows.length} kegiatan · $minutes menit',
+              '$finished lessons finished · $minutes minutes played',
+              '$finished pelajaran selesai · $minutes menit bermain',
             ),
           ),
           const SizedBox(height: 12),

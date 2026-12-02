@@ -124,7 +124,10 @@
   const word=row=>row[en?1:2];
   const chunk=row=>row[en?5:6];
   const ending=stage===0?row=>word(row).slice(-1):chunk;
-  return readingItems.map((row,i)=>{
+  // "Finish the word" needs a visible start: skip words whose ending is the
+  // whole word (bus, tas, helm), which would show only "…".
+  const rows=stage===2?readingItems.filter(row=>ending(row)!==word(row)):readingItems;
+  return rows.map((row,i)=>{
    const answer=ending(row),whole=word(row),missing=stage===2;
    const alternatives=[...new Set(readingItems.map(ending))].filter(value=>value!==answer);
    const offset=i%alternatives.length;

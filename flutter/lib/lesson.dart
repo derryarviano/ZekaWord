@@ -513,7 +513,22 @@ class _LessonState extends State<LessonScreen> {
         solved = true;
         attempts = max(1, attempts);
       });
-      celebrate(s.t('Lovely practice!', 'Latihan yang bagus!'));
+      final built = q['type'] == 'spell' || q['type'] == 'order';
+      celebrate(
+        built
+            ? s.t('You built it!', 'Kamu berhasil menyusunnya!')
+            : s.t('Lovely practice!', 'Latihan yang bagus!'),
+      );
+      // Reward a built word or sentence by saying it back, as top phonics
+      // apps do.
+      if (built) {
+        final said = q['type'] == 'spell'
+            ? '${q['word']}'
+            : (q['tokens'] as List).join(' ');
+        Future<void>.delayed(const Duration(milliseconds: 500), () {
+          if (mounted) s.audio.speak(said, s.language);
+        });
+      }
     }
   }
 
@@ -973,17 +988,9 @@ class _LessonState extends State<LessonScreen> {
                       );
                     }).toList(),
                   ),
-                if (feedback.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: CompanionSays(
-                      key: ValueKey('$index:$feedback'),
-                      text: feedback,
-                      // Wopi already reacts in the header; a friend speaks.
-                      character: 'characters/mimo-3d-v2.webp',
-                      tint: solved ? const Color(0xffe3f6ef) : Colors.white,
-                    ),
-                  ),
+                // Room so the feedback bubble pinned below never covers
+                // the last row of choices.
+                if (feedback.isNotEmpty) const SizedBox(height: 110),
                 if (solved)
                   PopIn(
                     delayMs: 300,
@@ -996,6 +1003,21 @@ class _LessonState extends State<LessonScreen> {
                 const SizedBox(height: 20),
               ],
             ),
+            // Feedback is pinned to the bottom edge so it is always on
+            // screen, however long the activity content is.
+            if (feedback.isNotEmpty)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 12,
+                child: CompanionSays(
+                  key: ValueKey('$index:$feedback'),
+                  text: feedback,
+                  // Wopi already reacts in the header; a friend speaks.
+                  character: 'characters/mimo-3d-v2.webp',
+                  tint: solved ? const Color(0xffe3f6ef) : Colors.white,
+                ),
+              ),
             Positioned.fill(child: ConfettiBurst(trigger: confetti)),
           ],
         ),
@@ -1004,6 +1026,11 @@ class _LessonState extends State<LessonScreen> {
   }
 
   void strokeDone() => s.audio.sfx('star-pop');
+
+  double slotWidth(int count) {
+    final available = min(MediaQuery.sizeOf(context).width, 850.0) - 40;
+    return ((available - 8 * (count - 1)) / count).clamp(38.0, 58.0);
+  }
 
   List<Widget> spelling() {
     final word = '${q['word']}',
@@ -1031,7 +1058,9 @@ class _LessonState extends State<LessonScreen> {
             for (var k = 0; k < letters.length; k++)
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: 58,
+                // One row for the whole word: slots shrink for long words
+                // instead of breaking the word across two lines.
+                width: slotWidth(letters.length),
                 height: 70,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
@@ -1052,7 +1081,12 @@ class _LessonState extends State<LessonScreen> {
                         onTap: () =>
                             s.audio.speak(letters[placed[k]], s.language),
                         child: PopIn(
-                          child: LearningGlyph(letters[placed[k]], height: 48),
+                          child: FittedBox(
+                            child: LearningGlyph(
+                              letters[placed[k]],
+                              height: 48,
+                            ),
+                          ),
                         ),
                       )
                     : null,
@@ -1089,6 +1123,9 @@ class _LessonState extends State<LessonScreen> {
                                 setState(() {
                                   placed.add(i);
                                   hinting = false;
+                                  // A right letter clears the "try another"
+                                  // message from an earlier miss.
+                                  feedback = '';
                                 });
                                 if (placed.length == letters.length) {
                                   mark();
@@ -1137,38 +1174,71 @@ class _LessonState extends State<LessonScreen> {
         spacing: 12,
         runSpacing: 12,
         alignment: WrapAlignment.center,
+        // Played parts turn green, the next part glows. Progress never
+        // waits on audio: a phone call or a glitchy speaker must not
+        // leave a child stuck on a sound.
         children: chunks
             .asMap()
             .entries
             .map(
-              (e) => BigAction(
-                '${e.value}',
-                solved
-                    ? null
-                    : () async {
-                        if (e.key != part) return;
-                        final played = await s.audio.speak(
-                          type == 'blend'
-                              ? '@blend:${q['word']}:${e.key}'
-                              : '@${q['word']}:${e.key}',
-                          s.language,
-                        );
-                        if (!mounted) return;
-                        if (!played) {
-                          setState(
-                            () => feedback = s.t(
-                              'Tap to try the sound again.',
-                              'Ketuk untuk mencoba bunyinya lagi.',
-                            ),
-                          );
-                          return;
-                        }
-                        setState(() => part++);
-                        if (part == chunks.length) {
-                          await s.audio.speak('${q['word']}', s.language);
-                          if (type == 'syllable') mark();
-                        }
-                      },
+              (e) => HintGlow(
+                active: !solved && e.key == part,
+                child: Shake(
+                  trigger: wrongChoices[e.key] ?? 0,
+                  child: SizedBox(
+                    height: 88,
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: e.key < part
+                            ? const Color(0xff35b6a4)
+                            : WophDesign.purple,
+                        minimumSize: const Size(96, 88),
+                        textStyle: const TextStyle(
+                          fontFamily: 'Fredoka',
+                          fontSize: 34,
+                        ),
+                      ),
+                      onPressed: solved
+                          ? null
+                          : () async {
+                              if (e.key > part) {
+                                // Out of order: a soft nudge toward the
+                                // glowing part.
+                                setState(
+                                  () => wrongChoices[e.key] =
+                                      (wrongChoices[e.key] ?? 0) + 1,
+                                );
+                                s.audio.sfx('try-again');
+                                return;
+                              }
+                              final sound = s.audio.speak(
+                                type == 'blend'
+                                    ? '@blend:${q['word']}:${e.key}'
+                                    : '@${q['word']}:${e.key}',
+                                s.language,
+                              );
+                              if (e.key < part) return; // replaying is fine
+                              setState(() {
+                                part++;
+                                feedback = '';
+                              });
+                              if (part == chunks.length) {
+                                const cap = Duration(seconds: 3);
+                                await sound.timeout(
+                                  cap,
+                                  onTimeout: () => false,
+                                );
+                                if (!mounted) return;
+                                await s.audio
+                                    .speak('${q['word']}', s.language)
+                                    .timeout(cap, onTimeout: () => false);
+                                if (mounted && type == 'syllable') mark();
+                              }
+                            },
+                      child: Text('${e.value}'),
+                    ),
+                  ),
+                ),
               ),
             )
             .toList(),
@@ -1197,7 +1267,10 @@ class _LessonState extends State<LessonScreen> {
                     : () {
                         attempts++;
                         if (tokens[i] == tokens[placed.length]) {
-                          setState(() => placed.add(i));
+                          setState(() {
+                            placed.add(i);
+                            feedback = '';
+                          });
                           s.audio.sfx('star-pop');
                           s.audio.speak('${tokens[i]}', s.language);
                           if (placed.length == tokens.length) mark();

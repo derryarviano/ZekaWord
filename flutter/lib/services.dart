@@ -227,7 +227,10 @@ class FamilyStore extends ChangeNotifier {
   }
 
   FamilyStore(this.data, this.preferences, this.api, this.audio) {
-    language = preferences.getString('language') ?? 'en';
+    // First launch follows the device language; Indonesia is the home market.
+    language =
+        preferences.getString('language') ??
+        (PlatformDispatcher.instance.locale.languageCode == 'id' ? 'id' : 'en');
     final saved =
         jsonDecode(preferences.getString('family-progress-v1') ?? '{}') as Map;
     saved.forEach((id, value) {

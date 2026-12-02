@@ -4,8 +4,10 @@ import 'design.dart';
 import 'domain.dart';
 import 'lesson.dart';
 import 'play_fx.dart';
+import 'premium.dart';
 import 'progress.dart';
-import 'screens.dart' show activityArt, notice;
+import 'rewards.dart' show askGrownUp;
+import 'screens.dart' show activityArt, parentGate;
 import 'services.dart';
 
 /// A world as a map: a winding road through one picture node per mission,
@@ -32,13 +34,17 @@ class _WorldState extends State<WorldScreen> {
 
   Future<void> play(String id, bool open) async {
     if (!open) {
-      notice(
-        context,
-        store.t(
-          'Ask a parent about Premium',
-          'Tanyakan Premium kepada orang tua',
-        ),
-      );
+      // Child asks for a grown-up; the grown-up passes the gate and lands
+      // on the Premium page rather than back on the map.
+      if (await askGrownUp(context, store) &&
+          mounted &&
+          await parentGate(context, store) &&
+          mounted) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => PremiumScreen(store: store)),
+        );
+      }
       return;
     }
     await Navigator.push(

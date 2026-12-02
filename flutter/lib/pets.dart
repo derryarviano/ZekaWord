@@ -237,6 +237,22 @@ class _PetScreenState extends State<PetScreen> {
                   label: s.t('Carrot · 2 coins', 'Wortel · 2 koin'),
                   data: 'carrot',
                   enabled: p.coins >= 2 && !p.sleeping && p.fullness < 100,
+                  caption: '2',
+                  onTap: () {
+                    final line = p.coins < 2
+                        ? s.t(
+                            'A carrot costs 2 coins. Play a game to earn coins!',
+                            'Wortel butuh 2 koin. Main dulu untuk dapat koin, ya!',
+                          )
+                        : p.fullness >= 100
+                        ? s.t('Pip is full now!', 'Pip sudah kenyang!')
+                        : s.t(
+                            'Drag the carrot to Pip!',
+                            'Seret wortelnya ke Pip!',
+                          );
+                    notice(context, line);
+                    s.audio.speak(line, s.language);
+                  },
                 ),
                 _Tool(
                   asset: 'brush-v1.webp',
@@ -333,27 +349,59 @@ class _PetScreenState extends State<PetScreen> {
 class _Tool extends StatelessWidget {
   final String asset, label, data;
   final bool enabled;
+
+  /// Short caption under the tool, such as its price.
+  final String? caption;
+
+  /// Tapping (instead of dragging) explains what to do or what is missing.
+  final VoidCallback? onTap;
   const _Tool({
     required this.asset,
     required this.label,
     required this.data,
     required this.enabled,
+    this.caption,
+    this.onTap,
   });
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
     enabled: enabled,
-    child: Draggable<String>(
-      data: data,
-      maxSimultaneousDrags: enabled ? 1 : 0,
-      onDragEnd: (_) {},
-      feedback: Material(
-        color: Colors.transparent,
-        child: Art('pet-2d/controls/$asset', width: 80, height: 80),
-      ),
-      child: Opacity(
-        opacity: enabled ? 1 : .4,
-        child: Art('pet-2d/controls/$asset', width: 80, height: 80),
+    child: GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Draggable<String>(
+            data: data,
+            maxSimultaneousDrags: enabled ? 1 : 0,
+            onDragEnd: (_) {},
+            feedback: Material(
+              color: Colors.transparent,
+              child: Art('pet-2d/controls/$asset', width: 80, height: 80),
+            ),
+            child: Opacity(
+              opacity: enabled ? 1 : .4,
+              child: Art('pet-2d/controls/$asset', width: 80, height: 80),
+            ),
+          ),
+          if (caption != null)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.monetization_on_rounded,
+                  size: 18,
+                  color: Color(0xffe9a100),
+                ),
+                const SizedBox(width: 2),
+                Text(
+                  caption!,
+                  style: const TextStyle(fontFamily: 'Fredoka', fontSize: 16),
+                ),
+              ],
+            ),
+        ],
       ),
     ),
   );

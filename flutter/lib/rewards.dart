@@ -574,3 +574,53 @@ class _SummaryEmailButtonState extends State<SummaryEmailButton> {
     );
   }
 }
+
+/// Child-facing step before the parent gate: Wopi explains, in words and
+/// voice, that this one is for Premium and offers to call a grown-up or
+/// keep playing. Returns true when the child asks for a grown-up.
+Future<bool> askGrownUp(BuildContext context, FamilyStore s) async {
+  final line = s.t(
+    'This adventure is in Premium. Ask a grown-up, or play another one!',
+    'Petualangan ini ada di Premium. Ajak Ayah atau Bunda, atau main yang lain!',
+  );
+  s.audio.speak(line, s.language);
+  final result = await showModalBottomSheet<bool>(
+    context: context,
+    backgroundColor: WophDesign.cream,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                const LiveWopi(mood: WopiMood.think, height: 110),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    line,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            BigAction(
+              s.t('Call a grown-up', 'Panggil orang tua'),
+              () => Navigator.pop(context, true),
+              icon: Icons.lock_open_rounded,
+            ),
+            BigAction(
+              s.t('Play another one', 'Main yang lain'),
+              () => Navigator.pop(context, false),
+              icon: Icons.sports_esports_rounded,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  return result == true;
+}

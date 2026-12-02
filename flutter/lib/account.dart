@@ -444,7 +444,7 @@ class _ChildSetupState extends State<ChildSetup> {
   final Set<String> interests = {};
   String readiness = 'not-yet';
   String? emotions;
-  bool busy = false;
+  bool busy = false, nameMissing = false;
   @override
   void dispose() {
     name.dispose();
@@ -504,8 +504,18 @@ class _ChildSetupState extends State<ChildSetup> {
           if (step == 2)
             TextField(
               controller: name,
+              autofocus: true,
+              onChanged: (_) {
+                if (nameMissing) setState(() => nameMissing = false);
+              },
               decoration: InputDecoration(
                 labelText: s.t('Nickname', 'Nama panggilan'),
+                errorText: nameMissing
+                    ? s.t(
+                        'Please type a nickname first',
+                        'Isi nama panggilan dulu, ya',
+                      )
+                    : null,
               ),
               maxLength: 20,
             ),
@@ -580,7 +590,11 @@ class _ChildSetupState extends State<ChildSetup> {
           if (step == 7)
             ChoiceRows(
               value: s.language,
-              onChanged: (v) => setState(() => s.language = v!),
+              onChanged: (v) {
+                setState(() => s.language = v!);
+                // Remember the choice even before an account exists.
+                s.preferences.setString('language', v!);
+              },
               options: const {'en': 'English', 'id': 'Bahasa Indonesia'},
             ),
           const SizedBox(height: 24),
@@ -593,7 +607,10 @@ class _ChildSetupState extends State<ChildSetup> {
             busy
                 ? null
                 : () async {
-                    if (step == 2 && name.text.trim().isEmpty) return;
+                    if (step == 2 && name.text.trim().isEmpty) {
+                      setState(() => nameMissing = true);
+                      return;
+                    }
                     if (step < 7) {
                       setState(() => step++);
                       return;
