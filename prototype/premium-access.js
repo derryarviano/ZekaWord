@@ -2,7 +2,7 @@
 
 (function(root){
 
- const FREE=new Set(["uppercase", "lowercase", "twins", "syllable-read", "spelling", "reader", "tracing", "word-board", "speech", "shapes", "my-pet", "speaking-path", "all-worlds", "store", "wardrobe", "collection", "letters", "world-home", "world-market", "world-school"]);
+ const FREE=new Set(["uppercase", "lowercase", "twins", "syllable-read", "spelling", "reader", "tracing", "word-board", "speech", "shapes", "my-pet", "speaking-path", "all-worlds", "store", "wardrobe", "collection", "letters", "world-home", "world-market", "world-school", "world-holiday"]);
 
  const plans=[{id:'monthly',months:1,priceIDR:10000,trialDays:7},{id:'six-months',months:6,priceIDR:30000},{id:'annual',months:12,priceIDR:49000}];
 

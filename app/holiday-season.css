@@ -1,0 +1,37 @@
+/* Year-end holiday accents: only applied while html.holiday-season is set. */
+.holiday-season .everyday-home.word-home{position:relative;background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.55) 0 2px,transparent 3px),radial-gradient(circle at 78% 9%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 46% 30%,rgba(255,255,255,.45) 0 1.5px,transparent 2.5px),linear-gradient(180deg,#dff1ff 0,rgba(223,241,255,0) 340px),var(--world-bg)!important}
+.holiday-season .everyday-home .holiday-garland{position:absolute;inset:0 0 auto 0;height:120px;pointer-events:none;z-index:3;overflow:hidden}
+.holiday-garland svg{position:absolute;left:0;top:0;width:100%;height:40px}
+.holiday-garland i{position:absolute;left:var(--x);top:9px;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px var(--c);animation:holiday-twinkle 2.4s ease-in-out var(--d) infinite}
+.holiday-garland i::before{content:"";position:absolute;left:2.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#5b6b5e}
+.holiday-garland b{position:absolute;left:var(--x);top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.9;border:1px solid rgba(140,175,210,.7);box-shadow:0 0 4px rgba(120,160,200,.6);animation:holiday-snow var(--t) linear var(--w) infinite}
+.holiday-season .everyday-home .word-home-header{position:relative;z-index:4}
+.holiday-season .everyday-home .word-home-logo{filter:drop-shadow(0 0 6px rgba(246,195,67,.55))}
+.holiday-season .everyday-home .word-home-header::after{content:"";position:absolute;left:14px;top:6px;width:22px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 16.4 5.8 20.1l1.6-7L2 8.3l7.1-.7z' fill='%23f6c343' stroke='%23d99a1e' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;animation:holiday-twinkle 3s ease-in-out infinite}
+.holiday-season .world-hero{position:relative;background:linear-gradient(135deg,#2f8f5b,#1f6b45)!important;color:#fff}
+.holiday-season .world-hero small,.holiday-season .world-hero strong,.holiday-season .world-hero em{color:#fff!important}
+.holiday-season .world-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 10% 85%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 55% 15%,rgba(255,255,255,.3) 0 2px,transparent 3px),radial-gradient(circle at 40% 70%,rgba(255,255,255,.25) 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 90%,rgba(255,255,255,.3) 0 2px,transparent 3px)}
+.holiday-season .world-hero>.holiday-hat{position:absolute!important;display:block!important;right:44px;top:2px;width:58px;height:44px;pointer-events:none;transform:rotate(14deg);z-index:2}
+.holiday-hat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.holiday-newyear .world-hero>.holiday-hat{display:none!important}
+.holiday-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 8px;margin:4px 0 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#fff6e3,#ffe1e1);border:2px solid #f3c6c6;box-shadow:0 8px 0 rgba(194,72,72,.16);overflow:hidden}
+.holiday-newyear .holiday-card{background:linear-gradient(135deg,#25306b,#4a3a8f);border-color:#6d5fc4;box-shadow:0 8px 0 rgba(37,48,107,.25)}
+.holiday-card-copy small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#c13c3c}
+.holiday-card-copy strong{display:block;margin:4px 0 2px;font-size:20px;line-height:1.15;color:#3a2a2a}
+.holiday-card-copy em{font-style:normal;font-size:13px;color:#6b4f4f}
+.holiday-newyear .holiday-card-copy small{color:#ffd76a}.holiday-newyear .holiday-card-copy strong{color:#fff}.holiday-newyear .holiday-card-copy em{color:#dcd6ff}
+.holiday-gifts{display:flex;align-items:flex-end}
+.holiday-gifts img{width:44px;height:44px;object-fit:contain;margin-left:-8px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15));animation:holiday-bob 3s ease-in-out infinite}
+.holiday-gifts img:nth-child(2){animation-delay:.4s}.holiday-gifts img:nth-child(3){animation-delay:.8s}
+.holiday-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.holiday-actions button{min-height:52px;border:0;border-radius:18px;padding:8px 10px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:#d94848;box-shadow:0 5px 0 #a83232;cursor:pointer;touch-action:manipulation}
+.holiday-actions button+button{background:#2f8f5b;box-shadow:0 5px 0 #1f6b45}
+.holiday-actions button:active{transform:translateY(3px);box-shadow:0 2px 0 #a83232}
+.holiday-actions button+button:active{box-shadow:0 2px 0 #1f6b45}
+.holiday-newyear .holiday-card::after{content:"";position:absolute;right:-10px;top:-14px;width:90px;height:90px;pointer-events:none;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23ffd76a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M50 50L50 12M50 50L83 31M50 50L83 69M50 50L50 88M50 50L17 69M50 50L17 31'/%3E%3C/g%3E%3Cg fill='%23ff8fc7'%3E%3Ccircle cx='50' cy='8' r='4'/%3E%3Ccircle cx='87' cy='29' r='4'/%3E%3Ccircle cx='87' cy='71' r='4'/%3E%3Ccircle cx='50' cy='92' r='4'/%3E%3Ccircle cx='13' cy='71' r='4'/%3E%3Ccircle cx='13' cy='29' r='4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:holiday-burst 2.8s ease-out infinite}
+@keyframes holiday-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+@keyframes holiday-snow{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}100%{transform:translate(14px,130px);opacity:0}}
+@keyframes holiday-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes holiday-burst{0%{transform:scale(.4);opacity:0}25%{opacity:.9}100%{transform:scale(1.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.holiday-garland i,.holiday-garland b,.holiday-gifts img,.holiday-card::after,.holiday-season .everyday-home .word-home-header::after{animation:none!important}.holiday-garland b{display:none}}
+@media(max-width:359px){.holiday-actions button{font-size:13px}.holiday-card-copy strong{font-size:18px}}

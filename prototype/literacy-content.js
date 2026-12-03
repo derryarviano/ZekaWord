@@ -140,6 +140,25 @@
     answer,choices,instruction,spokenPrompt:whole,choiceAudio:false,readingStage:stage,assessment:missing?'complete-written-ending':'printed-ending-match'};
   });
  }
+ // Year-end holiday set (Christmas & New Year). Only words that already have
+ // approved 3D art and narration in both languages, so every round is
+ // pictured and voiced. ['art','English','Indonesian'].
+ const holidayItems=[
+  ['sock','sock','kaus kaki'],['ball','ball','bola'],['lamp','lamp','lampu'],
+  ['teddy','teddy','boneka'],['book','book','buku'],['bag','bag','tas'],['moon','moon','bulan'],
+  ['sun','sun','matahari'],['car','car','mobil']
+ ];
+ function holidayPractice(engine,en){
+  const listening=engine==='listen-point',word=row=>row[en?1:2];
+  return holidayItems.map((row,i)=>{
+   const others=[holidayItems[(i+3)%holidayItems.length],holidayItems[(i+7)%holidayItems.length]];
+   const choices=shuffled([row,...others],i+1).map(r=>({value:word(r),label:word(r),art:r[0]}));
+   return {type:'choice',question:listening?(en?'Listen and point':'Dengar dan tunjuk'):(en?'Read and match':'Baca dan cocokkan'),
+    cue:word(row),hideCue:listening,hideChoiceLabels:true,answer:word(row),choices,spokenPrompt:word(row),readingStage:0,introPrompt:null,
+    instruction:listening?(en?'Tap the picture that matches what you hear.':'Ketuk gambar yang cocok dengan yang kamu dengar.'):(en?'Choose the picture that matches the word.':'Pilih gambar yang cocok dengan kata.'),
+    assessment:listening?'spoken-word-recognition':'print-to-meaning-with-support',season:'holiday'};
+  });
+ }
  function readingPractice(engine,en){
   // Keep the original question positions so existing practice history stays valid.
   const stages=engine==='word-endings'?[1,0,2]:engine==='read-picture'?[0,2,1]:[0,1,2];
@@ -169,7 +188,8 @@
  }
  function makeCourse(engine,language='en',worldId=null){
   const lang=language==='id'?'id':'en',en=lang==='en',bank=vocabulary[lang];let rounds=[];
-  if(['read-picture','listen-point','word-endings'].includes(engine))rounds=readingPractice(engine,en);
+  if(worldId==='holiday'&&['read-picture','listen-point'].includes(engine))rounds=holidayPractice(engine,en);
+  else if(['read-picture','listen-point','word-endings'].includes(engine))rounds=readingPractice(engine,en);
   else if(engine==='story-first')rounds=sequenceStories(en);
   else if(engine==='sound-hunt'){
    const cues=en?{cat:'cup',sun:'sock',bus:'bag',apple:'ant',moon:'map',yam:'yellow'}:{api:'ayam',ubi:'ular',bus:'baju',kucing:'kaki',matahari:'meja',apel:'awan',bulan:'buku'};
