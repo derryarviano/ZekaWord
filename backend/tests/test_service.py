@@ -295,7 +295,13 @@ class ServiceTests(unittest.TestCase):
 
     def test_03_parent_gate_enforced(self):
 
-        c,p=self.family();c.request('parent/lock',{});self.assertEqual(c.request('settings',{'profileId':p,'minutes':10})[0],403);self.assertEqual(c.request('parent/unlock',{'password':'wrong'})[0],403);self.assertEqual(c.request('parent/unlock',{'password':'Testing-family-2026'})[0],200);self.assertEqual(c.request('settings',{'profileId':p,'minutes':10})[0],200)
+        c,p=self.family();c.request('parent/lock',{});self.assertEqual(c.request('settings',{'profileId':p,'minutes':10})[0],403)
+        # Multiplication gate: no answer without a challenge, wrong answer burns it, right answer unlocks.
+        self.assertEqual(c.request('parent/unlock',{'answer':'12'})[0],403)
+        status,q=c.request('parent/challenge',{});self.assertEqual(status,200);self.assertTrue(3<=q['a']<=9 and 3<=q['b']<=9)
+        self.assertEqual(c.request('parent/unlock',{'answer':str(q['a']*q['b']+1)})[0],403)
+        status,q=c.request('parent/challenge',{});self.assertEqual(c.request('parent/unlock',{'answer':str(q['a']*q['b'])})[0],200);self.assertEqual(c.request('settings',{'profileId':p,'minutes':10})[0],200)
+        c.request('parent/lock',{});self.assertEqual(c.request('parent/unlock',{'password':'wrong'})[0],403);self.assertEqual(c.request('parent/unlock',{'password':'Testing-family-2026'})[0],200);self.assertEqual(c.request('settings',{'profileId':p,'minutes':10})[0],200)
 
     def test_04_completion_inventory_idempotency(self):
 

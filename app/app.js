@@ -502,44 +502,82 @@ function initializeDecoration(){let selected=null;const garden=document.querySel
 
 }
 
-function parentMathGate(){
+// Parent gate: one multiplication question, no password. The question comes
+// from the server and the answer is checked there, which opens the parent
+// session for 5 minutes. Destructive actions still ask for the password.
+const gateWordsId=['','','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'];
+const gateWordsEn=['','','two','three','four','five','six','seven','eight','nine'];
+function gateQuestion(a,b){return ui(`${gateWordsId[a]} kali ${gateWordsId[b]}`,`${gateWordsEn[a]} times ${gateWordsEn[b]}`)}
+
+async function mathGate(after,reason=''){
  dialog.lang=ui('id','en');
- if(dialog.open)return;
+ if(dialog.querySelector('#gate-form') && dialog.open)return;
  stopAudio();
  window.AndroidWoph?.stopListening();
- const factors=['','','two','three','four','five','six','seven','eight','nine'];
- const factorsId=['','','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan'];
- const a=3+Math.floor(Math.random()*7);
- const b=3+Math.floor(Math.random()*7);
- const question=ui(`${factorsId[a]} kali ${factorsId[b]}`,`${factors[a]} times ${factors[b]}`);
  dialog.innerHTML=`<form id="gate-form" class="gate-math">
    <header class="gate-heading">
      <h2 id="gate-title">${ui('Area orang tua','Parent area')}</h2>
      <button class="gate-close" type="button" data-action="close-dialog" aria-label="${ui('Tutup','Close')}">${ph('x')}</button>
    </header>
-   <label class="gate-question" for="gate-answer">${question} = ?</label>
+   ${reason?`<p id="gate-reason">${esc(reason)}</p>`:''}
+   <p class="gate-hint">${ui('Jawab soal ini untuk masuk.','Answer this to continue.')}</p>
+   <label class="gate-question" for="gate-answer" aria-live="polite">…</label>
    <input id="gate-answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" enterkeyhint="go" autocomplete="off" required aria-describedby="gate-error">
    <p class="error" id="gate-error" role="alert"></p>
-   <button class="primary" type="submit">${ui('Lanjut','Continue')}</button>
-   <button class="secondary" type="button" data-gate-password>${ui('Gunakan kata sandi akun','Use account password')}</button>
+   <button class="primary" type="submit" disabled>${ui('Lanjut','Continue')}</button>
  </form>`;
  const form=dialog.querySelector('#gate-form');
- form.querySelector('[data-gate-password]').onclick=()=>{dialog.close();parentGate()};
+ const submit=form.querySelector('[type=submit]');
+ const label=form.querySelector('.gate-question');
+ const error=form.querySelector('#gate-error');
  const answer=form.elements.answer;
+ const idleLabel=submit.textContent;
+ const message=err=>err.status===429?ui('Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.','Too many attempts. Wait one minute, then try again.'):
+   err.status===401?ui('Sesi masuk sudah berakhir. Tutup jendela ini dan masuk kembali.','Your sign-in session has expired. Close this window and sign in again.'):
+   ui('Belum bisa terhubung. Periksa internet lalu coba lagi.','Could not connect. Check your internet and try again.');
+ const ask=async()=>{
+   submit.disabled=true;
+   try{const q=await api('parent/challenge',{});label.textContent=`${gateQuestion(q.a,q.b)} = ?`;submit.disabled=false}
+   catch(err){label.textContent='';error.textContent=message(err)}
+ };
+ answer.addEventListener('input',()=>{answer.removeAttribute('aria-invalid');if(!submit.disabled)error.textContent=''});
  dialog.setAttribute('aria-labelledby','gate-title');
- dialog.addEventListener('close',()=>{
-   if(dialog.contains(form))dialog.removeAttribute('aria-labelledby');
- },{once:true});
- dialog.showModal();
- form.onsubmit=event=>{
+ dialog.addEventListener('close',()=>{if(dialog.contains(form))dialog.removeAttribute('aria-labelledby')},{once:true});
+ if(!dialog.open)dialog.showModal();
+ answer.focus();
+ await ask();
+ form.onsubmit=async event=>{
    event.preventDefault();
-   if(Number(answer.value)!==a*b){
-     answer.setAttribute('aria-invalid','true');
-     form.querySelector('#gate-error').textContent=ui('Coba lagi.','Try again.');
-     answer.select();
+   event.stopPropagation();
+   if(submit.disabled)return;
+   submit.disabled=true;
+   submit.textContent=ui('Memeriksa…','Checking…');
+   try{
+     await api('parent/unlock',{answer:answer.value.trim()});
+   }catch(err){
+     submit.textContent=idleLabel;
+     if(err.status===403){
+       answer.setAttribute('aria-invalid','true');
+       answer.value='';
+       await ask();
+       error.textContent=ui('Belum tepat. Coba soal yang ini.','Not quite. Try this one.');
+       answer.focus();
+     }else{error.textContent=message(err);submit.disabled=false}
      return;
    }
+   submit.textContent=idleLabel;
+   state.me.parentUnlocked=true;
+   try{await refreshProgress()}catch(err){toast(err.message)}
+   after();
+ };
+}
+
+function parentMathGate(){
+ if(dialog.open)return;
+ mathGate(()=>{
    const musicButton=document.querySelector('[data-music="open"]');
+   // Only "Account & settings" would be offered: skip the extra menu tap.
+   if(state.screen!=='break'&&!state.profile&&!musicButton){dialog.close();setScreen('parents');return}
    dialog.innerHTML=`<section class="gate-choices">
      <header class="gate-heading">
        <h2 id="gate-title">${ui('Area orang tua','Parent area')}</h2>
@@ -558,7 +596,7 @@ function parentMathGate(){
      dialog.innerHTML=`<section class="gate-report"><header class="gate-heading"><h2 id="gate-title">${esc(state.profile.nickname)}</h2><button class="gate-close" type="button" data-action="close-dialog" aria-label="${ui('Tutup','Close')}">${ph('x')}</button></header>${WophDiscovery.reportMarkup({profileId:'profile:'+state.profile.id,language:state.profile.settings.language})}</section>`;
      dialog.querySelector('.gate-close').focus();
    });
-   choices.querySelector('[data-gate-account]').onclick=()=>parentGate();
+   choices.querySelector('[data-gate-account]').onclick=()=>{dialog.close();if(state.me?.parentUnlocked)setScreen('parents');else parentGate()};
    choices.querySelector('[data-gate-music]')?.addEventListener('click',()=>{
      dialog.close();
      musicButton.click();
@@ -569,80 +607,11 @@ function parentMathGate(){
      setScreen('home');
    });
    choices.querySelector('[data-gate-account]').focus();
- };
+ });
 }
 
 async function parentGate(after=()=>setScreen('parents'),reason=''){
- dialog.lang=ui('id','en');
- if(dialog.querySelector('#gate-form') && dialog.open)return;
- stopAudio();
- window.AndroidWoph?.stopListening();
- dialog.innerHTML=`<form id="gate-form">
-   <header class="gate-heading">
-     <h2 id="gate-title">${ui('Area orang tua','Parent area')}</h2>
-     <button class="gate-close" type="button" data-action="close-dialog" aria-label="${ui('Tutup','Close')}">${ph('x')}</button>
-   </header>
-   ${reason?`<p id="gate-reason">${esc(reason)}</p>`:''}
-   <label for="gate-password">${ui('Kata sandi akun','Account password')}</label>
-   <div class="gate-password-field">
-     <input id="gate-password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required aria-describedby="gate-error">
-     <button type="button" data-action="toggle-password" aria-controls="gate-password" aria-pressed="false" aria-label="${ui('Tampilkan kata sandi','Show password')}">${ui('Lihat','Show')}</button>
-   </div>
-   <p class="error" id="gate-error" role="alert"></p>
-   <button class="primary" type="submit">${ui('Buka','Unlock')}</button>
- </form>`;
- const form=dialog.querySelector('#gate-form');
- const submit=form.querySelector('[type=submit]');
- const close=form.querySelector('.gate-close');
- const error=form.querySelector('#gate-error');
- const password=form.elements.password;
- const idleLabel=submit.textContent;
- password.addEventListener('input',()=>{
-   password.removeAttribute('aria-invalid');
-   error.textContent='';
- });
- const preventCancel=event=>{if(submit.disabled)event.preventDefault()};
- dialog.setAttribute('aria-labelledby','gate-title');
- dialog.addEventListener('cancel',preventCancel);
- dialog.addEventListener('close',()=>{
-   dialog.removeEventListener('cancel',preventCancel);
-   if(dialog.contains(form))dialog.removeAttribute('aria-labelledby');
- },{once:true});
- if(!dialog.open)dialog.showModal();
- else password.focus();
- form.onsubmit=async event=>{
-   event.preventDefault();
-   event.stopPropagation();
-   if(submit.disabled)return;
-   submit.disabled=close.disabled=true;
-   submit.textContent=ui('Memeriksa…','Checking…');
-   form.setAttribute('aria-busy','true');
-   error.textContent='';
-   password.removeAttribute('aria-invalid');
-   const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),15000);
-   try{
-     await api('parent/unlock',{password:password.value},{signal:controller.signal});
-   }catch(err){
-     if(err.status===403)password.setAttribute('aria-invalid','true');
-     error.textContent=err.status===403?ui('Kata sandi belum tepat. Periksa lalu coba lagi.','Incorrect password. Check it and try again.'):
-       err.status===429?ui('Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.','Too many attempts. Wait one minute, then try again.'):
-       err.status===401?ui('Sesi masuk sudah berakhir. Tutup jendela ini dan masuk kembali.','Your sign-in session has expired. Close this window and sign in again.'):
-       ui('Belum bisa terhubung. Periksa internet lalu coba lagi.','Could not connect. Check your internet and try again.');
-     if(err.status===403){password.focus({preventScroll:true});password.select()}
-     return;
-   }finally{
-     clearTimeout(timeout);
-     submit.disabled=close.disabled=false;
-     submit.textContent=idleLabel;
-     form.removeAttribute('aria-busy');
-   }
-   state.me.parentUnlocked=true;
-   form.reset();
-   dialog.close();
-   try{await refreshProgress()}catch(err){toast(err.message)}
-   after();
- };
+ return mathGate(()=>{dialog.close();after()},reason);
 }
 
 async function deleteData(account){dialog.innerHTML=`<h2>${ui('Konfirmasi penghapusan','Confirm deletion')}</h2><p>${ui('Data progres, inventaris, dekorasi, dan data terkait dalam backup akun akan dihapus permanen.','Progress, inventory, decorations and related data in your account backup will be permanently deleted.')}</p><form id="delete-form"><input name="password" type="password" required autocomplete="current-password" aria-label="${ui('Kata sandi','Password')}"><p id="delete-error" class="error"></p><div class="row"><button class="primary" type="submit">${ui('Hapus permanen','Delete permanently')}</button><button class="secondary" type="button" data-action="close-dialog">${ui('Batal','Cancel')}</button></div></form>`;dialog.showModal();document.querySelector('#delete-form').onsubmit=async e=>{e.preventDefault();try{await api(account?'account/delete':'profile/delete',{profileId:state.profile?.id,password:new FormData(e.target).get('password')});window.WophLearningProgress?.removeProfiles((account?state.me.profiles:[state.profile]).filter(Boolean).map(p=>'profile:'+p.id));sessionStorage.removeItem('woph-profile');dialog.close();state.profile=null;await load()}catch(err){document.querySelector('#delete-error').textContent=err.message}}}
@@ -688,7 +657,7 @@ document.addEventListener('submit',async e=>{
  scheduleBreak()}}catch(err){
  if(err.status===403&&err.message==='Parent gate required'&&['welcome-profile-form','settings-form'].includes(e.target.id)){
   state.me.parentUnlocked=false;
-  const reason=ui('Sesi orang tua perlu dikonfirmasi kembali. Isianmu tetap tersimpan di layar. Masukkan kata sandi untuk melanjutkan penyimpanan.','Please confirm your parent session again. Your entries are still here. Enter your password to continue saving.');
+  const reason=ui('Sesi orang tua perlu dikonfirmasi kembali. Isianmu tetap tersimpan di layar. Jawab soal orang tua untuk melanjutkan penyimpanan.','Please confirm your parent session again. Your entries are still here. Answer the parent question to continue saving.');
   const message=ui('Konfirmasi sesi orang tua, lalu penyimpanan akan dilanjutkan. Jika ditutup, tekan Simpan lagi untuk melanjutkan.','Confirm your parent session to continue saving. If you close this prompt, press Save again to continue.');
   if(e.target.id==='welcome-profile-form')document.querySelector('#profile-error').textContent=message;
   else toast(message);
@@ -863,7 +832,7 @@ async function verifyNativePurchase(result,retryParent=true){
   finishBillingOperation(billing);
   billing.message=error.status===403&&error.message!=='Parent gate required'?ui('Pembelian belum dapat ditautkan ke akun ini. Hubungi bantuan WOPH; jangan membeli ulang.','This purchase could not be linked to this account. Contact WOPH support; do not buy again.'):ui('Verifikasi belum selesai. Coba Pulihkan pembelian lagi; jangan membeli ulang.','Verification did not finish. Try Restore purchases again; do not buy again.');
   refreshBillingPanel();
-  if(error.status===403&&error.message==='Parent gate required'&&retryParent)parentGate(()=>verifyNativePurchase(result,false),ui('Konfirmasi akun untuk menyelesaikan pembelian.','Confirm your account to finish the purchase.'));
+  if(error.status===403&&error.message==='Parent gate required'&&retryParent)parentGate(()=>verifyNativePurchase(result,false),ui('Jawab soal orang tua untuk menyelesaikan pembelian.','Answer the parent question to finish the purchase.'));
  }
 }
 

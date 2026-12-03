@@ -692,6 +692,14 @@ class Handler(SimpleHTTPRequestHandler):
 
             db.execute('UPDATE sessions SET parent_until=0 WHERE token=?',(self.session_hash,));return self.json({'ok':True})
 
+        if path=='/api/parent/challenge':
+            # Parent gate: a multiplication question kept on the server for this
+            # session, answered once. Destructive actions (delete profile/account,
+            # consent withdrawal, backup delete) still confirm the password.
+            x,y=secrets.choice(range(3,10)),secrets.choice(range(3,10))
+            self.server.__dict__.setdefault('parent_challenges',{})[self.session_hash]=(x*y,now+180)
+            return self.json({'a':x,'b':y})
+
         if path=='/api/parent/unlock':
 
             attempts=self.server.login_attempts.setdefault('gate:'+a['id'],[]);attempts[:]=[t for t in attempts if t>now-60]
@@ -700,7 +708,10 @@ class Handler(SimpleHTTPRequestHandler):
 
             attempts.append(now)
 
-            if not password_ok(str(d.get('password','')),a['password']):raise APIError(403,'Parent password incorrect')
+            if 'answer' in d:
+                expected,expires=self.server.__dict__.setdefault('parent_challenges',{}).pop(self.session_hash,(None,0))
+                if expected is None or expires<now or str(d.get('answer','')).strip()!=str(expected):raise APIError(403,'Parent answer incorrect')
+            elif not password_ok(str(d.get('password','')),a['password']):raise APIError(403,'Parent password incorrect')
 
             db.execute('UPDATE sessions SET parent_until=? WHERE token=?',(now+300,self.session_hash));return self.json({'ok':True})
 
