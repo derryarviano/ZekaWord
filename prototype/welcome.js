@@ -4,7 +4,7 @@ window.WophWelcome={mount(target,options={}){
 
  const base=options.assetBase||'assets/';let uiLanguage=options.uiLanguage==='id'?'id':'en';const t=(id,en)=>uiLanguage==='id'?id:en;
 
- const data={age:null,gender:null,nickname:'',interests:[],letterFamiliarity:null,emotions:null,language:'en',...(options.initial||{})};let step=0,fullSetup=true;const essentials=[0,2,7,8];
+ const data={age:null,gender:null,nickname:'',interests:[],letterFamiliarity:null,emotions:null,language:uiLanguage,...(options.initial||{})};let step=0,fullSetup=false,greeted=!!options.initial||!!options.previewOnly;const essentials=[0,2,7,8];
 
  const icons={...(window.PHOSPHOR||(typeof PHOSPHOR!=='undefined'?PHOSPHOR:{})),...(window.WOPH_WELCOME_ICONS||{})};
 
@@ -90,7 +90,13 @@ window.WophWelcome={mount(target,options={}){
 
  }
 
+ function hello(){
+  // First impression: Wopi says hello and shows what the family gets, before any question.
+  target.innerHTML=`<section class="woph-welcome welcome-hello" data-page="hello"><div class="welcome-wrap"><header class="welcome-header"><button class="welcome-skip" data-welcome="interface">${uiLanguage==='en'?'Bahasa Indonesia':'English'}</button><img class="welcome-logo" src="${base}woph-logotype.svg?v=approved-contours-2" alt="WOPH by zeka"></header><main class="welcome-body"><img class="welcome-hello-wopi" src="${base}wopi-professor-celebrate-v1.webp" alt="" draggable="false"><h1 class="welcome-title" id="welcome-title">${t('Halo! Aku Wopi.','Hi! I’m Wopi.')}</h1><p class="welcome-hello-lead">${t('Teman belajar bunyi, huruf, dan kata untuk anak 2–5 tahun.','A friend for learning sounds, letters and words, ages 2–5.')}</p><ul class="welcome-hello-points"><li><span aria-hidden="true">🔤</span>${t('Main sambil kenal huruf dan bunyi','Play with letters and sounds')}</li><li><span aria-hidden="true">🗣️</span>${t('Suara jelas dalam Bahasa Indonesia & Inggris','Clear voices in Indonesian & English')}</li><li><span aria-hidden="true">🛡️</span>${t('Tanpa iklan, aman untuk anak','No ads, made for kids')}</li></ul></main><footer class="welcome-footer"><p class="welcome-caption">${t('Persiapan hanya 1 menit.','Setup takes about a minute.')}</p><button class="welcome-next" data-welcome="hello-start">${t('Ayo mulai','Let’s start')}${symbol('arrow-right')}</button><button class="welcome-signin" data-welcome="signin">${t('Sudah punya akun?','Already have an account?')} <strong>${t('Masuk','Sign in')}</strong></button></footer></div></section>`;
+ }
+
  function render(){
+  if(!greeted)return hello();
 
   const page=pageAt(step),progress=9+(fullSetup?step/(steps.length-1):essentials.indexOf(step)/(essentials.length-1))*80;
 
@@ -124,7 +130,7 @@ window.WophWelcome={mount(target,options={}){
 
   const b=e.target.closest('button');if(!b||b.disabled||!target.contains(b))return;const page=steps[step];
 
-  if(b.dataset.welcome==='interface'){uiLanguage=uiLanguage==='en'?'id':'en';render();return}
+  if(b.dataset.welcome==='interface'){uiLanguage=uiLanguage==='en'?'id':'en';if(step===0)data.language=uiLanguage;render();return}
 
   if(b.dataset.preference){const value=b.dataset.preference;if(page.multiple){const at=data[page.key].indexOf(value);if(at<0)data[page.key].push(value);else data[page.key].splice(at,1)}else data[page.key]=value;
 
@@ -137,6 +143,8 @@ window.WophWelcome={mount(target,options={}){
   if(b.dataset.welcome==='back'&&step){step=fullSetup?step-1:essentials[essentials.indexOf(step)-1];render();return}
 
   if(b.dataset.welcome==='setup-mode'){fullSetup=!fullSetup;render();return}
+
+  if(b.dataset.welcome==='hello-start'){greeted=true;render();target.querySelector('h1')?.focus?.({preventScroll:true});return}
 
   if(b.dataset.welcome==='skip'&&page.optional){data[page.key]=page.multiple?[]:page.type==='input'?'':null;advance();return}
 

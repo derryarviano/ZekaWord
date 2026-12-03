@@ -1,6 +1,8 @@
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 
-const state={me:null,content:null,version:null,profile:null,progress:null,screen:'auth',tab:'main',world:null,run:null,mission:null,runContent:null,onboard:{step:0,nickname:'',ageBand:'2-3',uiLanguage:'en',language:'en',startingPoint:'unknown'},authMode:'register',authStep:0,authEmail:'',sessionStarted:0,speech:'example',attempts:0,busy:false,preview:false};
+// New families see the app in their phone's language (main market: Indonesia).
+function deviceLanguage(){const l=(navigator.languages?.[0]||navigator.language||'').toLowerCase();return /^(id|in|ms|jv|su)/.test(l)||!l?'id':'en'}
+const state={me:null,content:null,version:null,profile:null,progress:null,screen:'auth',tab:'main',world:null,run:null,mission:null,runContent:null,onboard:{step:0,nickname:'',ageBand:'2-3',uiLanguage:deviceLanguage(),language:deviceLanguage(),startingPoint:'unknown'},authMode:'register',authStep:0,authEmail:'',sessionStarted:0,speech:'example',attempts:0,busy:false,preview:false};
 
 let cleanup=()=>{},audio=null,toastTimer=null,idleTimer=null,breakTimer=null;
 
@@ -90,7 +92,7 @@ function familyOffer(){
  const fromParents=state.familyOfferReturn==='parents';
  return `<section class="parent-shell parent-dashboard parent-premium-page" aria-labelledby="family-entry-title">
   <header class="premium-page-header"><img src="/assets/woph-logotype.svg" alt="WOPH by zeka" width="112" height="48"><button class="quiet" data-action="family-offer-continue">${fromParents?ui('Kembali','Back'):state.me?.premium?ui('Lanjutkan','Continue'):ui('Lanjut gratis','Continue free')}</button></header>
-  <div class="premium-page-intro"><img src="/assets/wopi-professor-v1.webp" alt="" width="88" height="96"><div><h1 id="family-entry-title" tabindex="-1">${ui('Belajar lebih jauh bersama Wopi','More to discover with Wopi')}</h1><p>${ui('Pilih yang sesuai untuk keluarga Anda.','Choose what works for your family.')}</p></div></div>
+  <div class="premium-page-intro"><img src="/assets/wopi-professor-v1.webp" alt="" width="88" height="96"><div><h1 id="family-entry-title" tabindex="-1">${ui('Petualangan penuh bersama Wopi','The full adventure with Wopi')}</h1><p>${ui('Semua permainan, dunia, dan cerita WOPH dalam satu paket keluarga.','Every WOPH game, world and story in one family plan.')}</p></div></div>
   ${state.me?.email?`<p class="parent-account-email">${esc(state.me.email)}</p>`:''}
   <section class="panel">${billingSupported()?'<div id="google-billing-panel"></div>':`<h2>WOPH Premium</h2><p>${ui('Penawaran Google Play belum tersedia di perangkat atau akun ini. Kegiatan gratis tetap bisa dimainkan.','Google Play offers are not available on this device or account. Free activities remain available.')}</p><p><a href="mailto:admin@zeka.co.id">${ui('Hubungi bantuan WOPH','Contact WOPH support')}</a></p>`}</section>
   <button class="secondary premium-skip" data-action="family-offer-continue">${fromParents?ui('Kembali ke area orang tua','Back to parent area'):state.me?.premium?ui('Lanjutkan','Continue'):ui('Lanjut dengan Gratis','Continue with Free')}</button>
@@ -308,6 +310,12 @@ function parents(){
   </section>
   ${profile?`<section class="parent-report" aria-label="${ui('Laporan belajar','Learning report')} ${esc(profile.nickname)}">
    ${WophDiscovery.reportMarkup({profileId:'profile:'+profile.id,language:settings.language,uiLanguage:ui('id','en'),startAction:`<button class="primary parent-start-play" data-action="home">${ph('play')}${ui('Mulai bermain','Start playing')}</button>`})}
+  </section>`:''}
+  ${!state.me.premium&&state.me.billingMode==='google'?`<section class="parent-upsell" aria-labelledby="parent-upsell-title">
+   <img src="/assets/wopi-professor-celebrate-v1.webp" alt="" width="84" height="84">
+   <div><h2 id="parent-upsell-title">${profile?ui(`Buka semua petualangan untuk ${esc(profile.nickname)}`,`Unlock every adventure for ${esc(profile.nickname)}`):ui('Buka semua petualangan WOPH','Unlock every WOPH adventure')}</h2>
+   <p>${ui('Detektif Bunyi, Pembaca Kecil, Studio Kalimat, semua dunia, dan lainnya. Uji coba gratis untuk akun yang memenuhi syarat.','Sound Detective, Little Reader, Sentence Studio, every world and more. Free trial for eligible accounts.')}</p>
+   ${button('family-offer-plans',ui('Lihat paket & uji coba','See plans & trial'),'primary','star')}</div>
   </section>`:''}
   <div class="parent-sections-grid">
    ${profile?`<details class="panel parent-details parent-section" id="child-settings">
@@ -770,7 +778,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(!state.me.parentUnlocked){await parentGate(()=>root.querySelector('[data-action=subscribe-plan]')?.click());break}
   const billing=billingState();
   if(billing.busy)break;
-  const offer=billing.offers.find(item=>item.offerToken===billing.selectedToken);
+  const offer=billing.offers.find(item=>item.offerToken===billing.selectedToken)||WophPremiumAccess.defaultOffer(billing.offers);
   if(!offer){billing.message=ui('Pilih paket yang ingin digunakan.','Choose the plan you want.');refreshBillingPanel();break}
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(state.me.id));
   const binding=[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -847,6 +855,8 @@ window.wophNativeBilling=async result=>{
   billing.loaded=true;
   billing.offers=(result.productId===WophPremiumAccess.productId&&Array.isArray(result.offers)?result.offers:[])
    .filter(offer=>['monthly','six-months','annual'].includes(offer.basePlanId)&&typeof offer.offerToken==='string'&&offer.offerToken&&Array.isArray(offer.phases)&&offer.phases.length);
+  // Pre-select the best-value plan (annual, with a free trial when eligible).
+  if(!billing.offers.some(offer=>offer.offerToken===billing.selectedToken))billing.selectedToken=WophPremiumAccess.defaultOffer(billing.offers)?.offerToken||'';
   billing.message=billing.offers.length?'':ui('Belum ada penawaran yang tersedia untuk akun ini.','No offers are available for this account yet.');
   refreshBillingPanel();
   return;

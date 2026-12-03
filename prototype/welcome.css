@@ -33,3 +33,13 @@
 /* A check means selected; never show one for an unanswered interest. */
 .welcome-interest:not(.selected) .welcome-selected{visibility:hidden;opacity:0}
 .welcome-interest.selected .welcome-selected{visibility:visible;opacity:1}
+/* Hello screen: Wopi greets the family before any setup question. */
+.welcome-hello .welcome-body{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.welcome-hello-wopi{width:min(46vw,190px);height:auto;margin:4px auto 2px;filter:drop-shadow(0 10px 12px rgba(80,50,20,.18));animation:welcome-hello-bob 3.2s ease-in-out infinite}
+.welcome-hello-lead{margin:0 auto 6px;max-width:30ch;font-size:17px;line-height:1.45;color:#3b4652}
+.welcome-hello-points{list-style:none;margin:8px auto 0;padding:0;display:grid;gap:8px;width:100%;max-width:360px;text-align:left}
+.welcome-hello-points li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#fff;border:2px solid #efe3c8;font-size:15px;line-height:1.35;color:#23313d;box-shadow:0 4px 0 rgba(120,90,40,.08)}
+.welcome-hello-points li span{font-size:22px;line-height:1}
+@keyframes welcome-hello-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.welcome-hello-wopi{animation:none}}
+@media(max-height:700px){.welcome-hello-wopi{width:120px}.welcome-hello-points li{padding:9px 12px}}

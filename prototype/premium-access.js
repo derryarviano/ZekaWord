@@ -34,6 +34,12 @@
 
   notice(discovery){const d=discovery.sheet('premium-parent-notice',discovery.text('A grown-up can help','Minta bantuan orang tua'),`<p>${discovery.text('This activity is in the family pack. You can keep playing your free activities.','Kegiatan ini ada dalam paket keluarga. Kamu tetap bisa bermain kegiatan gratis.')}</p><button class="discovery-return" data-premium-parent>${discovery.text('For parents','Untuk orang tua')}</button><form method="dialog"><button class="discovery-return">${discovery.text('Back to play','Kembali bermain')}</button></form>`);d.querySelector('[data-premium-parent]').onclick=()=>{d.close();this.onParent()}},
 
+  visibleOffers(offers=[],selectedToken=''){
+   // One offer per base plan, best value first; prefer the eligible free trial.
+   const free=p=>Number(p.priceMicros)===0||/^(free|gratis)(\s|$)/i.test(p.formattedPrice||'');
+   return ['annual','six-months','monthly'].map(id=>{const group=offers.filter(o=>o.basePlanId===id&&o.phases?.length);return group.find(o=>o.offerToken===selectedToken)||group.find(o=>free(o.phases[0]))||group[0]}).filter(Boolean);
+  },
+  defaultOffer(offers=[]){return this.visibleOffers(offers)[0]||null},
   checkoutMarkup({language='en',offers=[],busy=false,loading=false,message='',selectedToken='',premium=false,expires=0}={}){
    const t=(en,id)=>language==='id'?id:en;
    const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,25 +55,43 @@
    const status=`<p class="billing-message" role="status" aria-live="polite" aria-atomic="true">${escape(message)}</p>`;
    const restore=`<button class="secondary" data-action="restore" ${busy?'disabled':''}>${t('Restore purchases','Pulihkan pembelian')}</button>`;
    if(premium)return `<section class="google-checkout" aria-labelledby="google-checkout-title"><div class="billing-active"><span class="billing-state-label">${t('Active','Aktif')}</span><h3 id="google-checkout-title">WOPH Premium</h3><p>${t('One subscription for up to 3 child profiles.','Satu langganan untuk maksimal 3 profil anak.')}</p>${expires?`<p>${t('Access confirmed until','Akses terkonfirmasi sampai')} <strong>${new Date(expires*1000).toLocaleString(language==='id'?'id-ID':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</strong></p>`:''}</div>${status}<button class="primary" data-action="manage-subscription">${t('Manage or cancel in Google Play','Kelola atau batalkan di Google Play')}</button><p class="billing-fine-print">${t('Google Play shows your renewal and cancellation details. Uninstalling WOPH does not cancel a subscription.','Rincian perpanjangan dan pembatalan tersedia di Google Play. Menghapus aplikasi tidak membatalkan langganan.')}</p><div class="billing-tools">${restore}${support}</div></section>`;
-   // One choice per base plan. Prefer the eligible free-trial offer supplied by
-   // Play, keeping a currently selected offer stable during panel refreshes.
+   // One choice per base plan, best value first. Prefer the eligible free-trial
+   // offer supplied by Play, keeping a currently selected offer stable.
    const freePhase=p=>Number(p.priceMicros)===0||/^(free|gratis)(\s|$)/i.test(p.formattedPrice||'');
-   const visible=['monthly','six-months','annual'].map(id=>{
-    const group=offers.filter(o=>o.basePlanId===id&&o.phases?.length);
-    return group.find(o=>o.offerToken===selectedToken)||group.find(o=>freePhase(o.phases[0]))||group[0];
-   }).filter(Boolean);
-   const selected=visible.find(o=>o.offerToken===selectedToken);
-   const renewal=o=>{const p=o.phases.at(-1);return `${escape(p.formattedPrice)} / ${escape(period(p.billingPeriod))}`};
+   const visible=this.visibleOffers(offers,selectedToken);
+   const fallback=this.defaultOffer(offers);
+   const selected=visible.find(o=>o.offerToken===selectedToken)||visible.find(o=>o.offerToken===fallback?.offerToken);
+   const last=o=>o.phases.at(-1);
+   const renewal=o=>`${escape(last(o).formattedPrice)} / ${escape(period(last(o).billingPeriod))}`;
    const trial=o=>freePhase(o.phases[0])&&o.phases.length>1;
-   return `<section class="google-checkout" aria-labelledby="google-checkout-title">
-    <h3 id="google-checkout-title">${t('Choose your family plan','Pilih paket keluarga')}</h3>
-    <p>${t('One subscription. Up to 3 child profiles.','Satu langganan. Maksimal 3 profil anak.')}</p>
-    <ul class="billing-benefits"><li>${t('All learning activities and everyday worlds','Semua kegiatan belajar dan dunia sehari-hari')}</li><li>${t('Pet brushing and clothing purchases with learning coins','Sikat peliharaan dan pembelian pakaian dengan koin belajar')}</li></ul>
-    ${visible.length?`<fieldset ${busy?'disabled':''}><legend>${t('Choose a billing period','Pilih periode langganan')}</legend>
-     ${visible.map(offer=>`<label class="google-plan"><input type="radio" name="billing-offer" value="${escape(offer.offerToken)}" ${offer.offerToken===selectedToken?'checked':''}>
-      <span><strong>${names[offer.basePlanId]||escape(offer.basePlanId)}</strong>
-      ${offer.phases.map(phase=>`<span class="google-plan-price">${escape(phase.formattedPrice)} / ${escape(period(phase.billingPeriod))}${phase.billingCycleCount>1?' × '+phase.billingCycleCount:''}</span>`).join('<span class="google-plan-then">'+t('then','lalu')+'</span>')}</span></label>`).join('')}
-    </fieldset><p class="billing-selection" id="billing-selection">${selected?(trial(selected)?t('Free trial, then ','Uji coba gratis, lalu '):'')+renewal(selected):t('Select a plan. No payment is made on this screen.','Pilih paket. Tidak ada pembayaran di layar ini.')}</p><button class="primary" data-action="subscribe-plan" ${busy||!selected?'disabled':''}>${t(busy?'Please wait…':'Continue to Google Play',busy?'Tunggu sebentar…':'Lanjut ke Google Play')}</button><p class="billing-fine-print">${t('Subscriptions renew automatically at the price and period shown unless canceled. If a free trial is offered, cancel before it ends to avoid payment. Review and confirm in Google Play; manage or cancel there anytime.','Langganan diperpanjang otomatis sesuai harga dan periode yang tampil kecuali dibatalkan. Jika mendapat uji coba gratis, batalkan sebelum berakhir agar tidak ditagih. Tinjau dan konfirmasi di Google Play; kelola atau batalkan di sana kapan saja.')}</p>`:`<p class="billing-empty">${t(loading?'Loading prices from Google Play…':'No offers loaded. Check your connection and reload.',loading?'Memuat harga dari Google Play…':'Penawaran belum termuat. Periksa koneksi dan muat ulang.')}</p>`}
+   const months=value=>{const m=/^P(\d+)([DWMY])$/.exec(value||'');if(!m)return 0;const n=Number(m[1]);return m[2]==='Y'?n*12:m[2]==='M'?n:0};
+   const money=(o,micros)=>{const f=last(o).formattedPrice||'';const prefix=(f.match(/^[^\d]*/)||[''])[0],suffix=(f.match(/[^\d]*$/)||[''])[0];const decimals=Number(last(o).priceMicros)%1000000?2:0;return prefix+new Intl.NumberFormat(/\d\.\d{3}(?!\d)/.test(f)&&!/\d,\d{3}(?!\d)/.test(f)?'id-ID':language==='id'?'id-ID':'en-US',{maximumFractionDigits:decimals,minimumFractionDigits:decimals}).format(micros/1e6)+suffix};
+   const perMonth=o=>{const m=months(last(o).billingPeriod),micros=Number(last(o).priceMicros);if(m<2||!micros)return '';const step=micros%1000000?10000:1000000;return money(o,Math.round(micros/m/step)*step)};
+   const monthly=visible.find(o=>o.basePlanId==='monthly');
+   const saving=o=>{if(!monthly||o===monthly)return 0;const m=months(last(o).billingPeriod),base=Number(last(monthly).priceMicros)*m;return base>0?Math.round((1-Number(last(o).priceMicros)/base)*100):0};
+   const anyTrial=visible.find(trial);
+   const trialLength=anyTrial?period(anyTrial.phases[0].billingPeriod):'';
+   const ctaLabel=busy?t('Please wait…','Tunggu sebentar…'):selected&&trial(selected)?t(`Start ${period(selected.phases[0].billingPeriod)} free`,`Mulai ${period(selected.phases[0].billingPeriod)} gratis`):t('Continue to Google Play','Lanjut ke Google Play');
+   const benefits=[
+    ['🔤',t('Every learning game: Sound Detective, Little Reader, Sentence Studio and more','Semua permainan belajar: Detektif Bunyi, Pembaca Kecil, Studio Kalimat, dan lainnya')],
+    ['🏡',t('All everyday worlds and story missions','Semua dunia sehari-hari dan misi cerita')],
+    ['🐹',t('Pet care and outfits with learning coins','Rawat dan dandani peliharaan dengan koin belajar')],
+    ['👨‍👩‍👧',t('One subscription for up to 3 children · no ads','Satu langganan untuk 3 anak · tanpa iklan')]
+   ];
+   return `<section class="google-checkout paywall" aria-labelledby="google-checkout-title">
+    ${anyTrial?`<p class="paywall-badge">${t(`${trialLength.toUpperCase()} FREE`,`GRATIS ${trialLength.toUpperCase()}`)}</p>`:''}
+    <h3 id="google-checkout-title">${anyTrial?t(`Try everything free for ${trialLength}`,`Coba semua kegiatan gratis ${trialLength}`):t('Unlock everything in WOPH','Buka semua kegiatan WOPH')}</h3>
+    <ul class="billing-benefits paywall-benefits">${benefits.map(([icon,text])=>`<li><span aria-hidden="true">${icon}</span>${text}</li>`).join('')}</ul>
+    ${visible.length?`<fieldset ${busy?'disabled':''}><legend>${t('Choose a plan','Pilih paket')}</legend>
+     ${visible.map(offer=>{const save=saving(offer),pm=perMonth(offer),isSelected=offer===selected;return `<label class="google-plan ${offer.basePlanId==='annual'?'is-best':''}"><input type="radio" name="billing-offer" value="${escape(offer.offerToken)}" ${isSelected?'checked':''}>
+      <span><span class="google-plan-head"><strong>${names[offer.basePlanId]||escape(offer.basePlanId)}</strong>${offer.basePlanId==='annual'?`<em class="plan-tag">${t('Best value','Paling hemat')}</em>`:''}</span>
+      <span class="google-plan-price">${renewal(offer)}</span>
+      ${pm||save>0?`<span class="google-plan-then">${pm?`≈ ${escape(pm)} / ${t('month','bulan')}`:''}${pm&&save>0?' · ':''}${save>0?t(`save ${save}%`,`hemat ${save}%`):''}</span>`:''}
+      ${trial(offer)?`<span class="google-plan-trial">${t(`First ${period(offer.phases[0].billingPeriod)} free`,`${period(offer.phases[0].billingPeriod)} pertama gratis`)}</span>`:''}</span></label>`}).join('')}
+    </fieldset>
+    <button class="primary paywall-cta" data-action="subscribe-plan" ${busy||!selected?'disabled':''}>${ctaLabel}</button>
+    <p class="billing-selection paywall-terms" id="billing-selection">${selected?(trial(selected)?t(`Free for ${period(selected.phases[0].billingPeriod)}, then ${renewal(selected)}. Cancel anytime in Google Play before the trial ends and you won't be charged.`,`Gratis ${period(selected.phases[0].billingPeriod)}, lalu ${renewal(selected)}. Batalkan kapan saja di Google Play sebelum uji coba berakhir, tidak ada tagihan.`):t(`${renewal(selected)}. Cancel anytime in Google Play.`,`${renewal(selected)}. Batalkan kapan saja di Google Play.`)):t('Select a plan. No payment is made on this screen.','Pilih paket. Tidak ada pembayaran di layar ini.')}</p>
+    <p class="billing-fine-print">${t('Subscriptions renew automatically at the price and period shown unless canceled. If a free trial is offered, cancel before it ends to avoid payment. Review and confirm in Google Play; manage or cancel there anytime.','Langganan diperpanjang otomatis sesuai harga dan periode yang tampil kecuali dibatalkan. Jika mendapat uji coba gratis, batalkan sebelum berakhir agar tidak ditagih. Tinjau dan konfirmasi di Google Play; kelola atau batalkan di sana kapan saja.')}</p>`:`<p class="billing-empty">${t(loading?'Loading prices from Google Play…':'No offers loaded. Check your connection and reload.',loading?'Memuat harga dari Google Play…':'Penawaran belum termuat. Periksa koneksi dan muat ulang.')}</p>`}
     <p class="billing-message" role="status" aria-live="polite" aria-atomic="true">${escape(message)}</p>
     <div class="billing-tools"><button class="secondary" data-action="billing-refresh" ${busy||loading?'disabled':''}>${t('Reload prices','Muat ulang harga')}</button>${restore}<button class="quiet" data-action="manage-subscription">${t('Manage or cancel','Kelola atau batalkan')}</button></div><p class="billing-fine-print">${t('Free activities, parent reports and account backup remain available without Premium. Prices and trial eligibility are determined by Google Play.','Kegiatan gratis, laporan orang tua, dan backup akun tetap tersedia tanpa Premium. Harga dan kelayakan trial ditentukan Google Play.')}</p>${support}
    </section>`;

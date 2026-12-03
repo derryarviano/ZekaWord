@@ -311,7 +311,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'")
 
-        self.send_header('Cache-Control','no-store');super().end_headers()
+        self.send_header('Cache-Control',self.__dict__.pop('cache_control','no-store'));super().end_headers() # one response only
 
     def json(self,data,status=200,cookie=None):
 
@@ -1036,7 +1036,37 @@ class Handler(SimpleHTTPRequestHandler):
 
         if not file.is_relative_to(base.resolve()) or not file.is_file():raise APIError(404,'File not found')
 
-        body=file.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(file.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+        body,encoding,self.cache_control=static_payload(file,path,urlparse(self.path).query,self.headers.get('Accept-Encoding',''))
+        self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(file.name)[0] or 'application/octet-stream')
+        if encoding:self.send_header('Content-Encoding',encoding)
+        self.send_header('Vary','Accept-Encoding');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+
+STATIC_TEXT={'.js','.css','.html','.json','.svg','.txt','.map'}
+_gzip_cache={}
+
+def static_payload(file,path,query,accept):
+    """Bytes, Content-Encoding and Cache-Control for a static file.
+
+    Files requested with a ?v= version are immutable for a year. Images, audio and
+    fonts under /assets/ use versioned file names, so a week is safe. Pages,
+    manifests and unversioned files keep no-store so a deploy is seen at once.
+    Text is gzip-compressed (cached per file and modification time)."""
+    import gzip
+    suffix=file.suffix.lower()
+    if 'v=' in query and suffix in STATIC_TEXT-{'.html','.json'}:policy='public, max-age=31536000, immutable'
+    elif path.startswith('/assets/') and suffix not in {'.json','.html'}:policy='public, max-age=604800'
+    else:policy='no-store'
+    if suffix in STATIC_TEXT and 'gzip' in accept.lower():
+        stat=file.stat();key=str(file)
+        hit=_gzip_cache.get(key)
+        if not hit or hit[0]!=stat.st_mtime_ns:
+            raw=file.read_bytes()
+            hit=(stat.st_mtime_ns,gzip.compress(raw,6,mtime=0) if len(raw)>1024 else None,raw)
+            if len(_gzip_cache)>600:_gzip_cache.clear()
+            _gzip_cache[key]=hit
+        if hit[1] is not None:return hit[1],'gzip',policy
+        return hit[2],'',policy
+    return file.read_bytes(),'',policy
 
 def serve(host='127.0.0.1',port=4180):
 
