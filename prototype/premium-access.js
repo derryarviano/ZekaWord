@@ -39,7 +39,9 @@
    const free=p=>Number(p.priceMicros)===0||/^(free|gratis)(\s|$)/i.test(p.formattedPrice||'');
    return ['annual','six-months','monthly'].map(id=>{const group=offers.filter(o=>o.basePlanId===id&&o.phases?.length);return group.find(o=>o.offerToken===selectedToken)||group.find(o=>free(o.phases[0]))||group[0]}).filter(Boolean);
   },
-  defaultOffer(offers=[]){return this.visibleOffers(offers)[0]||null},
+  // Preselect a plan with a free trial when Play offers one, so the trial headline
+  // and the button always describe the plan that will be bought.
+  defaultOffer(offers=[]){const visible=this.visibleOffers(offers);const free=p=>Number(p.priceMicros)===0||/^(free|gratis)(\s|$)/i.test(p.formattedPrice||'');return visible.find(o=>o.phases.length>1&&free(o.phases[0]))||visible[0]||null},
   checkoutMarkup({language='en',offers=[],busy=false,loading=false,message='',selectedToken='',premium=false,expires=0}={}){
    const t=(en,id)=>language==='id'?id:en;
    const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,7 +71,7 @@
    const perMonth=o=>{const m=months(last(o).billingPeriod),micros=Number(last(o).priceMicros);if(m<2||!micros)return '';const step=micros%1000000?10000:1000000;return money(o,Math.round(micros/m/step)*step)};
    const monthly=visible.find(o=>o.basePlanId==='monthly');
    const saving=o=>{if(!monthly||o===monthly)return 0;const m=months(last(o).billingPeriod),base=Number(last(monthly).priceMicros)*m;return base>0?Math.round((1-Number(last(o).priceMicros)/base)*100):0};
-   const anyTrial=visible.find(trial);
+   const anyTrial=selected&&trial(selected)?selected:null;
    const trialLength=anyTrial?period(anyTrial.phases[0].billingPeriod):'';
    const ctaLabel=busy?t('Please wait…','Tunggu sebentar…'):selected&&trial(selected)?t(`Start ${period(selected.phases[0].billingPeriod)} free`,`Mulai ${period(selected.phases[0].billingPeriod)} gratis`):t('Continue to Google Play','Lanjut ke Google Play');
    const benefits=[

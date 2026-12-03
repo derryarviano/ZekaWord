@@ -14,7 +14,7 @@
 | Bahasa onboarding di HP berbahasa Indonesia | Selalu Inggris | Otomatis Bahasa Indonesia |
 | Sambutan | Tidak ada; langsung formulir | Layar "Halo! Aku Wopi." + janji "1 menit" |
 | Langkah setup sebelum akun | 9 langkah | 4 langkah inti (umur, nama panggilan, bahasa, akun) |
-| Paywall | Generik, 2 manfaat, belum ada paket terpilih, tombol nonaktif di bawah layar, uji coba tersembunyi | Judul uji coba 7 hari, 4 manfaat, paket tahunan terpilih otomatis, harga per bulan & persen hemat, tombol menempel di bawah |
+| Paywall | Generik, 2 manfaat, belum ada paket terpilih, tombol nonaktif di bawah layar, uji coba tersembunyi | Judul uji coba 7 hari, 4 manfaat, paket dengan uji coba terpilih otomatis, harga per bulan & persen hemat, tombol menempel di bawah |
 | Jalan upgrade dari Parents Area | Harus cari bagian paket di bawah | Kartu Premium bergambar Wopi di bawah laporan anak |
 | Muat ulang aplikasi (kunjungan kedua) | 2,9 MB, DOMContentLoaded 1.974 ms | 159 KB, DOMContentLoaded 186 ms |
 
@@ -72,7 +72,7 @@ Tingkat: 🔴 tinggi (langsung menghilangkan pengguna) · 🟠 sedang · 🟢 re
 | # | Temuan | Tingkat | Status |
 |---|---|---|---|
 | P1 | Uji coba gratis 7 hari, pesan terkuat, tersembunyi di teks kecil. | 🔴 | ✅ Badge "GRATIS 7 HARI", judul "Coba semua kegiatan gratis 7 hari", tombol "Mulai 7 hari gratis". |
-| P2 | Tidak ada paket terpilih, sehingga tombol beli nonaktif dan orang tua harus memilih dulu. | 🔴 | ✅ Paket terbaik (tahunan + uji coba) terpilih otomatis. |
+| P2 | Tidak ada paket terpilih, sehingga tombol beli nonaktif dan orang tua harus memilih dulu. | 🔴 | ✅ Paket yang punya uji coba gratis terpilih otomatis (saat ini bulanan, karena hanya paket itu yang punya penawaran `trial-seven-days` di Play). Judul, tombol, dan ketentuan selalu mengikuti paket yang dipilih, jadi tidak pernah menjanjikan gratis untuk paket tanpa uji coba. |
 | P3 | Tombol beli berada di bawah lipatan layar. | 🟠 | ✅ Tombol menempel di bawah layar. |
 | P4 | Hanya 2 manfaat dan harga tanpa pembanding. | 🟠 | ✅ 4 manfaat. Setiap paket menampilkan ≈ harga per bulan dan "hemat X%"; paket tahunan diberi label "Paling hemat". Format angka mengikuti harga Google Play (Rp 4.083, bukan Rp 4,083). |
 | P5 | Ketentuan berlangganan harus jelas (kebijakan Google Play). | 🟢 | ✅ Kalimat ketentuan dinamis, contoh: "Gratis 7 hari, lalu Rp 49.000 / 1 tahun. Batalkan kapan saja di Google Play…". Teks perpanjangan otomatis, pulihkan pembelian, dan kelola langganan tetap ada. |
@@ -91,7 +91,7 @@ Tingkat: 🔴 tinggi (langsung menghilangkan pengguna) · 🟠 sedang · 🟢 re
 ## 4. Verifikasi
 
 - **Alur pembayaran (lokal, mode Google Play, katalog Play tiruan dengan 3 paket + uji coba):**
-  Parents Area → gate perkalian → kartu Premium → paywall (tahunan sudah terpilih, harga per bulan Rp 4.083 / Rp 5.000, hemat 59% / 50%) → "Mulai 7 hari gratis" → gate → `purchasePlan('woph_family','annual',…)` terpanggil.
+  Parents Area → gate perkalian → kartu Premium → paywall (bulanan + uji coba terpilih; tahunan ≈ Rp 4.083/bulan hemat 59%, 6 bulan ≈ Rp 5.000/bulan hemat 50%) → "Mulai 7 hari gratis" → gate → `purchasePlan` terpanggil dengan paket yang dipilih. Saat paket tahunan (tanpa uji coba) dipilih, judul berubah menjadi "Buka semua kegiatan WOPH" dan tombol menjadi "Lanjut ke Google Play".
 - **Paywall juga dicek untuk:** tanpa uji coba, mata uang USD, akun sudah premium, dan katalog sedang dimuat.
 - **Onboarding:** sambutan → 4 langkah → akun, di HP berbahasa Indonesia.
 - **Server:** 5 unit test baru untuk cache/gzip (`backend/tests/test_static_cache.py`) lulus. Seluruh test backend: 143 dijalankan; 2 kegagalan sudah ada sebelumnya dan tidak terkait (`test_verification_email` import path, bukti `test_release_gate`).
@@ -99,6 +99,9 @@ Tingkat: 🔴 tinggi (langsung menghilangkan pengguna) · 🟠 sedang · 🟢 re
 ---
 
 ## 5. Roadmap (belum dikerjakan)
+
+> **Keputusan bisnis terbuka:** di Play Console, uji coba 7 hari hanya ada di paket bulanan. Menambahkan penawaran uji coba ke paket tahunan memungkinkan paywall menonjolkan paket paling hemat sekaligus gratis 7 hari.
+
 
 | Prioritas | Item | Butuh | Dampak yang diharapkan |
 |---|---|---|---|
