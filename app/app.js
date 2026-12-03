@@ -294,22 +294,24 @@ function parents(){
  const settings=profile?.settings;
  return `<section class="parent-shell parent-dashboard">
   <header class="parent-dashboard-header">
-   <div><h1>${ui('Area orang tua','For Parents')}</h1><p class="parent-account-email">${esc(state.me.email)}</p></div>
+   <div class="parent-hero-title"><h1>${ui('Area orang tua','For Parents')}</h1><p class="parent-account-email">${esc(state.me.email)}</p></div>
    ${button('home',ui('Kembali bermain','Back to play'),'secondary','arrow-left')}
   </header>
-  <nav class="parent-shortcuts" aria-label="${ui('Bagian area orang tua','Parent area sections')}"><button data-parent-section="family-profiles">${ui('Profil','Profiles')}</button><button data-parent-section="family-plans">${ui('Premium','Premium')}</button><button data-parent-section="family-backup">${ui('Backup','Backup')}</button><button data-parent-section="family-help">${ui('Bantuan','Help')}</button></nav>
-  <section class="panel parent-family" id="family-profiles" aria-labelledby="family-profiles-title">
-   <h2 id="family-profiles-title">${ui('Profil anak','Child profiles')}</h2>
-   <div class="parent-family-profiles">${state.me.profiles.map(child=>`<button class="profile-chip" data-parent-profile="${child.id}" aria-pressed="${profile?.id===child.id}">${esc(child.nickname)}</button>`).join('')}</div>
-   ${state.me.profiles.length<3?button('new-profile-unlocked',ui('Tambah profil','Add profile'),'quiet'):`<p class="parent-help">${ui('Maksimal 3 profil per akun.','Up to 3 profiles per account.')}</p>`}
+  <section class="parent-hero" id="family-profiles" aria-labelledby="family-profiles-title">
+   <img class="parent-hero-wopi" src="/assets/wopi-professor-v1.webp" alt="" width="96" height="96">
+   <div class="parent-hero-copy">
+    <h2 id="family-profiles-title">${profile?ui(`Perjalanan belajar ${esc(profile.nickname)}`,`${esc(profile.nickname)}'s learning journey`):ui('Pilih profil anak','Choose a child profile')}</h2>
+    <p>${state.me.profiles.length>1?ui('Pilih anak untuk melihat ringkasan dan pengaturannya.','Pick a child to see their summary and settings.'):ui('Ringkasan minggu ini, saran pendampingan, dan pengaturan.','This week\'s summary, tips and settings.')}</p>
+   </div>
+   <div class="parent-family-profiles" role="group" aria-label="${ui('Profil anak','Child profiles')}">${state.me.profiles.map(child=>`<button class="profile-chip" data-parent-profile="${child.id}" aria-pressed="${profile?.id===child.id}"><span class="profile-chip-initial" aria-hidden="true">${esc([...child.nickname][0]||'?')}</span>${esc(child.nickname)}</button>`).join('')}${state.me.profiles.length<3?`<button class="profile-chip profile-chip-add" data-action="new-profile-unlocked">+ ${ui('Tambah','Add')}</button>`:''}</div>
+   ${state.me.profiles.length>=3?`<p class="parent-help">${ui('Maksimal 3 profil per akun.','Up to 3 profiles per account.')}</p>`:''}
   </section>
   ${profile?`<section class="parent-report" aria-label="${ui('Laporan belajar','Learning report')} ${esc(profile.nickname)}">
-   <h2 class="parent-report-child">${esc(profile.nickname)}</h2>
-   ${WophDiscovery.reportMarkup({profileId:'profile:'+profile.id,language:settings.language})}
+   ${WophDiscovery.reportMarkup({profileId:'profile:'+profile.id,language:settings.language,uiLanguage:ui('id','en'),startAction:`<button class="primary parent-start-play" data-action="home">${ph('play')}${ui('Mulai bermain','Start playing')}</button>`})}
   </section>`:''}
   <div class="parent-sections-grid">
    ${profile?`<details class="panel parent-details parent-section" id="child-settings">
-    <summary>${ui('Pengaturan anak','Child settings')}</summary>
+    <summary><img class="parent-section-icon" src="/assets/ui-3d/sound-v2.webp" alt="" width="40" height="40"><span>${ui('Pengaturan anak','Child settings')}<small>${ui('Bahasa, mikrofon, istirahat','Language, microphone, breaks')}</small></span></summary>
     <form id="settings-form" class="parent-form-grid">
      <label class="parent-form-wide">${ui('Nama panggilan','Nickname')}<input name="nickname" value="${esc(profile.nickname)}" maxlength="30" required autocomplete="off"></label>
      <label>${ui('Bahasa belajar','Learning language')}<select name="language"><option value="id" ${settings.language==='id'?'selected':''}>Bahasa Indonesia</option><option value="en" ${settings.language==='en'?'selected':''}>English</option></select></label>
@@ -325,16 +327,16 @@ function parents(){
     <details class="parent-details parent-voice-settings"><summary>${ui('Contoh suara','Voice samples')}</summary>${window.WophAudio?.piperMarkup((settings.uiLanguage||'en')==='en')||''}</details>
    </details>`:''}
    <details class="panel parent-details parent-section" id="family-backup">
-    <summary>${ui('Backup dan pindah perangkat','Backup & change devices')}</summary>
+    <summary><img class="parent-section-icon" src="/assets/ui-3d/repeat-v2.webp" alt="" width="40" height="40"><span>${ui('Backup dan pindah perangkat','Backup & change devices')}<small>${ui('Simpan progres ke akun','Keep progress in your account')}</small></span></summary>
     <div id="account-backup-panel"></div>
    </details>
    <details class="panel parent-details parent-section" id="family-plans">
-    <summary>${state.me.premium?ui('Premium keluarga aktif','Family Premium is active'):ui('Paket keluarga','Family plans')}</summary>
+    <summary><img class="parent-section-icon" src="/assets/ui-3d/star-v2.webp" alt="" width="40" height="40"><span>${state.me.premium?ui('Premium keluarga aktif','Family Premium is active'):ui('Paket keluarga','Family plans')}<small>${state.me.premium?ui('Semua kegiatan terbuka','Every activity unlocked'):ui('Trial dan paket Premium','Trials and Premium plans')}</small></span></summary>
     <p>${state.me.premium?ui('Premium tersedia untuk semua profil anak dalam akun ini.','Premium is available to every child profile in this account.'):ui('Lihat trial yang tersedia, bandingkan paket, atau pulihkan pembelian Google Play.','See eligible trials, compare plans or restore Google Play purchases.')}</p>${button('family-offer-plans',state.me.premium?ui('Kelola Premium','Manage Premium'):ui('Lihat paket dan trial','View plans and trials'),'primary')}
     ${!state.me.premium&&state.me.testerAccessEnabled?`<details class="tester-invitation"><summary>${ui('Punya kode penguji?','Have a tester code?')}</summary>${testerAccessPanel()}</details>`:''}
    </details>
    <details class="panel parent-details parent-section" id="family-help">
-    <summary>${ui('Privasi, akun dan bantuan','Privacy, account & help')}</summary>
+    <summary><img class="parent-section-icon" src="/assets/ui-3d/help-v2.webp" alt="" width="40" height="40"><span>${ui('Privasi, akun dan bantuan','Privacy, account & help')}<small>${ui('Persetujuan, keluar, hapus data','Consent, sign out, delete data')}</small></span></summary>
     ${button('parent-privacy',ui('Persetujuan dan data anak','Child-data consent'),'secondary')}
     <p>${ui('Data dikelola Zeka Edu Studio. Diterbitkan Don Yaku Studio.','Data managed by Zeka Edu Studio. Published by Don Yaku Studio.')}</p>
     <p><a href="mailto:admin@zeka.co.id">admin@zeka.co.id</a></p>
@@ -346,7 +348,7 @@ function parents(){
     </div>
    </details>
    ${profile?`<details class="panel parent-details parent-section">
-    <summary>${ui('Riwayat misi terdahulu','Earlier mission history')}</summary>
+    <summary><img class="parent-section-icon" src="/assets/ui-3d/check-v2.webp" alt="" width="40" height="40"><span>${ui('Riwayat misi terdahulu','Earlier mission history')}<small>${completed.length} ${ui('misi selesai','missions completed')}</small></span></summary>
     <p>${completed.length} ${ui('misi selesai','missions completed')} · ${new Set(completed.map(run=>run.mission_id)).size} ${ui('misi berbeda','different missions')}</p>
     <p class="parent-help">${ui('Catatan ini menunjukkan latihan, bukan penilaian penguasaan atau pelafalan.','These records describe practice, not mastery or pronunciation scores.')}</p>
     <ul class="report-list">${runs.slice(0,15).map(run=>`<li>${esc(run.mission_id)} · ${run.status==='completed'?ui('selesai','completed'):ui('dilanjutkan nanti','in progress')} · ${run.step} ${ui('aktivitas','activities')}</li>`).join('')}</ul>
@@ -593,7 +595,7 @@ function parentMathGate(){
      if(dialog.contains(choices))dialog.removeAttribute('aria-labelledby');
    },{once:true});
    choices.querySelector('[data-gate-report]')?.addEventListener('click',()=>{
-     dialog.innerHTML=`<section class="gate-report"><header class="gate-heading"><h2 id="gate-title">${esc(state.profile.nickname)}</h2><button class="gate-close" type="button" data-action="close-dialog" aria-label="${ui('Tutup','Close')}">${ph('x')}</button></header>${WophDiscovery.reportMarkup({profileId:'profile:'+state.profile.id,language:state.profile.settings.language})}</section>`;
+     dialog.innerHTML=`<section class="gate-report"><header class="gate-heading"><h2 id="gate-title">${esc(state.profile.nickname)}</h2><button class="gate-close" type="button" data-action="close-dialog" aria-label="${ui('Tutup','Close')}">${ph('x')}</button></header>${WophDiscovery.reportMarkup({profileId:'profile:'+state.profile.id,language:state.profile.settings.language,uiLanguage:ui('id','en')})}</section>`;
      dialog.querySelector('.gate-close').focus();
    });
    choices.querySelector('[data-gate-account]').onclick=()=>{dialog.close();if(state.me?.parentUnlocked)setScreen('parents');else parentGate()};
